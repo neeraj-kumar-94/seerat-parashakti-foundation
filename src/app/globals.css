@@ -1,41 +1,125 @@
 @import "tailwindcss";
 
+/* ---------- Brand tokens ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #1a1a2e;
-  --primary: #E8177F;
-  --primary-light: #F04D9A;
-  --primary-dark: #C4106A;
+  --background: #fbf7f2; /* warm paper */
+  --foreground: #1d1420; /* plum ink */
+  --ink: #1d1420;
+  --ink-soft: #4a3f4d;
+  --muted: #7a6f7d;
+  --paper: #fbf7f2;
+  --paper-deep: #f3ebe1;
+  --line: #e8ddd2;
+  --primary: #e8177f;
+  --primary-light: #f04d9a;
+  --primary-dark: #c4106a;
+  --blush: #fde7f1;
   --accent: #e8590c;
   --accent-light: #fd7e14;
   --gold: #f59f00;
-  --warm-bg: #fff5f5;
-  --warm-bg-alt: #fff0f6;
-  --section-bg: #f8f9fa;
+  --night: #170f19;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-line: var(--line);
   --color-primary: var(--primary);
   --color-primary-light: var(--primary-light);
   --color-primary-dark: var(--primary-dark);
+  --color-blush: var(--blush);
   --color-accent: var(--accent);
   --color-accent-light: var(--accent-light);
   --color-gold: var(--gold);
-  --color-warm-bg: var(--warm-bg);
-  --color-warm-bg-alt: var(--warm-bg-alt);
-  --color-section-bg: var(--section-bg);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-night: var(--night);
+  --font-sans: var(--font-body-src);
+  --font-display: var(--font-display-src);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* ---------- Base ---------- */
+html {
+  background: var(--background);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-src), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-html {
-  scroll-behavior: smooth;
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Lenis smooth scroll (from lenis/dist/lenis.css) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Subtle paper grain over the whole page */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Touch screens: no grey tap flash, and links/buttons give a small press */
+@media (hover: none) {
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  a.rounded-full:active,
+  button.rounded-full:active {
+    scale: 0.96;
+    transition: scale 0.15s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
 }
