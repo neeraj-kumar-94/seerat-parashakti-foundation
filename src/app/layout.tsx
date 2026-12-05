@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { siteUrl } from "@/lib/site-url";
+import StructuredData from "@/components/StructuredData";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import { IntroProvider } from "@/components/providers/Intro";
@@ -18,27 +20,51 @@ const body = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
-// Share previews need an absolute image URL. Set NEXT_PUBLIC_SITE_URL to the
-// live domain (e.g. https://example.org); without it Next falls back to the
-// Vercel production URL, or localhost in dev.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+export const viewport: Viewport = {
+  themeColor: "#e8177f",
+};
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(siteUrl),
   title: "Seerat Parashakti Foundation — For Rights, For Justice, For Change",
   description:
     "Seerat Parashakti Foundation is an NGO empowering women and children through free legal aid, awareness campaigns, and community outreach across India.",
+  applicationName: "Seerat Parashakti Foundation",
+  authors: [{ name: "Seerat Parashakti Foundation" }],
+  creator: "Seerat Parashakti Foundation",
+  publisher: "Seerat Parashakti Foundation",
+  category: "nonprofit",
   keywords: [
-    "NGO",
-    "women empowerment",
-    "children welfare",
-    "legal aid",
-    "India",
     "Seerat Parashakti Foundation",
-    "Rohtak",
+    "NGO",
+    "NGO in Haryana",
+    "NGO in Rohtak",
+    "free legal aid",
+    "free legal aid for women",
+    "women empowerment",
+    "women's rights",
+    "child rights",
+    "children welfare",
+    "legal awareness",
     "Haryana",
+    "Rohtak",
+    "India",
   ],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
+    url: "/",
     title: "Seerat Parashakti Foundation",
     description:
       "For Rights, For Justice, For Change — Empowering Women & Children through free legal aid and awareness.",
@@ -62,6 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="grain min-h-full overflow-x-clip">
+        <StructuredData />
         {/* Hide the intro before first paint on repeat visits or reduced motion */}
         <script
           dangerouslySetInnerHTML={{
