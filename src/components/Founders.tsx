@@ -1,106 +1,126 @@
-import Image from "next/image";
+"use client";
 
-const founders = [
-  {
-    name: "Adv. Pavitra Yadav",
-    role: "Director & Co-Founder",
-    bio: "An advocate and Ph.D. scholar, Pavitra brings deep legal expertise and academic rigour to the foundation's mission. Her passion for justice drives the foundation's legal aid initiatives.",
-    credentials: ["Advocate", "Ph.D. Scholar", "DBA GGM"],
-    instagram: "https://www.instagram.com/yaduvanshi_pavitra/",
-    photo: "/images/founders/pavitra.webp",
-  },
-  {
-    name: "Sheetal Chauhan",
-    role: "Director & Co-Founder",
-    bio: "A dedicated social worker and visionary leader, Sheetal's commitment to community welfare and women's empowerment has been instrumental in shaping the foundation's outreach programmes.",
-    credentials: ["Social Worker", "Community Leader"],
-    instagram: "https://www.instagram.com/ctlchauhan/",
-    photo: "/images/founders/sheetal.webp",
-  },
-  {
-    name: "Adv. Nisha Rana",
-    role: "Director & Co-Founder",
-    bio: "An advocate and student leader, Nisha combines legal practice with grassroots activism. Her energy and leadership drive the foundation's campaigns for safety and equality.",
-    credentials: ["Advocate", "Student Leader"],
-    instagram: "https://www.instagram.com/i.nisharana/",
-    photo: "/images/founders/nisha.png",
-  },
-];
+import Image from "next/image";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { MaskText, Reveal } from "@/components/ui/motion";
+import { Instagram, Spark } from "@/components/ui/icons";
+import { founders } from "@/data/site";
+import { haptic } from "@/lib/touch";
 
 export default function Founders() {
+  // phones: tap a portrait to flip its bio up (desktop uses hover)
+  const [open, setOpen] = useState<number | null>(null);
+
   return (
-    <section id="founders" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="text-primary font-semibold text-sm uppercase tracking-wider">
-            Our Team
-          </span>
-          <h2 className="mt-3 text-4xl sm:text-5xl font-bold text-gray-900">
-            Meet the Founders
-          </h2>
-          <p className="mt-4 text-lg text-gray-600">
+    <section id="founders" className="py-20 sm:py-28 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+          <div>
+            <Reveal>
+              <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-primary uppercase">
+                <Spark className="h-4 w-4" /> Our team
+              </p>
+            </Reveal>
+            <h2 className="mt-6 font-display text-[clamp(2.5rem,6vw,5rem)] leading-[1] font-light tracking-[-0.03em] text-ink">
+              <MaskText
+                segments={[
+                  { text: "Meet the" },
+                  { text: "founders.", className: "italic text-primary" },
+                ]}
+              />
+            </h2>
+          </div>
+          <Reveal className="max-w-md text-lg text-ink-soft lg:justify-self-end">
             Three women united by a shared vision of justice, equality, and
             empowerment for all.
-          </p>
+          </Reveal>
         </div>
 
-        <div className="mt-16 grid md:grid-cols-3 gap-10">
-          {founders.map((founder) => (
-            <div
-              key={founder.name}
-              className="text-center group"
-            >
-              <div className="relative inline-block">
-                <div className="w-44 h-44 mx-auto rounded-full overflow-hidden border-4 border-primary/20 group-hover:border-primary/40 transition-all duration-300 group-hover:scale-105">
+        <ul className="mt-16 grid gap-8 md:grid-cols-3">
+          {founders.map((f, i) => (
+            <Reveal as="li" key={f.name} delay={i * 0.12} className={i === 1 ? "md:mt-16" : ""}>
+              <article className="group">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-paper-deep">
                   <Image
-                    src={founder.photo}
-                    alt={founder.name}
-                    width={176}
-                    height={176}
-                    className="w-full h-full object-cover object-top"
+                    src={f.photo}
+                    alt={`Portrait of ${f.name}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover object-top grayscale-[35%] transition-all duration-[1.2s] ease-out-expo group-hover:scale-105 group-hover:grayscale-0"
                   />
-                </div>
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-white rounded-full px-3 py-1 shadow-md">
-                  <span className="text-xs font-semibold text-primary">
-                    Co-Founder
-                  </span>
-                </div>
-              </div>
-
-              <h3 className="mt-8 text-2xl font-bold text-gray-900">
-                {founder.name}
-              </h3>
-              <p className="text-primary font-medium">{founder.role}</p>
-
-              <div className="mt-3 flex flex-wrap justify-center gap-2">
-                {founder.credentials.map((cred) => (
-                  <span
-                    key={cred}
-                    className="text-xs bg-pink-50 text-primary-dark px-3 py-1 rounded-full font-medium"
+                  {/* bio slides up on hover (desktop) or on tap (phones) */}
+                  <div
+                    className={`pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-primary-dark/95 via-primary/70 to-transparent p-6 text-white transition-opacity duration-500 md:group-hover:opacity-100 md:group-focus-within:opacity-100 ${
+                      open === i ? "opacity-100" : "opacity-0"
+                    }`}
                   >
-                    {cred}
-                  </span>
-                ))}
-              </div>
+                    <p
+                      className={`text-[15px] leading-relaxed transition-transform duration-700 ease-out-expo md:text-sm md:group-hover:translate-y-0 ${
+                        open === i ? "translate-y-0" : "translate-y-6"
+                      }`}
+                    >
+                      {f.bio}
+                    </p>
+                  </div>
 
-              <p className="mt-4 text-gray-600 leading-relaxed">
-                {founder.bio}
-              </p>
+                  {/* phones: the whole portrait is a toggle */}
+                  <button
+                    type="button"
+                    aria-expanded={open === i}
+                    aria-label={`${open === i ? "Hide" : "Read"} ${f.name}'s story`}
+                    onClick={() => {
+                      haptic();
+                      setOpen(open === i ? null : i);
+                    }}
+                    className="absolute inset-0 md:hidden"
+                  />
+                  <AnimatePresence>
+                    {open !== i && (
+                      <motion.span
+                        aria-hidden
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-2 text-xs font-semibold text-ink shadow-lg backdrop-blur md:hidden"
+                      >
+                        <span className="relative flex h-2 w-2">
+                          <span className="absolute inset-0 animate-ping rounded-full bg-primary/60" />
+                          <span className="relative h-2 w-2 rounded-full bg-primary" />
+                        </span>
+                        Tap to read her story
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                  <a
+                    href={f.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${f.name} on Instagram`}
+                    className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-ink backdrop-blur transition-colors hover:bg-primary hover:text-white"
+                  >
+                    <Instagram className="h-4 w-4" />
+                  </a>
+                </div>
 
-              <a
-                href={founder.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-4 text-sm text-primary hover:text-primary-dark font-medium transition-colors"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                </svg>
-                Follow on Instagram
-              </a>
-            </div>
+                <div className="mt-6">
+                  <h3 className="font-display text-2xl text-ink">{f.name}</h3>
+                  <p className="mt-1 text-sm font-medium text-primary">{f.role}</p>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {f.credentials.map((c) => (
+                      <li
+                        key={c}
+                        className="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-soft"
+                      >
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </Reveal>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preloader variations — Seerat Parashakti Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #fbf7f2; --line: #e8ddd2; --ink: #1d1420; --ink-soft: #4a3f4d; --muted: #7a6f7d;
+    --primary: #e8177f; --blush: #fde7f1; --accent: #e8590c; --gold: #f59f00;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #efe7dd; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  /* ---------- page chrome ---------- */
+  .intro { max-width: 1280px; margin: 0 auto; padding: 48px 32px 8px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  .intro h1 { font-family: var(--serif); font-weight: 300; font-size: 44px; letter-spacing: -.03em; }
+  .intro h1 em { color: var(--primary); }
+  .intro p { margin-top: 8px; color: var(--ink-soft); max-width: 640px; line-height: 1.6; font-size: 15px; }
+  .btn { padding: 10px 18px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; }
+  .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .btn:hover { opacity: .85; }
+
+  .grid { max-width: 1280px; margin: 0 auto; padding: 24px 32px 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+  .card-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 10px; }
+  .card-head .tag { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: var(--primary); text-transform: uppercase; }
+  .card-head h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; letter-spacing: -.02em; }
+  .card-head p { color: var(--ink-soft); font-size: 13px; line-height: 1.5; margin-top: 4px; }
+
+  /* ---------- shared stage ---------- */
+  .stage { position: relative; height: 520px; border-radius: 22px; overflow: hidden; background: var(--paper); box-shadow: 0 1px 0 var(--line), 0 30px 60px -40px rgba(29,20,32,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 42% at 50% 42%, var(--blush), transparent 70%); }
+  .stage > * { position: relative; }
+  .logo { position: relative; width: 144px; height: 144px; }
+  .logo img, .logo .tile { -webkit-user-drag: none; user-select: none; }
+  .round { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+  .round img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .name { margin-top: 30px; font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .line { margin-top: 4px; font-size: 13px; color: var(--ink-soft); max-width: 240px; line-height: 1.45; }
+  .count { margin-top: 18px; font-size: 11px; font-weight: 700; letter-spacing: .3em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .count b { color: var(--primary); font-weight: 700; }
+  .ripple { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--primary); pointer-events: none; animation: ripple .9s var(--ease) forwards; }
+  @keyframes ripple { from { transform: scale(1); opacity: .6; } to { transform: scale(1.9); opacity: 0; } }
+  .pulse { animation: pulse .6s var(--ease); }
+  @keyframes pulse { 50% { transform: scale(1.08); } }
+  .fade-in { animation: fadeIn .8s var(--ease) both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } }
+
+  /* A · ink fill */
+  .ghost { filter: grayscale(1) contrast(.8); opacity: .18; }
+
+  /* B · tiles */
+  .tiles { position: absolute; inset: 0; }
+  .tile { position: absolute; width: 24px; height: 24px; background-image: url(../public/logo.jpg); background-size: 144px 144px; opacity: 0; }
+  .tiles.done { border-radius: 50%; overflow: hidden; transition: border-radius .5s var(--ease); }
+
+  /* C · brush sweep */
+  .sweep-ring { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); transform: rotate(-90deg); overflow: visible; }
+
+  /* D · story */
+  .story { position: relative; width: 168px; height: 168px; border-radius: 50%; overflow: hidden; box-shadow: 0 24px 50px -24px var(--primary); }
+  .story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .story img.on { opacity: 1; animation: kb .9s linear both; }
+  @keyframes kb { from { transform: scale(1.18); } to { transform: scale(1); } }
+  .story img.logo-img { transition: opacity .45s var(--ease), transform .6s var(--ease); transform: scale(.7); }
+  .story img.logo-img.on { animation: none; opacity: 1; transform: scale(1); }
+  .caption { height: 1.4em; overflow: hidden; margin-top: 26px; font-family: var(--serif); font-size: 22px; font-style: italic; }
+  .caption span { display: block; animation: capIn .45s var(--ease) both; }
+  @keyframes capIn { from { transform: translateY(100%); filter: blur(6px); opacity: 0; } }
+  .dots { display: flex; gap: 6px; margin-top: 14px; }
+  .dots i { width: 6px; height: 6px; border-radius: 99px; background: var(--line); transition: all .3s var(--ease); }
+  .dots i.on { width: 18px; background: var(--primary); }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <div>
+      <h1>Preloader — <em>logo banta hua</em></h1>
+      <p>Har card ek alag idea hai. Sab kuch beech mein hi rehta hai. Logo abhi sirf 150px JPG hai, isliye line-drawing ki jagah image ko alag-alag tareeke se “banaya” gaya hai.</p>
+    </div>
+    <button class="btn" onclick="playAll()">↻ Replay all</button>
+  </div>
+
+  <div class="grid">
+    <section>
+      <div class="card-head"><div><div class="tag">A</div><h2>Ink fill</h2><p>Halka sa ghost logo. Neeche se rang ki lehar upar bharti hai, jaise paani.</p></div><button class="btn ghost" onclick="play('a')">Replay</button></div>
+      <div class="stage" id="a"></div>
+    </section>
+    <section>
+      <div class="card-head"><div><div class="tag">B</div><h2>Pieces come together</h2><p>36 tukde chaaron taraf se aakar logo jodte hain: “saath milkar banta hai”.</p></div><button class="btn ghost" onclick="play('b')">Replay</button></div>
+      <div class="stage" id="b"></div>
+    </section>
+    <section>
+      <div class="card-head"><div><div class="tag">C</div><h2>Brush sweep</h2><p>Ring ke saath ghadi ki tarah logo rang mein paint hota jaata hai, aage chamakta spark.</p></div><button class="btn ghost" onclick="play('c')">Replay</button></div>
+      <div class="stage" id="c"></div>
+    </section>
+    <section>
+      <div class="card-head"><div><div class="tag">D</div><h2>Our story</h2><p>Kaam ki asli photos ek ke baad ek, caption ke saath. Aakhir mein sab logo ban jaata hai.</p></div><button class="btn ghost" onclick="play('d')">Replay</button></div>
+      <div class="stage" id="d"></div>
+    </section>
+  </div>
+
+<script>
+  const LOGO = "../public/logo.jpg";
+  const S = 144;
+  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  const runs = {};
+
+  // run a 0→1 timeline; stops if the stage is replayed
+  function tween(id, ms, onUpdate, onDone) {
+    const token = runs[id];
+    const t0 = performance.now();
+    (function frame(now) {
+      if (runs[id] !== token) return;
+      const raw = Math.min(1, (now - t0) / ms);
+      onUpdate(ease(raw), now);
+      if (raw < 1) requestAnimationFrame(frame);
+      else onDone && onDone();
+    })(t0);
+  }
+  const later = (id, ms, fn) => { const t = runs[id]; setTimeout(() => runs[id] === t && fn(), ms); };
+  const pad = (v) => String(Math.round(v * 100)).padStart(3, "0");
+  const footer = (name = true) => `
+    ${name ? `<p class="name fade-in" style="animation-delay:.3s">Seerat Parashakti Foundation</p>
+    <p class="line fade-in" style="animation-delay:.4s">Free legal aid &amp; awareness for women and children</p>` : ""}
+    <p class="count fade-in" style="animation-delay:.5s"><span>000</span><b>%</b></p>`;
+  function finish(stage, logo) {
+    logo.classList.add("pulse");
+    [0, 180].forEach((d) => setTimeout(() => { const r = document.createElement("span"); r.className = "ripple"; logo.appendChild(r); }, d));
+  }
+
+  const variants = {
+    /* A · ink fill: colour rises from the bottom with a living wave edge */
+    a(stage, id) {
+      stage.innerHTML = `
+        <div class="logo">
+          <div class="round"><img class="ghost" src="${LOGO}" alt=""></div>
+          <div class="round fill"><img src="${LOGO}" alt=""></div>
+        </div>${footer()}`;
+      const fill = stage.querySelector(".fill"), count = stage.querySelector(".count span"), logo = stage.querySelector(".logo");
+      tween(id, 2400, (p, now) => {
+        const level = S * (1 - p), amp = 7 * Math.sin(Math.PI * Math.min(1, p * 1.05)), t = now / 1000;
+        const pts = [];
+        for (let x = 0; x <= S; x += 4) pts.push(`${x}px ${(level + amp * Math.sin((x / S) * Math.PI * 3 + t * 5)).toFixed(1)}px`);
+        fill.style.clipPath = `polygon(0px ${S}px, ${pts.join(",")}, ${S}px ${S}px)`;
+        count.textContent = pad(p);
+      }, () => { fill.style.clipPath = "none"; finish(stage, logo); });
+    },
+
+    /* B · 36 tiles fly in from all sides and lock into the logo */
+    b(stage, id) {
+      stage.innerHTML = `<div class="logo"><div class="round whole" style="opacity:0;transition:opacity .3s"><img src="${LOGO}" alt=""></div><div class="tiles"></div></div>${footer()}`;
+      const wrap = stage.querySelector(".tiles"), count = stage.querySelector(".count span"), logo = stage.querySelector(".logo");
+      const n = 6, size = S / n;
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        const t = document.createElement("div");
+        t.className = "tile";
+        Object.assign(t.style, { left: c * size + "px", top: r * size + "px", backgroundPosition: `-${c * size}px -${r * size}px` });
+        wrap.appendChild(t);
+        const ang = Math.random() * Math.PI * 2, dist = 140 + Math.random() * 120;
+        const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist;
+        const fromCentre = Math.hypot(c - 2.5, r - 2.5) / 3.6;
+        t.animate([
+          { transform: `translate(${dx}px, ${dy}px) rotate(${(Math.random() - .5) * 220}deg) scale(.4)`, opacity: 0 },
+          { opacity: 1, offset: .35 },
+          { transform: "none", opacity: 1 },
+        ], { duration: 900, delay: 150 + fromCentre * 1000 + Math.random() * 200, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" });
+      }
+      tween(id, 2400, (p) => (count.textContent = pad(p)), () => { wrap.classList.add("done"); stage.querySelector(".whole").style.opacity = 1; setTimeout(() => (wrap.style.opacity = 0), 300); finish(stage, logo); });
+    },
+
+    /* C · the logo is painted in a clockwise sweep that follows the ring */
+    c(stage, id) {
+      const R = 84, C = 2 * Math.PI * R;
+      stage.innerHTML = `
+        <div class="logo">
+          <svg class="sweep-ring" viewBox="0 0 172 172">
+            <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8177f"/><stop offset=".6" stop-color="#e8590c"/><stop offset="1" stop-color="#f59f00"/></linearGradient></defs>
+            <circle cx="86" cy="86" r="${R}" fill="none" stroke="#e8ddd2" stroke-width="1.5"/>
+            <circle class="arc" cx="86" cy="86" r="${R}" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/>
+            <circle class="tip" cx="${86 + R}" cy="86" r="3.4" fill="#f59f00" style="filter:drop-shadow(0 0 4px #f59f00) drop-shadow(0 0 8px #e8590c)"/>
+          </svg>
+          <div class="round"><img class="ghost" src="${LOGO}" alt=""></div>
+          <div class="round paint"><img src="${LOGO}" alt=""></div>
+        </div>${footer()}`;
+      const paint = stage.querySelector(".paint"), arc = stage.querySelector(".arc"), tip = stage.querySelector(".tip");
+      const count = stage.querySelector(".count span"), logo = stage.querySelector(".logo");
+      tween(id, 2400, (p) => {
+        const deg = p * 360;
+        const m = `conic-gradient(from 0deg, #000 ${Math.max(0, deg - 14)}deg, rgba(0,0,0,.35) ${deg}deg, transparent ${deg}deg)`;
+        paint.style.webkitMaskImage = paint.style.maskImage = m;
+        paint.style.filter = `blur(${(1 - p) * 2}px) saturate(${0.6 + p * 0.4})`;
+        arc.style.strokeDashoffset = C * (1 - p);
+        const a = p * Math.PI * 2;
+        tip.setAttribute("cx", 86 + R * Math.cos(a)); tip.setAttribute("cy", 86 + R * Math.sin(a));
+        count.textContent = pad(p);
+      }, () => { paint.style.webkitMaskImage = paint.style.maskImage = "none"; paint.style.filter = "none"; tip.style.opacity = 0; finish(stage, logo); });
+    },
+
+    /* D · real photos of the work flash by with captions, then become the logo */
+    d(stage, id) {
+      const shots = [
+        ["../public/images/gallery/awareness-talk.png", "Know your rights"],
+        ["../public/images/gallery/book-distribution.webp", "Books for every child"],
+        ["../public/images/gallery/community-outreach.webp", "Reaching communities"],
+        ["../public/images/gallery/school-outreach.webp", "In schools, on the ground"],
+        ["../public/images/gallery/children-smiles.webp", "For every smile"],
+      ];
+      stage.innerHTML = `
+        <div class="logo" style="width:168px;height:168px">
+          <div class="story">${shots.map(([s]) => `<img src="${s}" alt="">`).join("")}<img class="logo-img" src="${LOGO}" alt=""></div>
+        </div>
+        <p class="caption"><span>&nbsp;</span></p>
+        <div class="dots">${shots.map(() => "<i></i>").join("")}</div>
+        ${footer(false)}`;
+      const imgs = [...stage.querySelectorAll(".story img")], dots = [...stage.querySelectorAll(".dots i")];
+      const cap = stage.querySelector(".caption"), count = stage.querySelector(".count span"), logo = stage.querySelector(".logo");
+      const step = 440;
+      shots.forEach(([, text], i) => later(id, 200 + i * step, () => {
+        imgs.forEach((im, j) => im.classList.toggle("on", j === i));
+        dots.forEach((d, j) => d.classList.toggle("on", j === i));
+        cap.innerHTML = `<span>${text}</span>`;
+      }));
+      later(id, 200 + shots.length * step, () => {
+        imgs.forEach((im, j) => im.classList.toggle("on", j === imgs.length - 1));
+        dots.forEach((d) => d.classList.remove("on"));
+        cap.innerHTML = `<span style="font-style:normal;font-weight:600">Seerat Parashakti Foundation</span>`;
+        finish(stage, logo);
+      });
+      tween(id, 200 + shots.length * step, (p) => (count.textContent = pad(p)));
+    },
+  };
+
+  function play(id) {
+    runs[id] = (runs[id] || 0) + 1;
+    variants[id](document.getElementById(id), id);
+  }
+  function playAll() { ["a", "b", "c", "d"].forEach(play); }
+  window.addEventListener("load", playAll);
+</script>
+</body>
+</html>

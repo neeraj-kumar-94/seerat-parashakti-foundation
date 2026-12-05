@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Header variations — Seerat Parashakti Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #fbf7f2; --paper-deep: #f3ebe1; --line: #e8ddd2;
+    --ink: #1d1420; --ink-soft: #4a3f4d; --muted: #7a6f7d;
+    --primary: #e8177f; --primary-dark: #c4106a; --blush: #fde7f1;
+    --accent: #e8590c; --gold: #f59f00; --night: #170f19;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #efe7dd; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img { display: block; }
+
+  /* ---------- Page chrome (not part of the designs) ---------- */
+  .intro { max-width: 1280px; margin: 0 auto; padding: 56px 32px 24px; }
+  .intro h1 { font-family: var(--serif); font-weight: 300; font-size: 48px; letter-spacing: -.03em; }
+  .intro h1 em { color: var(--primary); }
+  .intro p { margin-top: 10px; color: var(--ink-soft); max-width: 720px; line-height: 1.6; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .jump a { padding: 8px 14px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+  .jump a:hover { border-color: var(--primary); color: var(--primary); }
+
+  .variant { max-width: 1280px; margin: 0 auto; padding: 40px 32px; }
+  .variant-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 16px; }
+  .variant-head .tag { font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--primary); text-transform: uppercase; }
+  .variant-head h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; letter-spacing: -.02em; margin-top: 4px; }
+  .variant-head p { color: var(--ink-soft); font-size: 14px; max-width: 520px; line-height: 1.55; }
+  .variant-head .try { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* The stage is a mini browser window with a fake hero, so each header is seen in context */
+  .stage { position: relative; height: 600px; border-radius: 22px; overflow: hidden; background: var(--paper);
+    box-shadow: 0 30px 60px -30px rgba(29,20,32,.35), 0 0 0 1px var(--line); isolation: isolate; }
+  .stage .scroller { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; }
+  .stage .scroller::-webkit-scrollbar { display: none; }
+  .hero { position: relative; min-height: 600px; padding: 150px 64px 60px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center;
+    background: radial-gradient(60% 50% at 85% 20%, var(--blush) 0%, transparent 70%), radial-gradient(40% 40% at 10% 90%, #fff1e6 0%, transparent 70%); }
+  .hero h3 { font-family: var(--serif); font-weight: 300; font-size: 76px; line-height: .95; letter-spacing: -.035em; }
+  .hero h3 em { font-weight: 400; } .hero h3 .r { color: var(--primary); } .hero h3 .j { color: var(--accent); }
+  .hero p { margin-top: 20px; color: var(--ink-soft); max-width: 440px; line-height: 1.6; }
+  .collage { position: relative; height: 380px; }
+  .collage img { position: absolute; width: 46%; aspect-ratio: 3/4; object-fit: cover; border-radius: 22px; border: 7px solid #fff; box-shadow: 0 20px 40px -18px rgba(29,20,32,.4); }
+  .collage img:nth-child(1) { left: 0; top: 0; transform: rotate(-7deg); }
+  .collage img:nth-child(2) { left: 26%; top: 12%; width: 50%; z-index: 2; }
+  .collage img:nth-child(3) { right: 0; bottom: -6%; transform: rotate(6deg); z-index: 3; }
+  .filler { height: 600px; padding: 64px; background: var(--paper-deep); }
+  .filler h4 { font-family: var(--serif); font-weight: 300; font-size: 44px; letter-spacing: -.02em; }
+  .filler h4 em { color: var(--primary); }
+  .filler p { margin-top: 12px; color: var(--ink-soft); max-width: 520px; line-height: 1.6; }
+  .logo { width: 40px; height: 40px; border-radius: 50%; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand b { font-family: var(--serif); font-weight: 600; font-size: 17px; line-height: 1; letter-spacing: -.01em; }
+  .brand small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .22em; color: var(--muted); margin-top: 3px; }
+
+  /* =========================================================
+     A — Editorial masthead
+     A magenta ticker strip on top, then a newspaper-style row:
+     numbered serif links, italic on hover, a hairline that
+     draws across, and "Support" as a circular stamp.
+     ========================================================= */
+  .A-wrap { position: absolute; inset: 0 0 auto; z-index: 10; }
+  .A-strip { height: 30px; background: var(--ink); color: #fff; overflow: hidden; display: flex; align-items: center; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+  .A-strip .track { display: flex; gap: 40px; white-space: nowrap; animation: marquee 30s linear infinite; padding-left: 40px; }
+  .A-strip .track span::after { content: "✦"; color: var(--primary); margin-left: 40px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .A-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px 40px 14px; background: rgba(251,247,242,.86); backdrop-filter: blur(14px); }
+  .A-bar::after { content: ""; position: absolute; left: 40px; right: 40px; bottom: 0; height: 1px; background: var(--ink); transform-origin: left; transform: scaleX(.12); transition: transform 1.2s var(--ease); }
+  .A-wrap:hover .A-bar::after { transform: scaleX(1); }
+  .A-nav { display: flex; gap: 28px; }
+  .A-nav a { font-family: var(--serif); font-size: 18px; display: flex; align-items: baseline; gap: 6px; transition: color .3s; }
+  .A-nav a sup { font-family: var(--sans); font-size: 10px; color: var(--muted); font-weight: 600; }
+  .A-nav a:hover { font-style: italic; color: var(--primary); }
+  .A-nav a.on { font-style: italic; color: var(--primary); }
+  .A-right { justify-self: end; display: flex; align-items: center; gap: 18px; font-size: 13px; color: var(--ink-soft); }
+  .A-stamp { position: relative; width: 74px; height: 74px; margin: -16px 0 -24px; display: grid; place-items: center; }
+  .A-stamp svg { position: absolute; inset: 0; animation: spin 14s linear infinite; }
+  .A-stamp:hover svg { animation-duration: 4s; }
+  .A-stamp i { width: 38px; height: 38px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-style: normal; transition: transform .5s var(--ease); }
+  .A-stamp:hover i { transform: scale(1.15) rotate(45deg); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* =========================================================
+     B — Dynamic island
+     A small black capsule that shows which section you are in
+     (scroll the stage). Hover to expand into the full menu.
+     ========================================================= */
+  .B-logo { position: absolute; top: 20px; left: 24px; z-index: 10; padding: 4px 18px 4px 4px; border-radius: 26px; background: rgba(255,255,255,.75); backdrop-filter: blur(14px); border: 1px solid var(--line); }
+  .B-island { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); z-index: 10; background: var(--night); color: #fff; border-radius: 28px;
+    height: 48px; width: 290px; overflow: hidden; transition: width .7s var(--ease), height .7s var(--ease), border-radius .7s var(--ease); box-shadow: 0 18px 40px -16px rgba(23,15,25,.6); }
+  .B-island:hover, .B-island:focus-within { width: 640px; height: 120px; border-radius: 30px; }
+  .B-now { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 8px 0 20px; font-size: 13px; }
+  .B-now .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px rgba(232,23,127,.25); animation: pulse 2s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(232,23,127,0); } }
+  .B-now .label { font-family: var(--serif); font-style: italic; font-size: 17px; flex: 1; transition: opacity .3s; }
+  .B-now .count { font-variant-numeric: tabular-nums; color: rgba(255,255,255,.5); font-size: 12px; margin-right: 6px; }
+  .B-now .menu { padding: 8px 14px; border-radius: 20px; background: rgba(255,255,255,.12); font-size: 12px; font-weight: 600; }
+  .B-links { display: flex; gap: 4px; padding: 6px 12px 14px; opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .5s var(--ease); }
+  .B-island:hover .B-links, .B-island:focus-within .B-links { opacity: 1; transform: none; transition-delay: .15s; }
+  .B-links a { flex: 1; text-align: center; padding: 14px 6px; border-radius: 16px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.75); transition: background .3s, color .3s; }
+  .B-links a:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .B-links a.on { background: var(--primary); color: #fff; }
+  .B-support { position: absolute; top: 20px; right: 28px; z-index: 10; height: 48px; padding: 0 22px; border-radius: 24px; display: flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--line); font-weight: 600; font-size: 14px; transition: background .3s, color .3s; }
+  .B-support:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .B-support .heart { color: var(--primary); transition: color .3s; } .B-support:hover .heart { color: #fff; }
+
+  /* =========================================================
+     C — Side rail
+     The menu leaves the top entirely: a slim vertical rail on
+     the left with rotated labels and a progress line; the top
+     stays clean for the hero.
+     ========================================================= */
+  .C-rail { position: absolute; top: 0; bottom: 0; left: 0; width: 84px; z-index: 10; background: rgba(251,247,242,.9); backdrop-filter: blur(12px); border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .C-nav { display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .C-nav::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .C-nav a { writing-mode: vertical-rl; transform: rotate(180deg); padding: 12px 6px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    position: relative; background: rgba(251,247,242,.95); transition: color .3s; }
+  .C-nav a:hover { color: var(--ink); }
+  .C-nav a.on { color: var(--primary); }
+  .C-nav a.on::after { content: ""; position: absolute; right: -16px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--primary); }
+  .C-ig { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .3s, color .3s; }
+  .C-ig:hover { background: var(--ink); color: #fff; }
+  .C-top { position: absolute; top: 22px; right: 28px; left: 116px; z-index: 9; display: flex; justify-content: space-between; align-items: center; }
+  .C-top .wordmark { font-family: var(--serif); font-size: 15px; color: var(--ink-soft); }
+  .C-top .wordmark em { color: var(--primary); }
+  .C-support { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+  .C-support span.circle { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; transition: transform .6s var(--ease); }
+  .C-support:hover span.circle { transform: rotate(-45deg) scale(1.1); }
+  .stage-C .hero { padding-left: 140px; }
+
+  /* =========================================================
+     D — Curtain menu
+     The calmest bar: logo centred, "Menu" left, "Support" right.
+     Clicking Menu drops a magenta curtain with big serif links;
+     hovering a link previews a photo.
+     ========================================================= */
+  .D-bar { position: absolute; inset: 0 0 auto; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 20px 36px; transition: color .4s; }
+  .D-menu { justify-self: start; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 14px; }
+  .D-burger { width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; position: relative; }
+  .D-burger i { position: absolute; width: 16px; height: 1.5px; background: currentColor; transition: transform .5s var(--ease); }
+  .D-burger i:first-child { transform: translateY(-3px); } .D-burger i:last-child { transform: translateY(3px); }
+  .stage-D.open .D-burger i:first-child { transform: rotate(45deg); } .stage-D.open .D-burger i:last-child { transform: rotate(-45deg); }
+  .D-label { position: relative; overflow: hidden; height: 18px; }
+  .D-label span { display: block; transition: transform .5s var(--ease); }
+  .stage-D.open .D-label span { transform: translateY(-100%); }
+  .D-centre { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .D-centre .logo { width: 46px; height: 46px; }
+  .D-centre b { font-family: var(--serif); font-weight: 400; font-size: 13px; letter-spacing: .02em; }
+  .D-support { justify-self: end; font-weight: 600; font-size: 14px; padding: 12px 22px; border-radius: 24px; background: var(--ink); color: #fff; transition: background .3s, color .3s; }
+  .stage-D.open .D-bar { color: #fff; } .stage-D.open .D-support { background: #fff; color: var(--primary); }
+  .D-curtain { position: absolute; inset: 0; z-index: 15; background: var(--primary); color: #fff; clip-path: inset(0 0 100% 0); transition: clip-path .9s var(--ease);
+    display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; padding: 120px 64px 48px; }
+  .stage-D.open .D-curtain { clip-path: inset(0 0 0 0); }
+  .D-links { display: flex; flex-direction: column; justify-content: center; }
+  .D-links a { font-family: var(--serif); font-weight: 300; font-size: 52px; line-height: 1.08; letter-spacing: -.03em; display: flex; align-items: baseline; gap: 16px;
+    transform: translateY(40px); opacity: 0; transition: transform .8s var(--ease), opacity .6s, padding .4s var(--ease); }
+  .D-links a sup { font-family: var(--sans); font-size: 12px; font-weight: 600; opacity: .6; }
+  .D-links a:hover { font-style: italic; padding-left: 18px; }
+  .stage-D.open .D-links a { transform: none; opacity: 1; }
+  .stage-D.open .D-links a:nth-child(1) { transition-delay: .25s } .stage-D.open .D-links a:nth-child(2) { transition-delay: .3s }
+  .stage-D.open .D-links a:nth-child(3) { transition-delay: .35s } .stage-D.open .D-links a:nth-child(4) { transition-delay: .4s }
+  .stage-D.open .D-links a:nth-child(5) { transition-delay: .45s } .stage-D.open .D-links a:nth-child(6) { transition-delay: .5s }
+  .D-side { display: flex; flex-direction: column; justify-content: space-between; }
+  .D-preview { position: relative; aspect-ratio: 4/5; max-height: 300px; border-radius: 24px; overflow: hidden; background: rgba(255,255,255,.12); }
+  .D-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.1); transition: opacity .5s, transform 1s var(--ease); }
+  .D-preview img.show { opacity: 1; transform: none; }
+  .D-contact { font-size: 14px; line-height: 1.9; opacity: .85; }
+
+  /* =========================================================
+     E — Index tabs
+     Links hang from the top edge like file-folder tabs — a nod
+     to case files and legal aid. The active tab drops lower in
+     magenta; hovered tabs peek down.
+     ========================================================= */
+  .E-head { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: flex-start; justify-content: space-between; padding: 0 32px; }
+  .E-brand { margin-top: 18px; }
+  .E-tabs { display: flex; gap: 6px; }
+  .E-tabs a { position: relative; display: flex; flex-direction: column; justify-content: flex-end; width: 108px; height: 58px; padding: 0 14px 12px; border-radius: 0 0 16px 16px;
+    background: #fff; border: 1px solid var(--line); border-top: 0; font-size: 13px; font-weight: 600; color: var(--ink-soft);
+    transition: height .5s var(--ease), background .3s, color .3s; box-shadow: 0 10px 20px -16px rgba(29,20,32,.4); }
+  .E-tabs a small { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 12px; color: var(--muted); margin-bottom: 2px; transition: color .3s; }
+  .E-tabs a:hover { height: 74px; color: var(--ink); }
+  .E-tabs a.on { height: 92px; background: var(--primary); border-color: var(--primary); color: #fff; }
+  .E-tabs a.on small { color: rgba(255,255,255,.75); }
+  .E-support { margin-top: 18px; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 20px; border-radius: 26px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; }
+  .E-support i { width: 34px; height: 34px; border-radius: 50%; background: var(--primary); display: grid; place-items: center; font-style: normal; transition: transform .5s var(--ease); }
+  .E-support:hover i { transform: rotate(45deg); }
+
+  /* =========================================================
+     F — Split bar with live headline
+     Two separate floating pieces: brand + a line that changes to
+     the current section's title; nav in its own glass capsule
+     on the right with a sliding magenta underline.
+     ========================================================= */
+  .F-left { position: absolute; top: 20px; left: 24px; z-index: 10; display: flex; align-items: center; gap: 14px; padding: 6px 20px 6px 6px; border-radius: 30px;
+    background: rgba(255,255,255,.75); backdrop-filter: blur(14px); border: 1px solid var(--line); }
+  .F-sep { width: 1px; height: 26px; background: var(--line); }
+  .F-live { height: 20px; overflow: hidden; font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--primary); min-width: 150px; }
+  .F-live div { transition: transform .6s var(--ease); }
+  .F-live span { display: block; height: 20px; line-height: 20px; }
+  .F-right { position: absolute; top: 20px; right: 24px; z-index: 10; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 30px; background: var(--ink); }
+  .F-nav { position: relative; display: flex; }
+  .F-nav a { position: relative; z-index: 1; padding: 11px 16px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.7); transition: color .3s; }
+  .F-nav a:hover, .F-nav a.on { color: #fff; }
+  .F-bar { position: absolute; bottom: 5px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: left .5s var(--ease), width .5s var(--ease); }
+  .F-support { padding: 11px 18px; border-radius: 24px; background: var(--primary); color: #fff; font-size: 13px; font-weight: 600; margin-left: 4px; transition: background .3s; }
+  .F-support:hover { background: #fff; color: var(--primary); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <h1>Header <em>variations</em></h1>
+  <p>Six different directions for the Seerat Parashakti header, each shown on a small copy of the hero. Hover, click and scroll inside each frame to try it. Pick one (or mix parts) and I'll build it into the site.</p>
+  <nav class="jump">
+    <a href="#A">A · Editorial masthead</a><a href="#B">B · Dynamic island</a><a href="#C">C · Side rail</a>
+    <a href="#D">D · Curtain menu</a><a href="#E">E · Index tabs</a><a href="#F">F · Split bar</a>
+  </nav>
+</header>
+
+<!-- Shared hero markup is cloned into each stage by the script at the bottom. -->
+<template id="hero-tpl">
+  <section class="hero" data-sec="About">
+    <div>
+      <h3>For <em class="r">Rights,</em><br />For <em class="j">Justice,</em><br />For Change.</h3>
+      <p>Empowering women and children through free legal aid, awareness campaigns, and grassroots community action across India.</p>
+    </div>
+    <div class="collage">
+      <img src="../public/images/founders/pavitra.webp" alt="" />
+      <img src="../public/images/gallery/children-smiles.webp" alt="" />
+      <img src="../public/images/gallery/community-outreach.webp" alt="" />
+    </div>
+  </section>
+  <section class="filler" data-sec="Initiatives"><h4>Six initiatives, one <em>promise.</em></h4><p>Scroll inside this frame to see how the header reacts.</p></section>
+  <section class="filler" style="background:var(--paper)" data-sec="Impact"><h4>500+ women &amp; children <em>reached.</em></h4><p>Keep scrolling.</p></section>
+</template>
+
+<!-- ================= A ================= -->
+<section class="variant" id="A">
+  <div class="variant-head">
+    <div><p class="tag">Variation A</p><h2>Editorial masthead</h2></div>
+    <div><p>A thin black ticker carries the motto; below it a magazine-style row with numbered serif links and a spinning "Support" stamp. Feels like a publication, not an app.</p><p class="try">Try: hover the links and the stamp; hover the bar to draw the rule.</p></div>
+  </div>
+  <div class="stage stage-A">
+    <div class="scroller"></div>
+    <div class="A-wrap">
+      <div class="A-strip"><div class="track">
+        <span>For rights</span><span>For justice</span><span>For change</span><span>Free legal aid</span><span>Normalise safety, not harassment</span>
+        <span>For rights</span><span>For justice</span><span>For change</span><span>Free legal aid</span><span>Normalise safety, not harassment</span>
+      </div></div>
+      <div class="A-bar">
+        <a class="brand" href="#A"><img class="logo" src="../public/logo.jpg" alt="" /><span><b>Seerat Parashakti</b><small>FOUNDATION</small></span></a>
+        <nav class="A-nav">
+          <a class="on" href="#A"><sup>01</sup>About</a><a href="#A"><sup>02</sup>Initiatives</a><a href="#A"><sup>03</sup>Impact</a>
+          <a href="#A"><sup>04</sup>Founders</a><a href="#A"><sup>05</sup>Gallery</a>
+        </nav>
+        <div class="A-right">
+          <span>Contact</span>
+          <a class="A-stamp" href="#A" aria-label="Support us">
+            <svg viewBox="0 0 100 100"><defs><path id="ca" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+              <text style="font: 600 11.5px var(--sans); letter-spacing: .2em; fill: var(--ink)"><textPath href="#ca">SUPPORT US • SUPPORT US •</textPath></text></svg>
+            <i>↗</i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="variant" id="B">
+  <div class="variant-head">
+    <div><p class="tag">Variation B</p><h2>Dynamic island</h2></div>
+    <div><p>The menu shrinks to a small black capsule that tells you where you are on the page. Hover it and it opens up into the full menu.</p><p class="try">Try: scroll inside the frame, then hover the black capsule.</p></div>
+  </div>
+  <div class="stage stage-B">
+    <div class="scroller"></div>
+    <a class="B-logo brand" href="#B"><img class="logo" src="../public/logo.jpg" alt="" /><span><b>Seerat Parashakti</b><small>FOUNDATION</small></span></a>
+    <div class="B-island" tabindex="0">
+      <div class="B-now"><span class="dot"></span><span class="label">About</span><span class="count">01/06</span><span class="menu">Menu</span></div>
+      <nav class="B-links">
+        <a class="on" href="#B">About</a><a href="#B">Initiatives</a><a href="#B">Impact</a><a href="#B">Founders</a><a href="#B">Gallery</a><a href="#B">Contact</a>
+      </nav>
+    </div>
+    <a class="B-support" href="#B"><span class="heart">♥</span> Support Us</a>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="variant" id="C">
+  <div class="variant-head">
+    <div><p class="tag">Variation C</p><h2>Side rail</h2></div>
+    <div><p>No top bar at all. The menu becomes a slim vertical rail on the left with rotated labels, leaving the hero completely clean. On phones it would collapse to a bottom bar.</p><p class="try">Try: scroll inside the frame to watch the active label move.</p></div>
+  </div>
+  <div class="stage stage-C">
+    <div class="scroller"></div>
+    <aside class="C-rail">
+      <a href="#C"><img class="logo" src="../public/logo.jpg" alt="Home" /></a>
+      <nav class="C-nav">
+        <a class="on" href="#C">About</a><a href="#C">Initiatives</a><a href="#C">Impact</a><a href="#C">Founders</a><a href="#C">Gallery</a>
+      </nav>
+      <a class="C-ig" href="#C" aria-label="Instagram">◎</a>
+    </aside>
+    <div class="C-top">
+      <span class="wordmark">Seerat Parashakti Foundation — <em>for rights, for justice, for change</em></span>
+      <a class="C-support" href="#C">Support Us <span class="circle">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= D ================= -->
+<section class="variant" id="D">
+  <div class="variant-head">
+    <div><p class="tag">Variation D</p><h2>Curtain menu</h2></div>
+    <div><p>The quietest bar: logo in the centre, "Menu" on the left, "Support" on the right. Clicking Menu drops a magenta curtain with large serif links that preview a photo when hovered.</p><p class="try">Try: click "Menu", then hover the big links.</p></div>
+  </div>
+  <div class="stage stage-D">
+    <div class="scroller"></div>
+    <div class="D-curtain">
+      <nav class="D-links">
+        <a href="#D" data-img="../public/images/gallery/book-distribution.webp"><sup>01</sup>About</a>
+        <a href="#D" data-img="../public/images/gallery/field-visit.webp"><sup>02</sup>Initiatives</a>
+        <a href="#D" data-img="../public/images/gallery/community-outreach.webp"><sup>03</sup>Impact</a>
+        <a href="#D" data-img="../public/images/founders/sheetal.webp"><sup>04</sup>Founders</a>
+        <a href="#D" data-img="../public/images/gallery/children-smiles.webp"><sup>05</sup>Gallery</a>
+        <a href="#D" data-img="../public/images/founders/pavitra.webp"><sup>06</sup>Contact</a>
+      </nav>
+      <div class="D-side">
+        <div class="D-preview"></div>
+        <p class="D-contact">seeratparashaktifoundation@gmail.com<br />@seeratparashaktifoundation<br />Haryana, India</p>
+      </div>
+    </div>
+    <div class="D-bar">
+      <button class="D-menu" type="button" aria-expanded="false"><span class="D-burger"><i></i><i></i></span><span class="D-label"><span>Menu</span><span>Close</span></span></button>
+      <a class="D-centre" href="#D"><img class="logo" src="../public/logo.jpg" alt="" /><b>Seerat Parashakti</b></a>
+      <a class="D-support" href="#D">Support Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= E ================= -->
+<section class="variant" id="E">
+  <div class="variant-head">
+    <div><p class="tag">Variation E</p><h2>Index tabs</h2></div>
+    <div><p>Links hang from the top edge like the tabs on case files, a quiet nod to legal aid. The active tab drops lower in magenta; others peek down on hover.</p><p class="try">Try: hover the tabs, and scroll inside the frame.</p></div>
+  </div>
+  <div class="stage stage-E">
+    <div class="scroller"></div>
+    <div class="E-head">
+      <a class="E-brand brand" href="#E"><img class="logo" src="../public/logo.jpg" alt="" /><span><b>Seerat Parashakti</b><small>FOUNDATION</small></span></a>
+      <nav class="E-tabs">
+        <a class="on" href="#E"><small>i.</small>About</a><a href="#E"><small>ii.</small>Initiatives</a><a href="#E"><small>iii.</small>Impact</a>
+        <a href="#E"><small>iv.</small>Founders</a><a href="#E"><small>v.</small>Gallery</a>
+      </nav>
+      <a class="E-support" href="#E">Support Us <i>↗</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= F ================= -->
+<section class="variant" id="F">
+  <div class="variant-head">
+    <div><p class="tag">Variation F</p><h2>Split bar with live headline</h2></div>
+    <div><p>The header splits into two floating pieces. Next to the logo, a small italic line rolls to the current section's name; the menu sits in a dark capsule with a gradient underline that slides between links.</p><p class="try">Try: scroll inside the frame, and hover the dark menu.</p></div>
+  </div>
+  <div class="stage stage-F">
+    <div class="scroller"></div>
+    <div class="F-left">
+      <img class="logo" src="../public/logo.jpg" alt="" />
+      <b style="font-family:var(--serif);font-weight:600;font-size:16px">Seerat Parashakti</b>
+      <span class="F-sep"></span>
+      <div class="F-live"><div><span>For rights &amp; justice</span><span>Six initiatives</span><span>Our impact</span></div></div>
+    </div>
+    <div class="F-right">
+      <nav class="F-nav">
+        <a class="on" href="#F">About</a><a href="#F">Initiatives</a><a href="#F">Impact</a><a href="#F">Founders</a><a href="#F">Gallery</a>
+        <span class="F-bar"></span>
+      </nav>
+      <a class="F-support" href="#F">Support Us</a>
+    </div>
+  </div>
+</section>
+
+<div style="height:80px"></div>
+
+<script>
+  // Fill each stage with the shared hero.
+  const tpl = document.getElementById("hero-tpl");
+  document.querySelectorAll(".stage .scroller").forEach((s) => s.append(tpl.content.cloneNode(true)));
+
+  // Stop demo links from jumping the page.
+  document.querySelectorAll('.stage a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+
+  // Which demo section is at the top of a stage's scroller (0, 1, 2).
+  function sectionIndex(scroller) {
+    const secs = [...scroller.querySelectorAll("[data-sec]")];
+    let idx = 0;
+    secs.forEach((s, i) => { if (s.offsetTop - scroller.scrollTop <= 200) idx = i; });
+    return idx;
+  }
+  function onStageScroll(stageSel, fn) {
+    const sc = document.querySelector(stageSel + " .scroller");
+    let last = -1;
+    sc.addEventListener("scroll", () => { const i = sectionIndex(sc); if (i !== last) { last = i; fn(i); } });
+  }
+  const setOn = (links, i) => links.forEach((a, j) => a.classList.toggle("on", j === i));
+
+  // A — numbered links follow scroll
+  onStageScroll(".stage-A", (i) => setOn(document.querySelectorAll(".A-nav a"), i));
+
+  // B — island label and count follow scroll
+  const names = ["About", "Initiatives", "Impact", "Founders", "Gallery", "Contact"];
+  onStageScroll(".stage-B", (i) => {
+    const label = document.querySelector(".B-now .label");
+    label.style.opacity = 0;
+    setTimeout(() => { label.textContent = names[i]; label.style.opacity = 1; }, 200);
+    document.querySelector(".B-now .count").textContent = `0${i + 1}/06`;
+    setOn(document.querySelectorAll(".B-links a"), i);
+  });
+
+  // C — rail follows scroll
+  onStageScroll(".stage-C", (i) => setOn(document.querySelectorAll(".C-nav a"), i));
+
+  // D — curtain open/close and photo preview
+  const stageD = document.querySelector(".stage-D");
+  const menuBtn = stageD.querySelector(".D-menu");
+  menuBtn.addEventListener("click", () => {
+    const open = stageD.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  const preview = stageD.querySelector(".D-preview");
+  stageD.querySelectorAll(".D-links a").forEach((a, i) => {
+    const img = new Image(); img.src = a.dataset.img; img.alt = ""; if (i === 0) img.classList.add("show");
+    preview.append(img);
+    a.addEventListener("mouseenter", () => preview.querySelectorAll("img").forEach((im, j) => im.classList.toggle("show", j === i)));
+  });
+
+  // E — active tab follows scroll
+  onStageScroll(".stage-E", (i) => setOn(document.querySelectorAll(".E-tabs a"), i));
+
+  // F — live headline rolls, underline slides to active / hovered link
+  const fNav = document.querySelector(".F-nav"), fBar = fNav.querySelector(".F-bar");
+  const fLinks = [...fNav.querySelectorAll("a")];
+  let fActive = 0;
+  const moveBar = (a) => { fBar.style.left = a.offsetLeft + 14 + "px"; fBar.style.width = a.offsetWidth - 28 + "px"; };
+  fLinks.forEach((a) => a.addEventListener("mouseenter", () => moveBar(a)));
+  fNav.addEventListener("mouseleave", () => moveBar(fLinks[fActive]));
+  onStageScroll(".stage-F", (i) => {
+    fActive = i; setOn(fLinks, i); moveBar(fLinks[i]);
+    document.querySelector(".F-live div").style.transform = `translateY(-${i * 20}px)`;
+  });
+  document.fonts.ready.then(() => moveBar(fLinks[0]));
+</script>
+</body>
+</html>
