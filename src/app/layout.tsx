@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import SmoothScroll from "@/components/providers/SmoothScroll";
+import { IntroProvider } from "@/components/providers/Intro";
+import { INTRO_KEY } from "@/components/providers/intro-key";
+import Preloader from "@/components/Preloader";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Fraunces({
+  variable: "--font-display-src",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["SOFT", "opsz"],
+});
+
+const body = Plus_Jakarta_Sans({
+  variable: "--font-body-src",
   subsets: ["latin"],
 });
 
@@ -33,9 +44,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable}`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="grain min-h-full overflow-x-clip">
+        {/* Hide the intro before first paint on repeat visits or reduced motion */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("${INTRO_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-done")}catch(e){}`,
+          }}
+        />
+        <style>{`html.intro-done .preloader{display:none}`}</style>
+        <noscript>
+          <style>{`.preloader{display:none!important}`}</style>
+        </noscript>
+        <IntroProvider>
+          <SmoothScroll>
+            <Preloader />
+            {children}
+          </SmoothScroll>
+        </IntroProvider>
+      </body>
     </html>
   );
 }

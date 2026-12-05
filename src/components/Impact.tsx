@@ -1,62 +1,71 @@
+import { CountGroup, Counter, MaskText, Reveal } from "@/components/ui/motion";
+import { Spark } from "@/components/ui/icons";
+import { impactStats } from "@/data/site";
+
 export default function Impact() {
+  const [hero, ...rest] = impactStats;
+
   return (
-    <section id="impact" className="py-24 bg-gradient-to-br from-primary to-primary-dark text-white relative overflow-hidden">
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-72 h-72 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3" />
-      </div>
+    <section id="impact" className="py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Light card with the same blush/peach wash as the hero */}
+        {/* Counters start together once half the card is on screen */}
+        <CountGroup
+          amount={0.5}
+          className="relative isolate overflow-hidden rounded-[2rem] bg-white/60 p-8 ring-1 ring-line sm:p-12 lg:p-14"
+        >
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-[radial-gradient(55%_70%_at_0%_0%,var(--blush)_0%,transparent_70%),radial-gradient(45%_60%_at_100%_100%,#fff1e6_0%,transparent_70%)]"
+          />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="text-pink-200 font-semibold text-sm uppercase tracking-wider">
-            Our Impact
-          </span>
-          <h2 className="mt-3 text-4xl sm:text-5xl font-bold">
-            Creating Real Change
-          </h2>
-          <p className="mt-4 text-lg text-pink-100">
-            In just over a year, we have reached hundreds of people across
-            Haryana and beyond, building a movement for justice and equality.
-          </p>
-        </div>
+          <Reveal>
+            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-primary uppercase">
+              <Spark className="h-4 w-4" /> Our impact · 2025 — today
+            </p>
+          </Reveal>
 
-        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {[
-            {
-              number: "500+",
-              label: "Women & Children Reached",
-              desc: "Through legal aid camps and awareness drives",
-            },
-            {
-              number: "15+",
-              label: "Schools Visited",
-              desc: "Educating young minds about rights and safety",
-            },
-            {
-              number: "10+",
-              label: "Campaigns Run",
-              desc: "From safety awareness to gender equality",
-            },
-            {
-              number: "50+",
-              label: "Volunteers",
-              desc: "A growing network of changemakers",
-            },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-8"
-            >
-              <div className="text-4xl sm:text-5xl font-bold text-white">
-                {stat.number}
-              </div>
-              <div className="mt-2 text-lg font-semibold text-pink-100">
-                {stat.label}
-              </div>
-              <div className="mt-1 text-sm text-pink-200">{stat.desc}</div>
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+            {/* One big number */}
+            <div>
+              <p className="font-display text-[clamp(5.5rem,16vw,11rem)] leading-[0.85] font-light tracking-[-0.05em]">
+                <span className="bg-gradient-to-br from-primary via-primary-light to-accent bg-clip-text text-transparent">
+                  <Counter value={hero.value} suffix={hero.suffix} />
+                </span>
+              </p>
+              <p className="mt-4 font-display text-2xl text-ink sm:text-3xl">
+                {hero.label}
+              </p>
+              <p className="mt-1 text-ink-soft">{hero.desc}</p>
             </div>
-          ))}
-        </div>
+
+            <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] font-light tracking-tight text-ink lg:text-right">
+              <MaskText
+                segments={[
+                  { text: "In just over a year, a" },
+                  { text: "movement", className: "italic text-primary" },
+                  { text: "for justice and equality." },
+                ]}
+              />
+            </h2>
+          </div>
+
+          <dl className="mt-14 grid border-t border-line sm:grid-cols-3">
+            {rest.map((s, i) => (
+              <Reveal
+                key={s.label}
+                delay={i * 0.1}
+                className="border-b border-line py-8 sm:border-b-0 sm:px-8 sm:first:pl-0 sm:[&:not(:first-child)]:border-l"
+              >
+                <dt className="text-sm font-semibold text-ink-soft">{s.label}</dt>
+                <dd className="mt-4 font-display text-5xl font-light tracking-tight text-ink sm:text-6xl">
+                  <Counter value={s.value} suffix={s.suffix} />
+                </dd>
+                <dd className="mt-3 text-sm text-muted">{s.desc}</dd>
+              </Reveal>
+            ))}
+          </dl>
+        </CountGroup>
       </div>
     </section>
   );
