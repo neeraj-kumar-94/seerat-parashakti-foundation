@@ -2,7 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import { EASE, MaskText, Reveal } from "@/components/ui/motion";
 import { Spark } from "@/components/ui/icons";
 import { initiatives } from "@/data/site";
@@ -10,8 +16,10 @@ import { initiatives } from "@/data/site";
 /**
  * Sticky scroll-story: on large screens the photo panel stays pinned
  * while each initiative scrolls past; the photo cross-fades to match.
- * On phones the cards simply scroll in one after another: each card is
- * taller than a phone screen, so pinning them would hide their text.
+ * On phones the cards stack like a deck being dealt: each one pins a
+ * little lower than the last and the ones underneath sink back and dim.
+ * Every card is sized to fit between the header and the dock, with its
+ * text over the photo, so nothing is ever cut off while it is pinned.
  */
 export default function Initiatives() {
   const [active, setActive] = useState(0);
@@ -118,53 +126,61 @@ function Step({
     if (inView) onActive(index);
   }, [inView, onActive, index]);
 
+  // phones: once pinned, the card sinks back and dims while the next one
+  // slides up over it (the last card has nothing coming, so it stays put)
+  const last = index === initiatives.length - 1;
+  const { scrollYProgress: p } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const sink = useTransform(p, [0, 1], [1, last ? 1 : 0.9]);
+  const dim = useTransform(p, [0, 1], [0, last ? 0 : 0.5]);
+
   return (
-    <motion.li
+    <li
       ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.8, ease: EASE }}
-      className="lg:flex lg:min-h-[70svh] lg:items-center"
+      style={{ "--stack-top": `${5.25 + index * 0.85}rem` } as React.CSSProperties}
+      className="sticky top-[var(--stack-top)] lg:static lg:flex lg:min-h-[70svh] lg:items-center"
     >
-      <article
-        className={`w-full overflow-hidden rounded-[1.75rem] bg-white shadow-[0_18px_40px_-24px_rgba(29,20,32,0.3)] transition-opacity duration-700 ease-out-expo lg:rounded-none lg:bg-transparent lg:shadow-none ${
+      <motion.article
+        style={{ "--sink": sink, "--dim": dim } as unknown as React.CSSProperties}
+        className={`relative flex h-[clamp(22rem,calc(100svh-var(--stack-top)-6.5rem),36rem)] w-full origin-top flex-col justify-end overflow-hidden rounded-[1.75rem] bg-night shadow-[0_-14px_40px_-22px_rgba(29,20,32,0.45)] [scale:var(--sink)] transition-opacity duration-700 ease-out-expo lg:block lg:h-auto lg:rounded-none lg:bg-transparent lg:shadow-none lg:[scale:1] ${
           active ? "lg:opacity-100" : "lg:opacity-25"
         }`}
       >
-        {/* mobile photo: settles from a slight zoom as the card arrives */}
-        <div className="relative aspect-[4/3] overflow-hidden lg:hidden">
-          <motion.div
-            className="absolute inset-0"
-            initial={{ scale: 1.12 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, ease: EASE }}
-          >
-            <Image
-              src={item.photo.src}
-              alt={item.photo.alt}
-              fill
-              sizes="100vw"
-              className={`object-cover ${"focus" in item.photo ? item.photo.focus : ""}`}
-            />
-          </motion.div>
+        {/* mobile: the photo fills the card, the text sits on a dark fade */}
+        <div className="absolute inset-0 lg:hidden">
+          <Image
+            src={item.photo.src}
+            alt={item.photo.alt}
+            fill
+            sizes="100vw"
+            className={`object-cover ${"focus" in item.photo ? item.photo.focus : ""}`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-night via-night/80 via-45% to-transparent to-75%" />
         </div>
-        <div className="p-7 lg:p-0">
+
+        <div className="relative p-6 text-white lg:p-0 lg:text-ink">
           <div className="flex items-center gap-3">
             <span className={`h-2.5 w-2.5 rounded-full ${item.tone}`} />
-            <span className="text-xs font-semibold tracking-[0.25em] text-muted uppercase">
+            <span className="text-xs font-semibold tracking-[0.25em] text-white/70 uppercase lg:text-muted">
               {String(index + 1).padStart(2, "0")} — {item.tag}
             </span>
           </div>
-          <h3 className="mt-4 font-display text-3xl leading-tight font-normal text-ink sm:text-4xl lg:text-5xl">
+          <h3 className="mt-3 font-display text-[1.75rem] leading-tight font-normal sm:text-4xl lg:mt-4 lg:text-5xl">
             {item.title}
           </h3>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
+          <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-white/80 sm:text-base lg:mt-5 lg:text-lg lg:text-ink-soft">
             {item.description}
           </p>
         </div>
-      </article>
-    </motion.li>
+
+        {/* shade that deepens as the next card covers this one */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-night opacity-[var(--dim)] lg:hidden"
+        />
+      </motion.article>
+    </li>
   );
 }
