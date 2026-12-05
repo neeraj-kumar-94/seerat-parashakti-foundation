@@ -2,14 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  useScroll,
-  useTransform,
-  type MotionValue,
-} from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { EASE, MaskText, Reveal } from "@/components/ui/motion";
 import { Spark } from "@/components/ui/icons";
 import { initiatives } from "@/data/site";
@@ -17,17 +10,12 @@ import { initiatives } from "@/data/site";
 /**
  * Sticky scroll-story: on large screens the photo panel stays pinned
  * while each initiative scrolls past; the photo cross-fades to match.
- * On small screens the cards pin one on top of another as you scroll,
- * the ones underneath shrinking back like a deck being dealt.
+ * On phones the cards simply scroll in one after another: each card is
+ * taller than a phone screen, so pinning them would hide their text.
  */
 export default function Initiatives() {
   const [active, setActive] = useState(0);
   const current = initiatives[active];
-  const listRef = useRef<HTMLOListElement>(null);
-  const { scrollYProgress: listProgress } = useScroll({
-    target: listRef,
-    offset: ["start start", "end end"],
-  });
 
   return (
     <section id="initiatives" className="relative bg-paper-deep py-20 sm:py-28 lg:py-32">
@@ -96,7 +84,7 @@ export default function Initiatives() {
           </div>
 
           {/* scrolling list */}
-          <ol ref={listRef} className="flex flex-col gap-6 lg:gap-0">
+          <ol className="flex flex-col gap-6 lg:gap-0">
             {initiatives.map((item, i) => (
               <Step
                 key={item.title}
@@ -104,7 +92,6 @@ export default function Initiatives() {
                 active={active === i}
                 onActive={setActive}
                 item={item}
-                progress={listProgress}
               />
             ))}
           </ol>
@@ -119,17 +106,12 @@ function Step({
   index,
   active,
   onActive,
-  progress,
 }: {
   item: (typeof initiatives)[number];
   index: number;
   active: boolean;
   onActive: (i: number) => void;
-  progress: MotionValue<number>;
 }) {
-  // phones: cards further down the deck push the earlier ones back
-  const total = initiatives.length;
-  const stackScale = useTransform(progress, [index / total, 1], [1, 1 - (total - index - 1) * 0.04]);
   const ref = useRef<HTMLLIElement>(null);
   const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
   useEffect(() => {
@@ -137,26 +119,36 @@ function Step({
   }, [inView, onActive, index]);
 
   return (
-    <li
+    <motion.li
       ref={ref}
-      style={{ "--stack-top": `calc(5.5rem + ${index * 0.9}rem)` } as React.CSSProperties}
-      className="sticky top-[var(--stack-top)] lg:static lg:flex lg:min-h-[70svh] lg:items-center"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ duration: 0.8, ease: EASE }}
+      className="lg:flex lg:min-h-[70svh] lg:items-center"
     >
-      <motion.article
-        style={{ "--stack-scale": stackScale } as unknown as React.CSSProperties}
-        className={`w-full origin-top overflow-hidden shadow-[0_-12px_40px_-20px_rgba(29,20,32,0.25)] [scale:var(--stack-scale)] lg:shadow-none lg:[scale:1] rounded-[1.75rem] bg-white transition-all duration-700 ease-out-expo lg:rounded-none lg:bg-transparent ${
+      <article
+        className={`w-full overflow-hidden rounded-[1.75rem] bg-white shadow-[0_18px_40px_-24px_rgba(29,20,32,0.3)] transition-opacity duration-700 ease-out-expo lg:rounded-none lg:bg-transparent lg:shadow-none ${
           active ? "lg:opacity-100" : "lg:opacity-25"
         }`}
       >
-        {/* mobile photo */}
-        <div className="relative aspect-[4/3] lg:hidden">
-          <Image
-            src={item.photo.src}
-            alt={item.photo.alt}
-            fill
-            sizes="100vw"
-            className={`object-cover ${"focus" in item.photo ? item.photo.focus : ""}`}
-          />
+        {/* mobile photo: settles from a slight zoom as the card arrives */}
+        <div className="relative aspect-[4/3] overflow-hidden lg:hidden">
+          <motion.div
+            className="absolute inset-0"
+            initial={{ scale: 1.12 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, ease: EASE }}
+          >
+            <Image
+              src={item.photo.src}
+              alt={item.photo.alt}
+              fill
+              sizes="100vw"
+              className={`object-cover ${"focus" in item.photo ? item.photo.focus : ""}`}
+            />
+          </motion.div>
         </div>
         <div className="p-7 lg:p-0">
           <div className="flex items-center gap-3">
@@ -172,7 +164,7 @@ function Step({
             {item.description}
           </p>
         </div>
-      </motion.article>
-    </li>
+      </article>
+    </motion.li>
   );
 }
