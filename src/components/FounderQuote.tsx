@@ -5,7 +5,7 @@ import { founderQuote as q } from "@/data/site";
 /** A founder's words, set large between the team and the gallery. */
 export default function FounderQuote() {
   return (
-    <section aria-label={`A word from ${q.author}`} className="relative isolate overflow-hidden py-24 sm:py-32">
+    <section aria-label={`A word from ${q.author}`} className="relative isolate overflow-hidden py-20 sm:py-28 lg:py-32">
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-[radial-gradient(45%_55%_at_50%_50%,var(--blush)_0%,transparent_70%)]"

@@ -5,7 +5,7 @@ import Wordmark from "@/components/Wordmark";
 
 export default function Footer() {
   return (
-    <footer className="overflow-hidden pt-24 pb-8">
+    <footer className="overflow-hidden pt-20 pb-8 sm:pt-28 lg:pt-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>

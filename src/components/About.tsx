@@ -16,7 +16,7 @@ export default function About() {
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
 
   return (
-    <section id="about" className="relative py-28 sm:py-36">
+    <section id="about" className="relative py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-primary uppercase">

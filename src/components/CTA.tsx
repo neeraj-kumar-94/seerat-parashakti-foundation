@@ -4,7 +4,7 @@ import { contact, waysToHelp } from "@/data/site";
 
 export default function CTA() {
   return (
-    <section id="contact" className="py-20 sm:py-28">
+    <section id="contact" className="py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="relative isolate grid gap-12 overflow-hidden rounded-[2rem] bg-white/60 p-8 ring-1 ring-line sm:p-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:p-14">
           {/* same blush/peach wash as the Impact card, mirrored */}

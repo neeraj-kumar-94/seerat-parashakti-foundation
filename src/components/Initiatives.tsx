@@ -6,6 +6,9 @@ import {
   AnimatePresence,
   motion,
   useInView,
+  useScroll,
+  useTransform,
+  type MotionValue,
 } from "motion/react";
 import { EASE, MaskText, Reveal } from "@/components/ui/motion";
 import { Spark } from "@/components/ui/icons";
@@ -14,14 +17,20 @@ import { initiatives } from "@/data/site";
 /**
  * Sticky scroll-story: on large screens the photo panel stays pinned
  * while each initiative scrolls past; the photo cross-fades to match.
- * On small screens it becomes a simple stacked list of cards.
+ * On small screens the cards pin one on top of another as you scroll,
+ * the ones underneath shrinking back like a deck being dealt.
  */
 export default function Initiatives() {
   const [active, setActive] = useState(0);
   const current = initiatives[active];
+  const listRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress: listProgress } = useScroll({
+    target: listRef,
+    offset: ["start start", "end end"],
+  });
 
   return (
-    <section id="initiatives" className="relative bg-paper-deep py-28 sm:py-36">
+    <section id="initiatives" className="relative bg-paper-deep py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -65,7 +74,7 @@ export default function Initiatives() {
                     alt={current.photo.alt}
                     fill
                     sizes="45vw"
-                    className="object-cover"
+                    className={`object-cover ${"focus" in current.photo ? current.photo.focus : ""}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
                 </motion.div>
@@ -87,7 +96,7 @@ export default function Initiatives() {
           </div>
 
           {/* scrolling list */}
-          <ol className="flex flex-col gap-6 lg:gap-0">
+          <ol ref={listRef} className="flex flex-col gap-6 lg:gap-0">
             {initiatives.map((item, i) => (
               <Step
                 key={item.title}
@@ -95,6 +104,7 @@ export default function Initiatives() {
                 active={active === i}
                 onActive={setActive}
                 item={item}
+                progress={listProgress}
               />
             ))}
           </ol>
@@ -109,12 +119,17 @@ function Step({
   index,
   active,
   onActive,
+  progress,
 }: {
   item: (typeof initiatives)[number];
   index: number;
   active: boolean;
   onActive: (i: number) => void;
+  progress: MotionValue<number>;
 }) {
+  // phones: cards further down the deck push the earlier ones back
+  const total = initiatives.length;
+  const stackScale = useTransform(progress, [index / total, 1], [1, 1 - (total - index - 1) * 0.04]);
   const ref = useRef<HTMLLIElement>(null);
   const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
   useEffect(() => {
@@ -124,10 +139,12 @@ function Step({
   return (
     <li
       ref={ref}
-      className="lg:flex lg:min-h-[70svh] lg:items-center"
+      style={{ "--stack-top": `calc(5.5rem + ${index * 0.9}rem)` } as React.CSSProperties}
+      className="sticky top-[var(--stack-top)] lg:static lg:flex lg:min-h-[70svh] lg:items-center"
     >
-      <article
-        className={`w-full overflow-hidden rounded-[1.75rem] bg-white transition-all duration-700 ease-out-expo lg:rounded-none lg:bg-transparent ${
+      <motion.article
+        style={{ "--stack-scale": stackScale } as unknown as React.CSSProperties}
+        className={`w-full origin-top overflow-hidden shadow-[0_-12px_40px_-20px_rgba(29,20,32,0.25)] [scale:var(--stack-scale)] lg:shadow-none lg:[scale:1] rounded-[1.75rem] bg-white transition-all duration-700 ease-out-expo lg:rounded-none lg:bg-transparent ${
           active ? "lg:opacity-100" : "lg:opacity-25"
         }`}
       >
@@ -138,7 +155,7 @@ function Step({
             alt={item.photo.alt}
             fill
             sizes="100vw"
-            className="object-cover"
+            className={`object-cover ${"focus" in item.photo ? item.photo.focus : ""}`}
           />
         </div>
         <div className="p-7 lg:p-0">
@@ -155,7 +172,7 @@ function Step({
             {item.description}
           </p>
         </div>
-      </article>
+      </motion.article>
     </li>
   );
 }

@@ -12,6 +12,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { EASE } from "@/components/ui/motion";
+import { haptic, useIsTouch } from "@/lib/touch";
 import { photos } from "@/data/site";
 
 type Card = {
@@ -84,6 +85,10 @@ const cards: Card[] = [
  * inside drifts the other way for depth. The other photos step aside and
  * fade to a faded-print look. The foundation's seal is stamped onto the
  * corner and a handwritten-style label slides out underneath.
+ *
+ * On phones (no hover) the pile becomes a deck: the front photo carries the
+ * seal and label, swipe it left/right to send it to the back, or tap a photo
+ * behind to bring it forward.
  */
 export default function HeroCollage({
   ready,
@@ -94,12 +99,21 @@ export default function HeroCollage({
   parallax: MotionValue<number>[];
   children?: React.ReactNode;
 }) {
-  const [active, setActive] = useState<number | null>(null);
+  const touch = useIsTouch();
+  const [hovered, setHovered] = useState<number | null>(null);
+  // touch deck: card indices from back to front
+  const [order, setOrder] = useState([0, 1, 2]);
+  const [flying, setFlying] = useState<{ i: number; dir: number } | null>(null);
+  const front = order[order.length - 1];
+  const active = touch ? front : hovered;
+
+  const toBack = (i: number) => setOrder((o) => [i, ...o.filter((x) => x !== i)]);
+  const toFront = (i: number) => setOrder((o) => [...o.filter((x) => x !== i), i]);
 
   return (
     <div
       className="relative mx-auto h-[460px] w-full max-w-[520px] sm:h-[560px]"
-      onMouseLeave={() => setActive(null)}
+      onMouseLeave={() => !touch && setHovered(null)}
     >
       {cards.map((card, i) => (
         <CollageCard
@@ -108,11 +122,46 @@ export default function HeroCollage({
           ready={ready}
           y={parallax[card.pos]}
           state={active === null ? "rest" : active === i ? "lifted" : "aside"}
-          push={active === null ? 0 : Math.sign(card.pos - cards[active].pos)}
-          onEnter={() => setActive(i)}
+          // phones: no side-stepping (the screen is too narrow for it)
+          push={touch || active === null ? 0 : Math.sign(card.pos - cards[active].pos)}
+          // front card sits above the floating badge so its seal shows
+          z={touch ? (i === front ? 30 : 5 + order.indexOf(i) * 5) : undefined}
+          onEnter={() => !touch && setHovered(i)}
+          swipeable={touch && i === front && !flying}
+          flyDir={flying?.i === i ? flying.dir : 0}
+          onSwipe={(dir) => {
+            haptic(12);
+            setFlying({ i, dir });
+          }}
+          onFlown={() => {
+            toBack(i);
+            setFlying(null);
+          }}
+          onTapBehind={touch && i !== front ? () => (haptic(), toFront(i)) : undefined}
         />
       ))}
       {children}
+
+      {/* swipe hint + which photo is in front (phones only) */}
+      {touch && (
+        <div className="absolute inset-x-0 -bottom-9 flex items-center justify-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-muted uppercase">
+          <motion.span animate={{ x: [-3, 3, -3] }} transition={{ duration: 1.6, repeat: Infinity }}>
+            ←
+          </motion.span>
+          Swipe photos
+          <span className="flex gap-1.5">
+            {cards.map((c, i) => (
+              <span
+                key={c.story}
+                className={`h-1.5 rounded-full transition-all duration-500 ${i === front ? "w-5 bg-primary" : "w-1.5 bg-line"}`}
+              />
+            ))}
+          </span>
+          <motion.span animate={{ x: [3, -3, 3] }} transition={{ duration: 1.6, repeat: Infinity }}>
+            →
+          </motion.span>
+        </div>
+      )}
     </div>
   );
 }
@@ -123,14 +172,26 @@ function CollageCard({
   y,
   state,
   push,
+  z,
   onEnter,
+  swipeable,
+  flyDir,
+  onSwipe,
+  onFlown,
+  onTapBehind,
 }: {
   card: Card;
   ready: boolean;
   y: MotionValue<number>;
   state: "rest" | "lifted" | "aside";
   push: number;
+  z?: number;
   onEnter: () => void;
+  swipeable: boolean;
+  flyDir: number;
+  onSwipe: (dir: number) => void;
+  onFlown: () => void;
+  onTapBehind?: () => void;
 }) {
   const [entered, setEntered] = useState(false);
 
@@ -161,24 +222,40 @@ function CollageCard({
 
   return (
     <motion.div
-      style={{ y, zIndex: lifted ? 30 : card.z }}
+      style={{ y, zIndex: flyDir ? 40 : z ?? (lifted ? 30 : card.z) }}
       initial={{ opacity: 0, ...card.from }}
       animate={
-        ready
-          ? {
-              opacity: 1,
-              rotate: lifted ? 0 : card.rotate + push * 3,
-              scale: lifted ? 1.07 : aside ? 0.94 : 1,
-              x: push * 34,
-            }
-          : undefined
+        !ready
+          ? undefined
+          : flyDir
+            ? { x: flyDir * 520, rotate: flyDir * 28, opacity: 0 }
+            : {
+                opacity: 1,
+                rotate: lifted ? 0 : card.rotate + push * 3,
+                scale: lifted ? 1.07 : aside ? 0.94 : 1,
+                x: push * 34,
+              }
       }
       transition={
-        entered
-          ? { type: "spring", stiffness: 220, damping: 24 }
-          : { duration: 1.25, ease: EASE, delay: card.delay }
+        flyDir
+          ? { duration: 0.38, ease: [0.4, 0, 1, 1] }
+          : entered
+            ? { type: "spring", stiffness: 220, damping: 24 }
+            : { duration: 1.25, ease: EASE, delay: card.delay }
       }
-      onAnimationComplete={() => ready && setEntered(true)}
+      onAnimationComplete={() => {
+        if (flyDir) onFlown();
+        else if (ready) setEntered(true);
+      }}
+      drag={swipeable ? "x" : false}
+      dragSnapToOrigin
+      dragElastic={0.7}
+      onDragEnd={(_, info) => {
+        if (Math.abs(info.offset.x) > 70 || Math.abs(info.velocity.x) > 450) {
+          onSwipe(Math.sign(info.offset.x || info.velocity.x));
+        }
+      }}
+      onTap={onTapBehind}
       onMouseEnter={onEnter}
       onMouseMove={onMove}
       onMouseLeave={reset}

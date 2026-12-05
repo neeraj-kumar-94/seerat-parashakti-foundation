@@ -9,6 +9,7 @@ import FounderQuote from "@/components/FounderQuote";
 import Gallery from "@/components/Gallery";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
+import MobileDock from "@/components/MobileDock";
 
 export default function Home() {
   return (
@@ -32,6 +33,7 @@ export default function Home() {
         <CTA />
       </main>
       <Footer />
+      <MobileDock />
     </>
   );
 }

@@ -1,11 +1,19 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { MaskText, Reveal } from "@/components/ui/motion";
 import { Instagram, Spark } from "@/components/ui/icons";
 import { founders } from "@/data/site";
+import { haptic } from "@/lib/touch";
 
 export default function Founders() {
+  // phones: tap a portrait to flip its bio up (desktop uses hover)
+  const [open, setOpen] = useState<number | null>(null);
+
   return (
-    <section id="founders" className="py-28 sm:py-36">
+    <section id="founders" className="py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
           <div>
@@ -41,12 +49,49 @@ export default function Founders() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover object-top grayscale-[35%] transition-all duration-[1.2s] ease-out-expo group-hover:scale-105 group-hover:grayscale-0"
                   />
-                  {/* bio slides up on hover (always visible on touch below) */}
-                  <div className="absolute inset-0 hidden flex-col justify-end bg-gradient-to-t from-primary-dark/95 via-primary/70 to-transparent p-6 text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100 md:flex">
-                    <p className="translate-y-6 text-sm leading-relaxed transition-transform duration-700 ease-out-expo group-hover:translate-y-0">
+                  {/* bio slides up on hover (desktop) or on tap (phones) */}
+                  <div
+                    className={`pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-primary-dark/95 via-primary/70 to-transparent p-6 text-white transition-opacity duration-500 md:group-hover:opacity-100 md:group-focus-within:opacity-100 ${
+                      open === i ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    <p
+                      className={`text-[15px] leading-relaxed transition-transform duration-700 ease-out-expo md:text-sm md:group-hover:translate-y-0 ${
+                        open === i ? "translate-y-0" : "translate-y-6"
+                      }`}
+                    >
                       {f.bio}
                     </p>
                   </div>
+
+                  {/* phones: the whole portrait is a toggle */}
+                  <button
+                    type="button"
+                    aria-expanded={open === i}
+                    aria-label={`${open === i ? "Hide" : "Read"} ${f.name}'s story`}
+                    onClick={() => {
+                      haptic();
+                      setOpen(open === i ? null : i);
+                    }}
+                    className="absolute inset-0 md:hidden"
+                  />
+                  <AnimatePresence>
+                    {open !== i && (
+                      <motion.span
+                        aria-hidden
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-2 text-xs font-semibold text-ink shadow-lg backdrop-blur md:hidden"
+                      >
+                        <span className="relative flex h-2 w-2">
+                          <span className="absolute inset-0 animate-ping rounded-full bg-primary/60" />
+                          <span className="relative h-2 w-2 rounded-full bg-primary" />
+                        </span>
+                        Tap to read her story
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
                   <a
                     href={f.instagram}
                     target="_blank"
@@ -71,7 +116,6 @@ export default function Founders() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-4 leading-relaxed text-ink-soft md:hidden">{f.bio}</p>
                 </div>
               </article>
             </Reveal>

@@ -43,10 +43,14 @@ export const photos = {
   neighbourhood: {
     src: "/images/founders/sheetal.webp",
     alt: "A founder with children outside their homes",
+    // keep her face in frame when the photo is cropped wide
+    focus: "object-top",
   },
   safetySign: {
     src: "/images/gallery/safety-campaign.webp",
     alt: "A volunteer holding a placard reading 'Normalise safety, not harassment'",
+    // the placard is at the very top of the frame
+    focus: "object-top",
   },
   classroom: {
     src: "/images/gallery/classroom-session.webp",

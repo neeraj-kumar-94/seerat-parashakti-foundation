@@ -6,7 +6,7 @@ export default function Impact() {
   const [hero, ...rest] = impactStats;
 
   return (
-    <section id="impact" className="py-20 sm:py-28">
+    <section id="impact" className="py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Light card with the same blush/peach wash as the hero */}
         {/* Counters start together once half the card is on screen */}
@@ -50,18 +50,21 @@ export default function Impact() {
             </h2>
           </div>
 
-          <dl className="mt-14 grid border-t border-line sm:grid-cols-3">
+          {/* three across at every size; phones show number + label only */}
+          <dl className="mt-10 grid grid-cols-3 border-t border-line sm:mt-14">
             {rest.map((s, i) => (
               <Reveal
                 key={s.label}
                 delay={i * 0.1}
-                className="border-b border-line py-8 sm:border-b-0 sm:px-8 sm:first:pl-0 sm:[&:not(:first-child)]:border-l"
+                className="flex flex-col py-6 pl-3 first:pl-0 sm:px-8 sm:py-8 sm:first:pl-0 [&:not(:first-child)]:border-l [&:not(:first-child)]:border-line"
               >
-                <dt className="text-sm font-semibold text-ink-soft">{s.label}</dt>
-                <dd className="mt-4 font-display text-5xl font-light tracking-tight text-ink sm:text-6xl">
+                <dt className="order-2 mt-2 text-xs leading-snug font-semibold text-ink-soft sm:order-none sm:mt-0 sm:text-sm">
+                  {s.label}
+                </dt>
+                <dd className="order-1 font-display text-[2.4rem] leading-none font-light tracking-tight text-ink sm:order-none sm:mt-4 sm:text-6xl">
                   <Counter value={s.value} suffix={s.suffix} />
                 </dd>
-                <dd className="mt-3 text-sm text-muted">{s.desc}</dd>
+                <dd className="mt-3 hidden text-sm text-muted sm:block">{s.desc}</dd>
               </Reveal>
             ))}
           </dl>

@@ -6,16 +6,68 @@ import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { MaskText, Reveal } from "@/components/ui/motion";
 import { Instagram, Spark } from "@/components/ui/icons";
 import { contact, gallery } from "@/data/site";
+import { haptic } from "@/lib/touch";
 
 /**
  * Desktop: the section pins and vertical scroll moves the photo strip sideways.
- * Mobile: a native swipeable row with snap points.
+ * Mobile: a native swipeable row with snap points; the card in the middle
+ * stays full size while its neighbours shrink and dim, with dots below.
  */
 export default function Gallery() {
   const ref = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   // how far the strip must travel so the last card ends inside the screen
   const [distance, setDistance] = useState(0);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState(0);
+  const currentRef = useRef(0);
+
+  // phones: scale/dim each card by its distance from the row's centre
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const mid = row.scrollLeft + row.clientWidth / 2;
+      let best = 0;
+      let bestD = Infinity;
+      [...row.children].forEach((el, i) => {
+        const card = el as HTMLElement;
+        const centre = card.offsetLeft + card.offsetWidth / 2;
+        const d = Math.min(1, Math.abs(centre - mid) / card.offsetWidth);
+        card.style.transform = `scale(${1 - d * 0.1})`;
+        card.style.opacity = String(1 - d * 0.45);
+        if (d < bestD) {
+          bestD = d;
+          best = i;
+        }
+      });
+      if (currentRef.current !== best) {
+        currentRef.current = best;
+        haptic(5);
+        setCurrent(best);
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    onScroll();
+    row.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      row.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const goTo = (i: number) => {
+    const row = rowRef.current;
+    const card = row?.children[i] as HTMLElement | undefined;
+    if (!row || !card) return;
+    row.scrollTo({ left: card.offsetLeft - (row.clientWidth - card.offsetWidth) / 2, behavior: "smooth" });
+  };
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -108,13 +160,40 @@ export default function Gallery() {
       </section>
 
       {/* Mobile / tablet: swipe row */}
-      <section className="py-28 lg:hidden">
+      <section className="py-20 sm:py-28 lg:hidden">
         {header}
         <div
-          className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:px-8"
-          data-lenis-prevent
+          ref={rowRef}
+          className="relative mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[11vw] pb-4 [scrollbar-width:none] sm:px-[26vw] [&>figure]:transition-[transform,opacity] [&>figure]:duration-200 [&>figure]:ease-out"
         >
           {gallery.map(card)}
+        </div>
+
+        {/* position: counter + tappable dots */}
+        <div className="mt-6 flex items-center justify-center gap-4 px-5">
+          <span className="w-12 text-right font-display text-sm text-ink tabular-nums">
+            {String(current + 1).padStart(2, "0")}
+          </span>
+          <div className="flex items-center gap-1.5">
+            {gallery.map((g, i) => (
+              <button
+                key={g.title}
+                type="button"
+                aria-label={`Show photo ${i + 1}: ${g.title}`}
+                onClick={() => goTo(i)}
+                className="flex h-6 items-center"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-500 ease-out-expo ${
+                    i === current ? "w-6 bg-primary" : "w-1.5 bg-ink/15"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+          <span className="w-12 font-display text-sm text-muted tabular-nums">
+            {String(gallery.length).padStart(2, "0")}
+          </span>
         </div>
       </section>
     </div>
