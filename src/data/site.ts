@@ -187,12 +187,12 @@ export const founders = [
     photo: "/images/founders/pavitra-office.webp",
   },
   {
-    name: "Sheetal Chauhan",
+    name: "Adv. Sheetal Chauhan",
     role: "Director & Co-Founder",
     bio: "A dedicated social worker and visionary leader, Sheetal's commitment to community welfare and women's empowerment has been instrumental in shaping the foundation's outreach programmes.",
-    credentials: ["Social Worker", "Community Leader"],
+    credentials: ["Advocate", "Social Worker", "Community Leader"],
     instagram: "https://www.instagram.com/ctlchauhan/",
-    photo: "/images/founders/sheetal.webp",
+    photo: "/images/founders/sheetal-portrait.webp",
   },
   {
     name: "Adv. Nisha Rana",

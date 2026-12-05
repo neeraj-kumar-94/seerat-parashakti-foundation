@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OG image variations — Seerat Parashakti Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #fbf7f2; --paper-deep: #f3ebe1; --line: #e8ddd2; --ink: #1d1420; --ink-soft: #4a3f4d; --muted: #7a6f7d;
+    --primary: #e8177f; --primary-dark: #c4106a; --blush: #fde7f1; --accent: #e8590c; --gold: #f59f00; --night: #170f19;
+    --serif: "Fraunces", Georgia, serif; --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e9e1d7; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; }
+
+  /* ---------- page chrome ---------- */
+  .intro { max-width: 1240px; margin: 0 auto; padding: 48px 20px 8px; }
+  .intro h1 { font-family: var(--serif); font-weight: 300; font-size: 44px; letter-spacing: -.03em; }
+  .intro h1 em { color: var(--primary); }
+  .intro p { margin-top: 8px; color: var(--ink-soft); max-width: 720px; line-height: 1.6; font-size: 15px; }
+  .variant { max-width: 1240px; margin: 0 auto; padding: 28px 20px; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 12px; flex-wrap: wrap; }
+  .head .tag { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: var(--primary); text-transform: uppercase; }
+  .head h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; letter-spacing: -.02em; }
+  .head p { color: var(--ink-soft); font-size: 13px; max-width: 560px; line-height: 1.5; margin-top: 2px; }
+  .previews { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .previews { grid-template-columns: 1fr; } }
+
+  /* each OG frame is drawn at its real 1200×630 size and scaled to fit */
+  .fit { position: relative; width: 100%; aspect-ratio: 1200 / 630; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(29,20,32,.5); background: #fff; }
+  .og { position: absolute; top: 0; left: 0; width: 1200px; height: 630px; transform-origin: 0 0; overflow: hidden; }
+
+  /* how it shows in a WhatsApp / social chat */
+  .chat { background: #0b141a; border-radius: 14px; padding: 14px; }
+  .bubble { background: #005c4b; border-radius: 10px; overflow: hidden; color: #e9edef; font-size: 12.5px; }
+  .bubble .thumb { position: relative; aspect-ratio: 1200/630; overflow: hidden; }
+  .bubble .thumb .og { transform-origin: 0 0; }
+  .bubble .meta { padding: 8px 10px; background: #025144; }
+  .bubble .meta b { display: block; font-size: 13px; margin-bottom: 2px; }
+  .bubble .meta span { color: #b6c7c2; font-size: 11.5px; }
+  .bubble .link { padding: 8px 10px 10px; color: #53bdeb; }
+  .chat-label { color: #8696a0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+
+  /* ---------- shared bits ---------- */
+  .logo { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; box-shadow: 0 10px 24px -10px rgba(232,23,127,.6); flex: none; }
+  .logo img { width: 100%; height: 100%; object-fit: cover; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand b { font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: -.01em; }
+  .brand small { display: block; font-size: 15px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+  .url { font-size: 18px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+  .photo { position: absolute; overflow: hidden; border-radius: 26px; border: 10px solid #fff; box-shadow: 0 30px 60px -24px rgba(29,20,32,.45); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .motto { font-family: var(--serif); font-weight: 300; letter-spacing: -.035em; line-height: .98; }
+  .motto em { font-style: italic; }
+
+  /* A · Editorial collage */
+  .a { background: var(--paper); }
+  .a::before { content: ""; position: absolute; inset: 0; background: radial-gradient(55% 70% at 85% 20%, var(--blush), transparent 70%), radial-gradient(40% 50% at 5% 100%, #fff1e6, transparent 70%); }
+  .a .left { position: absolute; left: 72px; top: 64px; bottom: 60px; width: 600px; display: flex; flex-direction: column; justify-content: space-between; }
+  .a .motto { font-size: 104px; color: var(--ink); }
+  .a .r { color: var(--primary); } .a .j { color: var(--accent); }
+  .a .sub { font-size: 22px; color: var(--ink-soft); line-height: 1.45; max-width: 520px; }
+
+  /* B · Full photo */
+  .b { background: var(--night); }
+  .b > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .b::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 0%, var(--night) 38%, rgba(23,15,25,.55) 50%, rgba(23,15,25,0) 64%); }
+  .b .content { position: absolute; z-index: 1; left: 72px; top: 64px; bottom: 60px; width: 600px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+  .b .brand small { color: rgba(255,255,255,.6); }
+  .b .motto { font-size: 92px; }
+  .b .motto em { color: #ff5fa8; }
+  .b .pill { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 12px 22px; border-radius: 99px; background: var(--primary); font-weight: 700; font-size: 20px; }
+
+  /* C · Magenta seal */
+  .c { background: radial-gradient(90% 120% at 100% 0%, #f04d9a 0%, var(--primary) 40%, var(--primary-dark) 100%); color: #fff; }
+  .c .ring { position: absolute; right: 90px; top: 50%; width: 400px; height: 400px; transform: translateY(-50%); }
+  .c .ring .seal { position: absolute; inset: 52px; border-radius: 50%; overflow: hidden; box-shadow: 0 40px 80px -20px rgba(0,0,0,.45); border: 10px solid #fff; }
+  .c .ring .seal img { width: 100%; height: 100%; object-fit: cover; }
+  .c .ring svg { position: absolute; inset: 0; }
+  .c .content { position: absolute; left: 72px; top: 64px; bottom: 60px; width: 620px; display: flex; flex-direction: column; justify-content: space-between; }
+  .c .eyebrow { font-size: 18px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; opacity: .85; }
+  .c .motto { font-size: 100px; }
+  .c .name { font-family: var(--serif); font-size: 34px; font-weight: 600; }
+  .c .name small { display: block; font-family: var(--sans); font-size: 19px; font-weight: 500; opacity: .8; margin-top: 6px; }
+
+  /* D · Mosaic */
+  .d { background: var(--night); display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 8px; padding: 8px; }
+  .d .tile { overflow: hidden; border-radius: 16px; }
+  .d .tile img { width: 100%; height: 100%; object-fit: cover; }
+  .d .card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 640px; background: var(--paper); border-radius: 30px; padding: 44px 48px; text-align: center; box-shadow: 0 40px 80px -20px rgba(0,0,0,.6); }
+  .d .card .logo { margin: 0 auto 18px; width: 84px; height: 84px; }
+  .d .card h3 { font-family: var(--serif); font-weight: 600; font-size: 44px; letter-spacing: -.02em; line-height: 1.05; }
+  .d .card p { margin-top: 14px; font-family: var(--serif); font-size: 26px; font-weight: 300; }
+  .d .card p em { color: var(--primary); }
+
+  /* E · Founder quote */
+  .e { background: var(--paper); }
+  .e::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 60% at 50% 45%, var(--blush), transparent 70%); }
+  .e .mark { position: absolute; left: 50%; top: -60px; transform: translateX(-50%); font-family: var(--serif); font-size: 520px; line-height: 1; color: rgba(232,23,127,.08); }
+  .e .inner { position: absolute; inset: 64px 90px 56px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+  .e blockquote { font-family: var(--serif); font-weight: 300; font-size: 58px; line-height: 1.13; letter-spacing: -.02em; }
+  .e blockquote em { color: var(--primary); }
+  .e .who { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 99px; padding: 8px 28px 8px 8px; box-shadow: 0 18px 40px -24px rgba(29,20,32,.4); text-align: left; }
+  .e .who .av { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; }
+  .e .who .av img { width: 100%; height: 100%; object-fit: cover; }
+  .e .who b { font-family: var(--serif); font-size: 22px; font-weight: 600; display: block; }
+  .e .who span { color: var(--primary); font-size: 16px; font-weight: 600; }
+
+  /* F · Impact number */
+  .f { background: var(--paper); }
+  .f::before { content: ""; position: absolute; inset: 0; background: radial-gradient(55% 70% at 0% 0%, var(--blush), transparent 70%), radial-gradient(45% 60% at 100% 100%, #fff1e6, transparent 70%); }
+  .f .left { position: absolute; left: 72px; top: 64px; bottom: 60px; width: 640px; display: flex; flex-direction: column; justify-content: space-between; }
+  .f .num { font-family: var(--serif); font-weight: 300; font-size: 230px; line-height: .8; letter-spacing: -.06em; background: linear-gradient(120deg, var(--primary), #f04d9a 45%, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .f .label { font-family: var(--serif); font-size: 40px; margin-top: 18px; }
+  .f .stats { display: flex; gap: 40px; border-top: 1px solid var(--line); padding-top: 22px; }
+  .f .stats div b { font-family: var(--serif); font-weight: 400; font-size: 44px; display: block; }
+  .f .stats div span { font-size: 16px; color: var(--ink-soft); font-weight: 600; }
+  .f .stack { position: absolute; right: 60px; top: 50px; width: 400px; height: 530px; }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <h1>OG image — <em>link preview</em></h1>
+    <p>Jab koi website ka link WhatsApp, Instagram, LinkedIn ya Facebook par share karega, yahi image dikhegi. Har option asli size (1200×630) par bana hai. Right side mein dikhaya hai ki WhatsApp chat mein kaisa lagega.</p>
+  </div>
+
+  <!-- A -->
+  <section class="variant">
+    <div class="head"><div><div class="tag">A</div><h2>Editorial collage</h2><p>Website ke hero jaisa: motto bada, right mein teen tedhi photos. Site kholne par wahi feel milti hai.</p></div></div>
+    <div class="previews">
+      <div class="fit"><div class="og a">
+        <div class="left">
+          <div class="brand"><div class="logo"><img src="../public/logo.jpg" alt=""></div><div><b>Seerat Parashakti Foundation</b><small>NGO · Haryana, India</small></div></div>
+          <p class="motto">For <em class="r">Rights,</em><br>For <em class="j">Justice,</em><br>For <b style="font-weight:500">Change.</b></p>
+          <p class="sub">Free legal aid, awareness and education for women and children.</p>
+        </div>
+        <div class="photo" style="left:700px;top:70px;width:250px;height:330px;transform:rotate(-7deg)"><img src="../public/images/founders/nisha-field.webp" alt=""></div>
+        <div class="photo" style="left:820px;top:150px;width:290px;height:370px;transform:rotate(3deg)"><img src="../public/images/gallery/girls-smiles.webp" alt=""></div>
+        <div class="photo" style="left:930px;top:300px;width:220px;height:280px;transform:rotate(8deg)"><img src="../public/images/gallery/community-outreach.webp" alt=""></div>
+      </div></div>
+      <div class="chat-slot"></div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="variant">
+    <div class="head"><div><div class="tag">B</div><h2>Full photo</h2><p>Ek asli, emotional photo poore frame mein. Chat mein sabse zyada dhyaan kheenchne wala, kyunki log chehre dekh kar rukte hain.</p></div></div>
+    <div class="previews">
+      <div class="fit"><div class="og b">
+        <img src="../public/images/gallery/girls-smiles.webp" alt="" style="left:440px;width:760px;object-position:50% 30%">
+        <div class="content">
+          <div class="brand"><div class="logo"><img src="../public/logo.jpg" alt=""></div><div><b>Seerat Parashakti Foundation</b><small>NGO · Haryana, India</small></div></div>
+          <p class="motto">Every woman.<br>Every child.<br><em>Their rights.</em></p>
+          <span class="pill">♥ Free legal aid &amp; awareness</span>
+        </div>
+      </div></div>
+      <div class="chat-slot"></div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="variant">
+    <div class="head"><div><div class="tag">C</div><h2>Magenta seal</h2><p>Brand ka magenta rang, logo bada aur preloader wali gradient ring ke saath. Chhote thumbnail mein bhi turant pehchaan mein aata hai.</p></div></div>
+    <div class="previews">
+      <div class="fit"><div class="og c">
+        <div class="content">
+          <p class="eyebrow">Empowering women &amp; children</p>
+          <p class="motto">For <em>Rights,</em><br>For <em>Justice,</em><br>For Change.</p>
+          <p class="name">Seerat Parashakti Foundation<small>Free legal aid · Awareness · Education</small></p>
+        </div>
+        <div class="ring">
+          <svg viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#ffd2a8"/><stop offset="1" stop-color="#f59f00"/></linearGradient></defs>
+            <circle cx="200" cy="200" r="186" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+            <circle cx="200" cy="200" r="186" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" stroke-dasharray="1168" stroke-dashoffset="230" transform="rotate(-90 200 200)"/>
+            <circle cx="200" cy="200" r="168" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-dasharray="2 9" stroke-linecap="round"/>
+          </svg>
+          <div class="seal"><img src="../public/logo.jpg" alt=""></div>
+        </div>
+      </div></div>
+      <div class="chat-slot"></div>
+    </div>
+  </section>
+
+  <!-- D -->
+  <section class="variant">
+    <div class="head"><div><div class="tag">D</div><h2>Mosaic of our work</h2><p>Kaam ki 8 asli photos ka grid, beech mein naam ka card. Ek nazar mein dikhta hai ki NGO zameen par kaam karta hai.</p></div></div>
+    <div class="previews">
+      <div class="fit"><div class="og d">
+        <div class="tile"><img src="../public/images/gallery/safety-campaign.webp" alt="" style="object-position:50% 10%"></div>
+        <div class="tile"><img src="../public/images/gallery/classroom-session.webp" alt="" style="object-position:right"></div>
+        <div class="tile"><img src="../public/images/gallery/girls-smiles.webp" alt=""></div>
+        <div class="tile"><img src="../public/images/gallery/basti-outreach.webp" alt=""></div>
+        <div class="tile"><img src="../public/images/gallery/community-outreach.webp" alt=""></div>
+        <div class="tile"><img src="../public/images/gallery/campus-group.webp" alt=""></div>
+        <div class="tile"><img src="../public/images/founders/nisha-field.webp" alt=""></div>
+        <div class="tile"><img src="../public/images/gallery/community-evening.webp" alt=""></div>
+        <div class="card">
+          <div class="logo"><img src="../public/logo.jpg" alt=""></div>
+          <h3>Seerat Parashakti Foundation</h3>
+          <p>For <em>Rights</em>, For <em>Justice</em>, For Change.</p>
+        </div>
+      </div></div>
+      <div class="chat-slot"></div>
+    </div>
+  </section>
+
+  <!-- E -->
+  <section class="variant">
+    <div class="head"><div><div class="tag">E</div><h2>Founder's words</h2><p>Pavitra ka quote. Ek strong line jo share karne layak lagti hai, saath mein founder ka chehra.</p></div></div>
+    <div class="previews">
+      <div class="fit"><div class="og e">
+        <span class="mark">&ldquo;</span>
+        <div class="inner">
+          <div class="brand"><div class="logo" style="width:52px;height:52px"><img src="../public/logo.jpg" alt=""></div><div><b style="font-size:21px">Seerat Parashakti Foundation</b></div></div>
+          <blockquote>&ldquo;When a woman knows her rights, she becomes <em>a force</em> that no injustice can easily silence.&rdquo;</blockquote>
+          <div class="who"><div class="av"><img src="../public/images/founders/pavitra-avatar.webp" alt=""></div><div><b>Adv. Pavitra Yadav</b><span>Director &amp; Co-Founder</span></div></div>
+        </div>
+      </div></div>
+      <div class="chat-slot"></div>
+    </div>
+  </section>
+
+  <!-- F -->
+  <section class="variant">
+    <div class="head"><div><div class="tag">F</div><h2>Impact first</h2><p>Bada "500+" number. Pehli hi nazar mein bharosa deta hai ki NGO sach mein logon tak pahunch raha hai.</p></div></div>
+    <div class="previews">
+      <div class="fit"><div class="og f">
+        <div class="left">
+          <div class="brand"><div class="logo"><img src="../public/logo.jpg" alt=""></div><div><b>Seerat Parashakti Foundation</b><small>NGO · Haryana, India</small></div></div>
+          <div><p class="num">500+</p><p class="label">women &amp; children reached</p></div>
+          <div class="stats"><div><b>15+</b><span>Schools visited</span></div><div><b>10+</b><span>Campaigns</span></div><div><b>50+</b><span>Volunteers</span></div></div>
+        </div>
+        <div class="stack">
+          <div class="photo" style="left:0;top:20px;width:250px;height:320px;transform:rotate(-6deg)"><img src="../public/images/gallery/basti-outreach.webp" alt=""></div>
+          <div class="photo" style="left:150px;top:170px;width:250px;height:320px;transform:rotate(5deg)"><img src="../public/images/gallery/classroom-session.webp" alt="" style="object-position:right"></div>
+        </div>
+      </div></div>
+      <div class="chat-slot"></div>
+    </div>
+  </section>
+
+<script>
+  // scale every 1200×630 frame to its box
+  function fit() {
+    document.querySelectorAll(".fit, .bubble .thumb").forEach((box) => {
+      const og = box.querySelector(".og");
+      og.style.transform = `scale(${box.clientWidth / 1200})`;
+    });
+  }
+  // build a WhatsApp-style preview next to each design from the same frame
+  document.querySelectorAll(".variant").forEach((v) => {
+    const og = v.querySelector(".fit .og");
+    v.querySelector(".chat-slot").innerHTML = `
+      <div class="chat"><p class="chat-label">WhatsApp preview</p>
+        <div class="bubble"><div class="thumb"></div>
+          <div class="meta"><b>Seerat Parashakti Foundation — For Rights, For Justice, For Change</b><span>Free legal aid, awareness and education for women and children.</span></div>
+          <div class="link">(website link)</div></div></div>`;
+    v.querySelector(".bubble .thumb").appendChild(og.cloneNode(true));
+  });
+  addEventListener("resize", fit);
+  addEventListener("load", fit);
+  fit();
+
+  // ?solo=a … ?solo=f shows one frame alone at 1200×630 (used to export the PNG)
+  const solo = new URLSearchParams(location.search).get("solo");
+  if (solo) {
+    const frame = document.querySelector(`.fit .og.${solo}`);
+    document.body.innerHTML = "";
+    document.body.style.cssText = "margin:0;width:1200px;height:630px;overflow:hidden;background:#fff";
+    frame.style.transform = "none";
+    document.body.appendChild(frame);
+  }
+</script>
+</body>
+</html>
