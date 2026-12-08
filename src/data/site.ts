@@ -200,7 +200,7 @@ export const founders = [
     bio: "An advocate and student leader, Nisha combines legal practice with grassroots activism. Her energy and leadership drive the foundation's campaigns for safety and equality.",
     credentials: ["Advocate", "Student Leader"],
     instagram: "https://www.instagram.com/i.nisharana/",
-    photo: "/images/founders/nisha-field.webp",
+    photo: "/images/founders/nisha-portrait.webp",
   },
 ];
 
