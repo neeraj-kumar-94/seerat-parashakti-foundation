@@ -13,7 +13,7 @@ export default function Founders() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="founders" className="py-20 sm:py-28 lg:py-32">
+    <section id="founders" className="bg-paper-deep py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
           <div>
@@ -41,7 +41,7 @@ export default function Founders() {
           {founders.map((f, i) => (
             <Reveal as="li" key={f.name} delay={i * 0.12} className={i === 1 ? "md:mt-16" : ""}>
               <article className="group">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-paper-deep">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-line">
                   <Image
                     src={f.photo}
                     alt={`Portrait of ${f.name}`}
