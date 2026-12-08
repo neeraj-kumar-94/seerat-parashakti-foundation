@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hero on one screen — variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1d1420; --ink-soft: #4a3f4d; --muted: #7a6f7d;
+    --paper: #fbf7f2; --paper-deep: #f3ebe1; --line: #e8ddd2;
+    --primary: #e8177f; --primary-dark: #c4106a; --blush: #fde7f1;
+    --accent: #e8590c; --gold: #f59f00; --night: #170f19;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Plus Jakarta Sans", system-ui, sans-serif;
+    --ease: cubic-bezier(.16,1,.3,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ece4da; font-family: var(--body); color: var(--ink); padding: 56px 40px 120px; }
+  img { display: block; max-width: 100%; }
+  .page-head { max-width: 1200px; margin: 0 auto 40px; }
+  .page-head h1 { font-family: var(--display); font-weight: 300; font-size: 44px; letter-spacing: -.02em; }
+  .page-head p { margin-top: 10px; color: var(--ink-soft); max-width: 820px; line-height: 1.6; }
+  .opt { max-width: 1200px; margin: 0 auto 72px; }
+  .opt-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .opt-head b { font-family: var(--display); font-size: 28px; font-weight: 400; white-space: nowrap; }
+  .opt-head span { color: var(--ink-soft); font-size: 14px; }
+  .opt-head em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+
+  /* every frame is one "screen"; sizes use container units so it fits any screen */
+  .frame { position: relative; height: 700px; container-type: size; overflow: hidden; border-radius: 22px; background: var(--paper); box-shadow: 0 30px 60px -30px rgba(29,20,32,.35); isolation: isolate; }
+  .frame::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 50% at 85% 20%, var(--blush), transparent 70%), radial-gradient(40% 40% at 10% 90%, #fff1e6, transparent 70%); }
+  .frame .fold { position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-bottom: 2px dashed rgba(232,23,127,.0); }
+  body.solo { padding: 0; background: var(--paper); }
+  body.solo .page-head, body.solo .opt-head { display: none; }
+  body.solo .opt { max-width: none; margin: 0; }
+  body.solo .frame { height: 100vh; border-radius: 0; box-shadow: none; }
+
+  /* mock site header (the real one floats over the hero) */
+  .hdr { position: absolute; top: 16px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; z-index: 30; }
+  .hdr .logo { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.85); border-radius: 999px; padding: 5px 14px 5px 5px; font-family: var(--display); font-size: 13px; line-height: 1.05; box-shadow: 0 8px 20px -12px rgba(0,0,0,.25); }
+  .hdr .logo img { width: 34px; height: 34px; border-radius: 50%; }
+  .hdr .logo small { display: block; font-family: var(--body); font-size: 7px; letter-spacing: .2em; color: var(--muted); }
+  .hdr .mid { background: var(--night); color: #fff; border-radius: 999px; padding: 10px 10px 10px 20px; font-size: 13px; display: flex; gap: 40px; align-items: center; }
+  .hdr .mid i { font-style: normal; background: rgba(255,255,255,.12); border-radius: 999px; padding: 6px 12px; font-size: 12px; }
+  .hdr .sup { background: rgba(255,255,255,.85); border-radius: 999px; padding: 9px 16px; font-size: 12px; font-weight: 600; }
+  .hdr.light .logo, .hdr.light .sup { background: rgba(255,255,255,.92); }
+
+  /* shared hero bits */
+  .pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.6); border-radius: 999px; padding: 6px 14px; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px rgba(232,23,127,.18); }
+  .h1 { font-family: var(--display); font-weight: 300; letter-spacing: -.035em; line-height: .95; color: var(--ink); }
+  .h1 .r { font-style: italic; font-weight: 400; color: var(--primary); }
+  .h1 .j { font-style: italic; font-weight: 400; color: var(--accent); }
+  .h1 .c { font-weight: 500; }
+  .lead { color: var(--ink-soft); line-height: 1.6; }
+  .ctas { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; background: var(--primary); color: #fff; font-weight: 600; border-radius: 999px; padding: 7px 7px 7px 24px; box-shadow: 0 18px 40px -14px var(--primary); font-size: 15px; white-space: nowrap; }
+  .btn span { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--primary); display: grid; place-items: center; font-size: 15px; }
+  .link { font-weight: 600; font-size: 15px; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 8px; padding: 0 12px; white-space: nowrap; }
+  .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; border-top: 1px solid var(--line); }
+  .stats div { padding: 0 28px; border-left: 1px solid var(--line); }
+  .stats div:first-child { padding-left: 0; border-left: 0; }
+  .stats dt { font-size: 11px; color: var(--muted); }
+  .stats dd { font-family: var(--display); font-weight: 500; color: var(--ink); line-height: 1.1; }
+
+  /* collage of three tilted photos + spinning badge */
+  .collage { position: relative; }
+  .collage .ph { position: absolute; border: 7px solid #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px -28px rgba(29,20,32,.45); background: var(--line); }
+  .collage .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .collage .p1 { left: 0; top: 4%; width: 46%; height: 66%; transform: rotate(-6deg); }
+  .collage .p2 { left: 26%; top: 18%; width: 50%; height: 68%; transform: rotate(2deg); z-index: 1; }
+  .collage .p3 { right: 0; bottom: 2%; width: 46%; height: 64%; transform: rotate(5deg); z-index: 2; }
+  .badge { position: absolute; width: 96px; height: 96px; display: grid; place-items: center; z-index: 5; }
+  .badge svg { position: absolute; inset: 0; animation: spin 18s linear infinite; }
+  .badge b { width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 18px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .scroll { position: absolute; left: 50%; bottom: 2.6cqh; transform: translateX(-50%); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+
+  /* ---------- A · fitted ---------- */
+  .a .wrap { position: absolute; inset: 0; display: grid; grid-template-columns: 1.1fr .9fr; gap: 3cqw; align-items: center; padding: 12cqh 7cqw 7cqh; }
+  .a .h1 { font-size: min(6.4cqw, 13cqh); margin-top: 3cqh; }
+  .a .lead { font-size: clamp(14px, 2.3cqh, 18px); margin-top: 3cqh; max-width: 520px; }
+  .a .ctas { margin-top: 3.6cqh; }
+  .a .stats { margin-top: 4.5cqh; padding-top: 2.4cqh; }
+  .a .stats dd { font-size: clamp(20px, 4cqh, 30px); }
+  .a .collage { height: 72cqh; }
+  .a .badge { top: -2%; right: 4%; }
+
+  /* ---------- B · numbers on the photos ---------- */
+  .b .wrap { position: absolute; inset: 0; display: grid; grid-template-columns: 1.05fr .95fr; gap: 4cqw; align-items: center; padding: 12cqh 7cqw 6cqh; }
+  .b .h1 { font-size: min(7cqw, 15cqh); margin-top: 3cqh; }
+  .b .lead { font-size: clamp(14px, 2.4cqh, 18px); margin-top: 3.2cqh; max-width: 500px; }
+  .b .ctas { margin-top: 4cqh; }
+  .b .collage { height: 74cqh; }
+  .b .chip { position: absolute; z-index: 6; background: #fff; border-radius: 18px; padding: 10px 16px 10px 12px; display: flex; align-items: center; gap: 10px; box-shadow: 0 20px 40px -20px rgba(29,20,32,.45); animation: bob 5s ease-in-out infinite; }
+  .b .chip b { font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1; }
+  .b .chip small { display: block; font-size: 10.5px; color: var(--muted); }
+  .b .chip .ic { width: 32px; height: 32px; border-radius: 10px; background: var(--blush); color: var(--primary); display: grid; place-items: center; font-size: 15px; }
+  .b .c1 { left: -6%; bottom: 10%; }
+  .b .c2 { right: -3%; top: 8%; animation-delay: -1.6s; }
+  .b .c3 { left: 6%; top: 0; animation-delay: -3.2s; }
+  .b .c1 b { color: var(--primary); }
+  .b .badge { left: 40%; top: -6%; }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+
+  /* ---------- C · full-bleed photo ---------- */
+  .c .frame::before { display: none; }
+  .c .bg { position: absolute; inset: 0; z-index: -1; }
+  .c .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
+  .c .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,15,25,.9) 0%, rgba(23,15,25,.65) 42%, rgba(23,15,25,.05) 78%), linear-gradient(to top, rgba(23,15,25,.7), transparent 30%); }
+  .c .wrap { position: absolute; inset: 0; padding: 14cqh 7cqw 0; color: #fff; }
+  .c .pill { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); color: rgba(255,255,255,.85); }
+  .c .h1 { color: #fff; font-size: min(7cqw, 15cqh); margin-top: 3cqh; }
+  .c .h1 .r { color: #ff7ab8; } .c .h1 .j { color: #ff9a5c; }
+  .c .lead { color: rgba(255,255,255,.78); font-size: clamp(14px, 2.4cqh, 18px); margin-top: 3cqh; max-width: 500px; }
+  .c .ctas { margin-top: 4cqh; }
+  .c .link { color: #fff; text-decoration-color: rgba(255,255,255,.35); }
+  .c .bar { position: absolute; left: 7cqw; right: 7cqw; bottom: 5cqh; display: flex; justify-content: space-between; align-items: end; border-top: 1px solid rgba(255,255,255,.2); padding-top: 2.4cqh; color: #fff; }
+  .c .bar .st { display: flex; gap: 44px; }
+  .c .bar b { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 4.2cqh, 34px); display: block; line-height: 1; }
+  .c .bar small { font-size: 11px; color: rgba(255,255,255,.6); }
+  .c .bar .cap { font-family: var(--display); font-style: italic; font-size: 14px; color: rgba(255,255,255,.75); }
+
+  /* ---------- D · one-line headline + photo fan ---------- */
+  .d .wrap { position: absolute; inset: 0; padding: 13cqh 5cqw 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .d .h1 { font-size: min(5.6cqw, 11cqh); margin-top: 3cqh; white-space: nowrap; }
+  .d .lead { font-size: clamp(14px, 2.3cqh, 18px); margin-top: 2.6cqh; max-width: 620px; }
+  .d .ctas { margin-top: 3.4cqh; justify-content: center; }
+  .d .inline { margin-top: 2.6cqh; font-size: 13px; color: var(--muted); display: flex; gap: 18px; }
+  .d .inline b { font-family: var(--display); color: var(--ink); font-weight: 500; font-size: 17px; margin-right: 4px; }
+  .d .fan { position: absolute; left: 50%; bottom: -10cqh; width: 92cqw; height: 40cqh; transform: translateX(-50%); }
+  .d .fan .ph { position: absolute; bottom: 0; width: 17cqw; height: 36cqh; border: 6px solid #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 50px -28px rgba(29,20,32,.5); transform-origin: 50% 120%; }
+  .d .fan .ph img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- E · one tall photo ---------- */
+  .e .wrap { position: absolute; inset: 0; display: grid; grid-template-columns: 1.15fr .85fr; gap: 5cqw; align-items: center; padding: 12cqh 7cqw 6cqh; }
+  .e .h1 { font-size: min(6.6cqw, 13.5cqh); margin-top: 3cqh; }
+  .e .lead { font-size: clamp(14px, 2.3cqh, 18px); margin-top: 3cqh; max-width: 520px; }
+  .e .ctas { margin-top: 4cqh; }
+  .e .tall { position: relative; height: 78cqh; }
+  .e .tall > img { width: 100%; height: 100%; object-fit: cover; border-radius: 30px; }
+  .e .card { position: absolute; left: -9cqw; bottom: 6%; background: #fff; border-radius: 22px; padding: 16px 20px; box-shadow: 0 30px 60px -25px rgba(29,20,32,.45); display: grid; grid-template-columns: repeat(3, auto); gap: 0; }
+  .e .card div { padding: 0 18px; border-left: 1px solid var(--line); }
+  .e .card div:first-child { padding-left: 0; border: 0; }
+  .e .card b { font-family: var(--display); font-weight: 500; font-size: 26px; line-height: 1; display: block; }
+  .e .card div:first-child b { color: var(--primary); }
+  .e .card small { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+  .e .thumb { position: absolute; right: -2.5cqw; top: 10%; width: 30%; aspect-ratio: 3/4; border: 6px solid #fff; border-radius: 18px; overflow: hidden; transform: rotate(6deg); box-shadow: 0 20px 40px -20px rgba(29,20,32,.5); }
+  .e .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .e .badge { left: -48px; top: -2%; }
+
+  /* ---------- F · bottom info bar ---------- */
+  .f .wrap { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; padding: 11cqh 7cqw 0; }
+  .f .top { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3cqw; align-items: center; min-height: 0; }
+  .f .h1 { font-size: min(6.8cqw, 14cqh); margin-top: 2.6cqh; }
+  .f .row { display: flex; align-items: center; gap: 32px; margin-top: 3.4cqh; }
+  .f .lead { font-size: clamp(13px, 2.1cqh, 16px); max-width: 340px; }
+  .f .collage { height: 64cqh; }
+  .f .badge { top: -4%; right: 2%; }
+  .f .bar { display: grid; grid-template-columns: repeat(3, auto) 1fr; align-items: center; border-top: 1px solid var(--line); padding: 2.6cqh 0 3.2cqh; }
+  .f .bar div { padding: 0 32px; border-left: 1px solid var(--line); display: flex; align-items: baseline; gap: 10px; }
+  .f .bar div:first-child { padding-left: 0; border: 0; }
+  .f .bar b { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 3.8cqh, 30px); }
+  .f .bar small { font-size: 12px; color: var(--muted); }
+  .f .bar .sc { justify-self: end; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .f .bar .sc i { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-style: normal; animation: bob 2s ease-in-out infinite; }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>Hero on one screen — 6 options</h1>
+  <p>Each frame is one laptop screen. Everything — badge, headline, text, buttons and numbers — has to fit without scrolling. Sizes follow the screen height, so it holds on 1280×720 as well as 1920×1080. Render one alone with <code>?only=a</code>.</p>
+</header>
+
+<template id="hdr"><div class="hdr"><div class="logo"><img src="../public/logo.jpg" alt=""><div>Seerat Parashakti<small>FOUNDATION</small></div></div><div class="mid">• Home <i>☰ Menu</i></div><div class="sup">♥ Support Us</div></div></template>
+<template id="badge"><div class="badge"><svg viewBox="0 0 100 100"><defs><path id="cp" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text style="font: 600 8.6px var(--body); letter-spacing: .12em; text-transform: uppercase" fill="#1d1420"><textPath href="#cp">For rights • For justice • For change •</textPath></text></svg><b>✦</b></div></template>
+<template id="collage"><div class="ph p1"><img src="../public/images/founders/nisha-field.webp" alt=""></div><div class="ph p2"><img src="../public/images/gallery/girls-smiles.webp" alt=""></div><div class="ph p3"><img src="../public/images/gallery/community-outreach.webp" alt=""></div></template>
+
+<!-- A -->
+<section class="opt a" data-v="a">
+  <div class="opt-head"><b>A · Same layout, fitted</b><span>today's design kept as it is; only the sizes now follow the screen height so the numbers row lands inside the screen</span><em>smallest change</em></div>
+  <div class="frame"><div data-hdr></div><div class="wrap">
+    <div>
+      <span class="pill"><i></i>Empowering communities since 2025</span>
+      <h2 class="h1">For <span class="r">Rights,</span><br>For <span class="j">Justice,</span><br>For <span class="c">Change.</span></h2>
+      <p class="lead">Seerat Parashakti Foundation is dedicated to empowering women and children through free legal aid, awareness campaigns, and grassroots community action across India.</p>
+      <div class="ctas"><a class="btn">Our Initiatives <span>↗</span></a><a class="link">Learn more</a></div>
+      <dl class="stats"><div><dt>Lives impacted</dt><dd>500+</dd></div><div><dt>Schools visited</dt><dd>15+</dd></div><div><dt>Campaigns</dt><dd>10+</dd></div></dl>
+    </div>
+    <div class="collage" data-collage data-badge></div>
+  </div></div>
+</section>
+
+<!-- B -->
+<section class="opt b" data-v="b">
+  <div class="opt-head"><b>B · Numbers on the photos</b><span>the numbers leave the text column and float on the photo pile as little cards, so the headline can be bigger</span><em>startup / nonprofit landing pages</em></div>
+  <div class="frame"><div data-hdr></div><div class="wrap">
+    <div>
+      <span class="pill"><i></i>Empowering communities since 2025</span>
+      <h2 class="h1">For <span class="r">Rights,</span><br>For <span class="j">Justice,</span><br>For <span class="c">Change.</span></h2>
+      <p class="lead">Seerat Parashakti Foundation is dedicated to empowering women and children through free legal aid, awareness campaigns, and grassroots community action across India.</p>
+      <div class="ctas"><a class="btn">Our Initiatives <span>↗</span></a><a class="link">Learn more</a></div>
+    </div>
+    <div class="collage" data-collage data-badge>
+      <div class="chip c1"><span class="ic">♥</span><div><b>500+</b><small>Lives impacted</small></div></div>
+      <div class="chip c2"><span class="ic">✎</span><div><b>15+</b><small>Schools visited</small></div></div>
+      <div class="chip c3"><span class="ic">✦</span><div><b>10+</b><small>Campaigns</small></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- C -->
+<section class="opt c" data-v="c">
+  <div class="opt-head"><b>C · Full-screen photo</b><span>one photo fills the screen, white headline on a dark fade, numbers in a thin bar along the bottom edge</span><em>charity: water / UNICEF</em></div>
+  <div class="frame"><div class="bg"><img src="../public/images/gallery/campus-group.webp" alt=""></div><div data-hdr class="light"></div><div class="wrap">
+    <span class="pill"><i></i>Empowering communities since 2025</span>
+    <h2 class="h1">For <span class="r">Rights,</span><br>For <span class="j">Justice,</span><br>For <span class="c">Change.</span></h2>
+    <p class="lead">Free legal aid, awareness campaigns and grassroots action for women and children across India.</p>
+    <div class="ctas"><a class="btn">Our Initiatives <span>↗</span></a><a class="link">Learn more</a></div>
+  </div>
+  <div class="bar"><div class="st"><div><b>500+</b><small>Lives impacted</small></div><div><b>15+</b><small>Schools visited</small></div><div><b>10+</b><small>Campaigns</small></div></div><span class="cap">Campus Connect · Haryana</span></div>
+  </div>
+</section>
+
+<!-- D -->
+<section class="opt d" data-v="d">
+  <div class="opt-head"><b>D · One-line headline + photo fan</b><span>the slogan runs across in one line, everything centred; photos fan up from the bottom edge</span><em>award-winning agency sites</em></div>
+  <div class="frame"><div data-hdr></div><div class="wrap">
+    <span class="pill"><i></i>Empowering communities since 2025</span>
+    <h2 class="h1">For <span class="r">Rights,</span> For <span class="j">Justice,</span> For <span class="c">Change.</span></h2>
+    <p class="lead">Seerat Parashakti Foundation is dedicated to empowering women and children through free legal aid, awareness campaigns, and grassroots community action across India.</p>
+    <div class="ctas"><a class="btn">Our Initiatives <span>↗</span></a><a class="link">Learn more</a></div>
+    <div class="inline"><span><b>500+</b>lives impacted</span>·<span><b>15+</b>schools</span>·<span><b>10+</b>campaigns</span></div>
+  </div>
+  <div class="fan" data-fan></div>
+  </div>
+</section>
+
+<!-- E -->
+<section class="opt e" data-v="e">
+  <div class="opt-head"><b>E · One tall photo</b><span>a single tall photo instead of the pile; the three numbers sit on one white card over its corner</span><em>NGO / foundation sites</em></div>
+  <div class="frame"><div data-hdr></div><div class="wrap">
+    <div>
+      <span class="pill"><i></i>Empowering communities since 2025</span>
+      <h2 class="h1">For <span class="r">Rights,</span><br>For <span class="j">Justice,</span><br>For <span class="c">Change.</span></h2>
+      <p class="lead">Seerat Parashakti Foundation is dedicated to empowering women and children through free legal aid, awareness campaigns, and grassroots community action across India.</p>
+      <div class="ctas"><a class="btn">Our Initiatives <span>↗</span></a><a class="link">Learn more</a></div>
+    </div>
+    <div class="tall" data-badge>
+      <img src="../public/images/gallery/community-outreach.webp" alt="" />
+      <div class="thumb"><img src="../public/images/gallery/girls-smiles.webp" alt=""></div>
+      <div class="card"><div><b>500+</b><small>Lives impacted</small></div><div><b>15+</b><small>Schools visited</small></div><div><b>10+</b><small>Campaigns</small></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- F -->
+<section class="opt f" data-v="f">
+  <div class="opt-head"><b>F · Bottom info bar</b><span>headline and photos fill the top; the numbers and a scroll cue sit in a bar pinned to the bottom of the screen</span><em>editorial / portfolio sites</em></div>
+  <div class="frame"><div data-hdr></div><div class="wrap">
+    <div class="top">
+      <div>
+        <span class="pill"><i></i>Empowering communities since 2025</span>
+        <h2 class="h1">For <span class="r">Rights,</span><br>For <span class="j">Justice,</span><br>For <span class="c">Change.</span></h2>
+        <div class="row"><a class="btn">Our Initiatives <span>↗</span></a><p class="lead">Free legal aid, awareness campaigns and grassroots action for women and children across India.</p></div>
+      </div>
+      <div class="collage" data-collage data-badge></div>
+    </div>
+    <div class="bar"><div><b>500+</b><small>Lives impacted</small></div><div><b>15+</b><small>Schools visited</small></div><div><b>10+</b><small>Campaigns</small></div><span class="sc">Scroll <i>↓</i></span></div>
+  </div></div>
+</section>
+
+<script>
+const q = new URLSearchParams(location.search), only = q.get("only");
+if (only) { document.body.classList.add("solo"); document.querySelectorAll(".opt").forEach((o) => o.dataset.v !== only && o.remove()); }
+const tpl = (id) => document.getElementById(id).content.cloneNode(true);
+document.querySelectorAll("[data-hdr]").forEach((el) => { const h = tpl("hdr"); if (el.classList.contains("light")) h.firstElementChild.classList.add("light"); el.replaceWith(h); });
+document.querySelectorAll("[data-collage]").forEach((el) => el.prepend(tpl("collage")));
+document.querySelectorAll("[data-badge]").forEach((el) => el.append(tpl("badge")));
+const fan = document.querySelector("[data-fan]");
+if (fan) {
+  const pics = ["founders/nisha-field.webp", "gallery/safety-campaign.webp", "gallery/girls-smiles.webp", "gallery/classroom-session.webp", "gallery/community-outreach.webp"];
+  fan.innerHTML = pics.map((p, i) => { const k = i - 2; return `<div class="ph" style="left:calc(50% - 8.5cqw + ${k * 17.5}cqw);transform:rotate(${k * 6}deg) translateY(${Math.abs(k) * 2.2}cqh);z-index:${5 - Math.abs(k)}"><img src="../public/images/${p}" alt=""></div>`; }).join("");
+}
+</script>
+</body>
+</html>
