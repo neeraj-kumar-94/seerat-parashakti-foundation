@@ -177,6 +177,59 @@ export function Counter({
   );
 }
 
+/**
+ * Circular progress ring that fills from empty to full on the same timing
+ * as Counter, so it reads as the number "filling up". Put it next to a
+ * Counter inside the same CountGroup; children sit in the middle.
+ */
+export function CountRing({
+  children,
+  className,
+  duration = 2.2,
+}: {
+  children?: React.ReactNode;
+  className?: string;
+  duration?: number;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const selfInView = useInView(ref, { once: true, amount: 1 });
+  const groupStarted = useContext(CountStart);
+  const inView = groupStarted ?? selfInView;
+  const reduce = useReducedMotion();
+  const progress = useMotionValue(0);
+  // a round cap shows a dot even at zero length, so hide it until it moves
+  const shown = useTransform(progress, [0, 0.01], [0, 1]);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (reduce) {
+      progress.set(1);
+      return;
+    }
+    const controls = animate(progress, 1, { duration, ease: EASE });
+    return () => controls.stop();
+  }, [inView, duration, reduce, progress]);
+
+  return (
+    <span ref={ref} aria-hidden className={`relative grid place-items-center ${className ?? ""}`}>
+      <svg viewBox="0 0 64 64" className="absolute inset-0 h-full w-full -rotate-90">
+        <circle cx="32" cy="32" r="27" fill="none" stroke="var(--blush)" strokeWidth="9" />
+        <motion.circle
+          cx="32"
+          cy="32"
+          r="27"
+          fill="none"
+          stroke="var(--primary)"
+          strokeWidth="9"
+          strokeLinecap="round"
+          style={{ pathLength: progress, opacity: shown }}
+        />
+      </svg>
+      <span className="relative">{children}</span>
+    </span>
+  );
+}
+
 /** Element that leans toward the pointer while hovered. */
 export function Magnetic({
   children,

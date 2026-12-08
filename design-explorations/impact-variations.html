@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Our impact — variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1d1420; --ink-soft: #4a3f4d; --muted: #7a6f7d;
+    --paper: #fbf7f2; --paper-deep: #f3ebe1; --line: #e8ddd2;
+    --primary: #e8177f; --primary-light: #f0569f; --blush: #fde7f1;
+    --accent: #e8590c; --gold: #f59f00; --night: #170f19;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Plus Jakarta Sans", system-ui, sans-serif;
+    --ease: cubic-bezier(.16,1,.3,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ece4da; font-family: var(--body); color: var(--ink); padding: 56px 40px 120px; }
+  img { display: block; max-width: 100%; }
+  .page-head { max-width: 1200px; margin: 0 auto 40px; }
+  .page-head h1 { font-family: var(--display); font-weight: 300; font-size: 44px; letter-spacing: -.02em; }
+  .page-head p { margin-top: 10px; color: var(--ink-soft); max-width: 780px; line-height: 1.6; }
+  .opt { max-width: 1200px; margin: 0 auto 72px; }
+  .opt-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .opt-head b { font-family: var(--display); font-size: 28px; font-weight: 400; white-space: nowrap; }
+  .opt-head span { color: var(--ink-soft); font-size: 14px; }
+  .opt-head em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .frame { position: relative; background: var(--paper); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(29,20,32,.35); }
+  body.solo { padding: 0; background: var(--paper); }
+  body.solo .page-head, body.solo .opt-head { display: none; }
+  body.solo .opt { max-width: none; margin: 0; }
+  body.solo .frame { border-radius: 0; box-shadow: none; }
+
+  .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: var(--primary); }
+  .serif { font-family: var(--display); font-weight: 300; letter-spacing: -.02em; }
+  .hl { color: var(--primary); font-style: italic; }
+  .soft { color: var(--ink-soft); line-height: 1.7; }
+  .n { font-family: var(--display); font-weight: 300; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .grad { background: linear-gradient(135deg, var(--primary), var(--primary-light) 55%, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- A · night band ---------- */
+  .a .frame { background: var(--night); color: #fff; }
+  .a .wrap { position: relative; padding: 80px; isolation: isolate; }
+  .a .wrap::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(40% 60% at 15% 0%, rgba(232,23,127,.35), transparent 70%), radial-gradient(35% 50% at 100% 100%, rgba(232,89,12,.22), transparent 70%); }
+  .a .eyebrow { color: #ff7ab8; }
+  .a .top { display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+  .a h2 { font-size: 48px; line-height: 1.08; margin-top: 18px; max-width: 560px; }
+  .a h2 .hl { color: #ff7ab8; }
+  .a .top p { max-width: 330px; color: rgba(255,255,255,.65); line-height: 1.7; font-size: 15px; }
+  .a .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 64px; border-top: 1px solid rgba(255,255,255,.12); }
+  .a .stat { padding: 34px 28px 0 0; }
+  .a .stat + .stat { padding-left: 28px; border-left: 1px solid rgba(255,255,255,.12); }
+  .a .stat b { display: block; font-size: 78px; line-height: .95; }
+  .a .stat:first-child b { color: #ff7ab8; }
+  .a .stat h3 { font-size: 15px; font-weight: 600; margin-top: 16px; }
+  .a .stat p { font-size: 13px; color: rgba(255,255,255,.55); margin-top: 6px; line-height: 1.6; }
+
+  /* ---------- B · photo stat cards ---------- */
+  .b .wrap { padding: 80px; }
+  .b .top { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 40px; }
+  .b h2 { font-size: 48px; line-height: 1.08; margin-top: 18px; }
+  .b .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .b .card { position: relative; height: 380px; border-radius: 26px; overflow: hidden; color: #fff; }
+  .b .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .b .card:hover img { transform: scale(1.06); }
+  .b .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(23,15,25,.92) 10%, rgba(23,15,25,.15) 65%); }
+  .b .card .in { position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 1; }
+  .b .card b { font-size: 68px; line-height: .9; display: block; }
+  .b .card h3 { font-family: var(--display); font-weight: 400; font-size: 20px; margin-top: 12px; }
+  .b .card p { font-size: 13px; color: rgba(255,255,255,.7); margin-top: 6px; line-height: 1.55; }
+  .b .card.hero { background: var(--primary); }
+  .b .card.hero::after { background: linear-gradient(to top, rgba(196,16,106,.95) 15%, rgba(232,23,127,.25) 70%); }
+
+  /* ---------- C · 500 dots ---------- */
+  .c .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; padding: 80px; align-items: center; }
+  .c h2 { font-size: 44px; line-height: 1.1; margin-top: 18px; }
+  .c .big { display: flex; align-items: baseline; gap: 14px; margin-top: 30px; }
+  .c .big b { font-size: 96px; line-height: .85; }
+  .c .big span { font-family: var(--display); font-size: 20px; line-height: 1.25; }
+  .c .legend { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 12px; color: var(--muted); }
+  .c .legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+  .c .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 40px; border-top: 1px solid var(--line); }
+  .c .row3 div { padding-top: 20px; }
+  .c .row3 div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+  .c .row3 b { font-size: 44px; line-height: 1; display: block; }
+  .c .row3 span { font-size: 13px; color: var(--ink-soft); display: block; margin-top: 6px; }
+  .c .dots { display: grid; grid-template-columns: repeat(25, 1fr); gap: 7px; padding: 32px; background: #fff; border-radius: 28px; box-shadow: 0 30px 60px -40px rgba(29,20,32,.4); }
+  .c .dots i { aspect-ratio: 1; border-radius: 50%; background: var(--line); transition: background .4s, transform .4s var(--ease); }
+  .c .dots i.on { background: var(--primary); transform: scale(1.08); }
+  .c .dots i.on.k { background: var(--gold); }
+  .c .dots-cap { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 14px; font-size: 12px; color: var(--muted); }
+
+  /* ---------- D · editorial rows ---------- */
+  .d .wrap { padding: 80px; }
+  .d .top { display: flex; justify-content: space-between; align-items: end; margin-bottom: 30px; }
+  .d h2 { font-size: 44px; line-height: 1.08; margin-top: 18px; }
+  .d .top small { color: var(--muted); font-size: 13px; }
+  .d .row { position: relative; display: grid; grid-template-columns: 300px 1fr 1fr 40px; align-items: center; gap: 32px; padding: 26px 0; border-top: 1px solid var(--line); cursor: default; transition: padding .5s var(--ease); }
+  .d .row:last-child { border-bottom: 1px solid var(--line); }
+  .d .row b { font-size: 92px; line-height: .9; transition: color .4s; }
+  .d .row h3 { font-family: var(--display); font-weight: 400; font-size: 26px; }
+  .d .row p { color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+  .d .row .arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); transition: all .4s var(--ease); }
+  .d .row img { position: absolute; right: 120px; top: 50%; width: 180px; height: 130px; object-fit: cover; border-radius: 16px; opacity: 0; transform: translateY(-50%) rotate(-4deg) scale(.85); transition: all .5s var(--ease); pointer-events: none; z-index: 2; box-shadow: 0 20px 40px -20px rgba(29,20,32,.5); }
+  .d .row:hover { padding-left: 16px; }
+  .d .row:hover b { color: var(--primary); }
+  .d .row:hover img { opacity: 1; transform: translateY(-50%) rotate(-4deg) scale(1); }
+  .d .row:hover .arrow { background: var(--primary); border-color: var(--primary); color: #fff; transform: rotate(-45deg); }
+
+  /* ---------- E · bento ---------- */
+  .e .wrap { padding: 80px; }
+  .e h2 { font-size: 44px; line-height: 1.08; margin: 18px 0 36px; max-width: 640px; }
+  .e .grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 200px 200px; gap: 16px; }
+  .e .t { position: relative; border-radius: 26px; overflow: hidden; padding: 28px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+  .e .t b { font-size: 64px; line-height: .9; }
+  .e .t h3 { font-size: 14px; font-weight: 600; }
+  .e .t p { font-size: 13px; color: var(--ink-soft); margin-top: 4px; line-height: 1.5; }
+  .e .t-hero { grid-row: span 2; background: linear-gradient(150deg, var(--primary), #f0569f 60%, var(--accent)); color: #fff; }
+  .e .t-hero b { font-size: 150px; }
+  .e .t-hero h3 { font-family: var(--display); font-weight: 400; font-size: 26px; }
+  .e .t-hero p { color: rgba(255,255,255,.8); font-size: 14px; }
+  .e .t-hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); box-shadow: 0 0 0 40px rgba(255,255,255,.06), 0 0 0 80px rgba(255,255,255,.04); }
+  .e .t-photo { padding: 0; }
+  .e .t-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .e .t-photo span { position: absolute; left: 20px; bottom: 18px; z-index: 1; color: #fff; font-family: var(--display); font-style: italic; font-size: 18px; }
+  .e .t-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(23,15,25,.65), transparent 55%); }
+  .e .t-dark { background: var(--night); color: #fff; }
+  .e .t-dark p { color: rgba(255,255,255,.6); }
+  .e .t-blush { background: var(--blush); }
+
+  /* ---------- F · split with photo ---------- */
+  .f .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; padding: 80px; align-items: center; }
+  .f h2 { font-size: 46px; line-height: 1.08; margin-top: 18px; }
+  .f .soft { margin-top: 18px; max-width: 440px; }
+  .f .g { display: grid; grid-template-columns: 1fr 1fr; margin-top: 40px; }
+  .f .g div { padding: 22px 22px 22px 0; border-top: 1px solid var(--line); }
+  .f .g div:nth-child(even) { padding-left: 22px; border-left: 1px solid var(--line); }
+  .f .g b { font-size: 54px; line-height: 1; display: block; }
+  .f .g span { font-size: 13px; color: var(--ink-soft); display: block; margin-top: 8px; }
+  .f .ph { position: relative; height: 540px; }
+  .f .ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 30px; }
+  .f .badge { position: absolute; left: -40px; bottom: 48px; background: #fff; border-radius: 24px; padding: 22px 26px; box-shadow: 0 30px 60px -25px rgba(29,20,32,.45); display: flex; align-items: center; gap: 16px; }
+  .f .badge .ring { width: 64px; height: 64px; border-radius: 50%; background: conic-gradient(var(--primary) 0 300deg, var(--blush) 300deg); display: grid; place-items: center; }
+  .f .badge .ring i { width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-style: normal; color: var(--primary); font-size: 20px; }
+  .f .badge b { font-size: 40px; line-height: 1; display: block; }
+  .f .badge small { font-size: 12px; color: var(--muted); }
+  .f .chip { position: absolute; right: 24px; top: 24px; background: rgba(23,15,25,.7); backdrop-filter: blur(8px); color: #fff; border-radius: 999px; padding: 9px 16px; font-size: 12px; display: flex; align-items: center; gap: 8px; }
+  .f .chip i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>Our impact — 6 options</h1>
+  <p>Same four numbers as the live site (500+, 15+, 10+, 50+) with the same labels. Numbers count up when each frame scrolls into view. Hover the rows in D and the cards in B.</p>
+</header>
+
+<!-- A -->
+<section class="opt a" data-v="a">
+  <div class="opt-head"><b>A · Dark band</b><span>a full night-coloured band breaks up the light page; four equal numbers in a row with thin dividers</span><em>charity: water / Stripe</em></div>
+  <div class="frame"><div class="wrap">
+    <div class="top">
+      <div><p class="eyebrow">✦ Our impact · 2025 — today</p><h2 class="serif">In just over a year, a <span class="hl">movement</span> for justice and equality.</h2></div>
+      <p>Every number here is a person met, a classroom visited or a street walked — by advocates and volunteers across Haryana.</p>
+    </div>
+    <div class="stats" data-stats="a"></div>
+  </div></div>
+</section>
+
+<!-- B -->
+<section class="opt b" data-v="b">
+  <div class="opt-head"><b>B · Photo stat cards</b><span>each number sits on a photo of the work behind it; the 500+ card is magenta so it leads</span><em>nonprofit annual reports</em></div>
+  <div class="frame"><div class="wrap">
+    <div class="top">
+      <div><p class="eyebrow">✦ Our impact · 2025 — today</p><h2 class="serif">In just over a year, a <span class="hl">movement</span> for justice and equality.</h2></div>
+      <p class="soft">Behind every number is a real place and real people — schools, settlements and neighbourhoods across Haryana.</p>
+    </div>
+    <div class="cards" data-cards></div>
+  </div></div>
+</section>
+
+<!-- C -->
+<section class="opt c" data-v="c">
+  <div class="opt-head"><b>C · 500 dots</b><span>500 dots fill in one by one so the reader feels the size of "500 people"; the other three numbers sit underneath</span><em>data storytelling (unit chart)</em></div>
+  <div class="frame"><div class="wrap">
+    <div>
+      <p class="eyebrow">✦ Our impact · 2025 — today</p>
+      <h2 class="serif">In just over a year, a <span class="hl">movement</span> for justice and equality.</h2>
+      <div class="big"><b class="n grad" data-count="500" data-suffix="+">0</b><span>Women &amp; Children<br />Reached</span></div>
+      <p class="legend"><i></i> Each dot is one woman or child we reached</p>
+      <div class="row3" data-row3></div>
+    </div>
+    <div class="dots" data-dots></div>
+  </div></div>
+</section>
+
+<!-- D -->
+<section class="opt d" data-v="d">
+  <div class="opt-head"><b>D · Editorial rows</b><span>one number per row, big; hovering a row slides it in, turns the number magenta and pops up a photo</span><em>agency sites (Awwwards)</em></div>
+  <div class="frame"><div class="wrap">
+    <div class="top">
+      <div><p class="eyebrow">✦ Our impact · 2025 — today</p><h2 class="serif">In just over a year, a <span class="hl">movement.</span></h2></div>
+      <small>Hover a row</small>
+    </div>
+    <div data-rows></div>
+  </div></div>
+</section>
+
+<!-- E -->
+<section class="opt e" data-v="e">
+  <div class="opt-head"><b>E · Bento</b><span>a tall gradient 500+ tile leads; the other numbers and two photos fill tiles around it</span><em>product sites (Apple / Linear)</em></div>
+  <div class="frame"><div class="wrap">
+    <p class="eyebrow">✦ Our impact · 2025 — today</p>
+    <h2 class="serif">In just over a year, a <span class="hl">movement</span> for justice and equality.</h2>
+    <div class="grid">
+      <div class="t t-hero"><b class="n" data-count="500" data-suffix="+">0</b><div><h3>Women &amp; Children Reached</h3><p>Through legal aid camps and awareness drives</p></div></div>
+      <div class="t"><h3>Schools Visited</h3><div><b class="n" data-count="15" data-suffix="+">0</b><p>Educating young minds about rights and safety</p></div></div>
+      <div class="t t-photo"><img src="../public/images/gallery/book-distribution.webp" alt="" /><span>In the classroom</span></div>
+      <div class="t t-photo"><img src="../public/images/gallery/night-outreach.webp" alt="" /><span>On the streets</span></div>
+      <div class="t t-dark"><h3>Campaigns Run · Volunteers</h3><div style="display:flex;gap:28px"><div><b class="n" data-count="10" data-suffix="+">0</b><p>campaigns</p></div><div><b class="n" data-count="50" data-suffix="+">0</b><p>volunteers</p></div></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- F -->
+<section class="opt f" data-v="f">
+  <div class="opt-head"><b>F · Split with photo</b><span>words and a 2×2 number grid on the left; a tall photo on the right with a floating 500+ badge</span><em>NGO / foundation sites</em></div>
+  <div class="frame"><div class="wrap">
+    <div>
+      <p class="eyebrow">✦ Our impact · 2025 — today</p>
+      <h2 class="serif">In just over a year, a <span class="hl">movement</span> for justice and equality.</h2>
+      <p class="soft">Legal aid camps, school sessions and street campaigns — run by advocates and volunteers across Haryana.</p>
+      <div class="g" data-g></div>
+    </div>
+    <div class="ph">
+      <img src="../public/images/gallery/community-evening.webp" alt="" />
+      <span class="chip"><i></i> Still growing</span>
+      <div class="badge"><div class="ring"><i>♥</i></div><div><b class="n grad" data-count="500" data-suffix="+">0</b><small>Women &amp; children reached</small></div></div>
+    </div>
+  </div></div>
+</section>
+
+<script>
+const S = [
+  { v: 500, label: "Women & Children Reached", desc: "Through legal aid camps and awareness drives", img: "girls-smiles.webp" },
+  { v: 15, label: "Schools Visited", desc: "Educating young minds about rights and safety", img: "book-distribution.webp" },
+  { v: 10, label: "Campaigns Run", desc: "From safety awareness to gender equality", img: "safety-campaign.webp" },
+  { v: 50, label: "Volunteers", desc: "A growing network of changemakers", img: "campus-group.webp" },
+];
+const img = (f) => `../public/images/gallery/${f}`;
+const cnt = (v) => `<b class="n" data-count="${v}" data-suffix="+">0</b>`;
+
+const q = new URLSearchParams(location.search), only = q.get("only"), still = q.has("still");
+if (only) { document.body.classList.add("solo"); document.querySelectorAll(".opt").forEach((o) => o.dataset.v !== only && o.remove()); }
+
+const fill = (sel, fn) => { const el = document.querySelector(sel); if (el) el.innerHTML = S.map(fn).join(""); };
+fill("[data-stats]", (s) => `<div class="stat">${cnt(s.v)}<h3>${s.label}</h3><p>${s.desc}</p></div>`);
+fill("[data-cards]", (s, i) => `<div class="card${i ? "" : " hero"}"><img src="${img(s.img)}" alt=""><div class="in">${cnt(s.v)}<h3>${s.label}</h3><p>${s.desc}</p></div></div>`);
+fill("[data-rows]", (s) => `<div class="row">${cnt(s.v)}<h3>${s.label}</h3><p>${s.desc}</p><span class="arrow">→</span><img src="${img(s.img)}" alt=""></div>`);
+const g = document.querySelector("[data-g]");
+if (g) g.innerHTML = S.slice(1).map((s) => `<div>${cnt(s.v)}<span>${s.label}</span></div>`).join("") + `<div><b class="n">2025</b><span>Founded · Haryana</span></div>`;
+const r3 = document.querySelector("[data-row3]");
+if (r3) r3.innerHTML = S.slice(1).map((s) => `<div>${cnt(s.v)}<span>${s.label}</span></div>`).join("");
+const dots = document.querySelector("[data-dots]");
+if (dots) dots.innerHTML = Array.from({ length: 500 }, () => "<i></i>").join("") + `<div class="dots-cap"><span>1</span><span>500</span></div>`;
+
+// count up + fill dots once each frame is half on screen
+const run = (frame) => {
+  frame.querySelectorAll("[data-count]").forEach((el) => {
+    const to = +el.dataset.count, suf = el.dataset.suffix || "";
+    if (still) { el.textContent = to + suf; return; }
+    const t0 = performance.now(), dur = 1600;
+    const tick = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = Math.round(to * e) + (p === 1 ? suf : ""); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  const ds = frame.querySelectorAll(".dots i");
+  ds.forEach((d, i) => still ? d.classList.add("on") : setTimeout(() => d.classList.add("on"), 300 + i * 4));
+};
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: 0.4 });
+document.querySelectorAll(".frame").forEach((f) => io.observe(f));
+</script>
+</body>
+</html>
