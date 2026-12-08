@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About us — variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1d1420; --ink-soft: #4a3f4d; --muted: #7a6f7d;
+    --paper: #fbf7f2; --paper-deep: #f3ebe1; --line: #e8ddd2;
+    --primary: #e8177f; --primary-dark: #c4106a; --blush: #fde7f1;
+    --accent: #e8590c; --gold: #f59f00; --night: #170f19;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Plus Jakarta Sans", system-ui, sans-serif;
+    --ease: cubic-bezier(.16,1,.3,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ece4da; font-family: var(--body); color: var(--ink); padding: 56px 40px 120px; }
+  img { display: block; max-width: 100%; }
+  .page-head { max-width: 1200px; margin: 0 auto 40px; }
+  .page-head h1 { font-family: var(--display); font-weight: 300; font-size: 44px; letter-spacing: -.02em; }
+  .page-head p { margin-top: 10px; color: var(--ink-soft); max-width: 780px; line-height: 1.6; }
+  .opt { max-width: 1200px; margin: 0 auto 72px; }
+  .opt-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .opt-head b { font-family: var(--display); font-size: 28px; font-weight: 400; white-space: nowrap; }
+  .opt-head span { color: var(--ink-soft); font-size: 14px; }
+  .opt-head em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .frame { position: relative; background: var(--paper); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(29,20,32,.35); }
+  body.solo { padding: 0; background: var(--paper); }
+  body.solo .page-head, body.solo .opt-head { display: none; }
+  body.solo .opt { max-width: none; margin: 0; }
+  body.solo .frame { border-radius: 0; box-shadow: none; }
+
+  /* shared bits */
+  .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: var(--primary); }
+  .serif { font-family: var(--display); font-weight: 300; letter-spacing: -.02em; }
+  .hl { color: var(--primary); font-style: italic; }
+  .soft { color: var(--ink-soft); line-height: 1.7; }
+  .pill-tag { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--ink-soft); background: #fff; }
+  .num { font-family: var(--display); font-style: italic; color: var(--muted); font-size: 14px; }
+
+  /* ---------- A · editorial split ---------- */
+  .a .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 72px; padding: 88px 80px; align-items: center; }
+  .a h2 { font-size: 50px; line-height: 1.1; margin-top: 26px; }
+  .a .soft { margin-top: 26px; max-width: 470px; }
+  .a .sig { display: flex; align-items: center; gap: 14px; margin-top: 34px; }
+  .a .sig img { width: 46px; height: 46px; border-radius: 50%; }
+  .a .sig b { font-family: var(--display); font-weight: 400; font-size: 17px; display: block; }
+  .a .sig small { color: var(--muted); font-size: 12px; }
+  .a .photos { position: relative; height: 520px; }
+  .a .photos .p1 { position: absolute; right: 0; top: 0; width: 76%; height: 78%; border-radius: 28px; object-fit: cover; }
+  .a .photos .p2 { position: absolute; left: 0; bottom: 0; width: 50%; height: 50%; border-radius: 22px; object-fit: cover; border: 8px solid var(--paper); }
+  .a .seal { position: absolute; left: 30%; top: 8%; width: 112px; height: 112px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; text-align: center; box-shadow: 0 18px 36px -14px var(--primary); animation: spin 18s linear infinite; }
+  .a .seal span { font-family: var(--display); font-size: 30px; line-height: 1; }
+  .a .seal small { display: block; font-size: 9px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; opacity: .85; margin-top: 4px; }
+  .a .pillars { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin: 0 80px; }
+  .a .pillars div { padding: 30px 24px 56px 0; }
+  .a .pillars h3 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 10px 0 8px; }
+  .a .pillars p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+  @keyframes spin { 50% { transform: rotate(8deg) scale(1.04); } }
+
+  /* ---------- B · bento ---------- */
+  .b .wrap { padding: 80px; }
+  .b .top { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 36px; }
+  .b .top h2 { font-size: 52px; line-height: 1.05; margin-top: 18px; max-width: 620px; }
+  .b .top p { max-width: 360px; font-size: 15px; }
+  .b .grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 170px; gap: 16px; }
+  .b .tile { position: relative; border-radius: 24px; overflow: hidden; background: #fff; padding: 24px; transition: transform .5s var(--ease); }
+  .b .tile:hover { transform: translateY(-4px); }
+  .b .t-photo { grid-column: span 2; grid-row: span 2; padding: 0; }
+  .b .t-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .b .t-photo .cap { position: absolute; left: 24px; bottom: 22px; color: #fff; font-family: var(--display); font-size: 22px; font-style: italic; }
+  .b .t-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(23,15,25,.7), transparent 50%); }
+  .b .t-photo .cap { z-index: 1; }
+  .b .t-stat { background: var(--primary); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+  .b .t-stat b { font-family: var(--display); font-weight: 300; font-size: 64px; line-height: .9; }
+  .b .t-stat span { font-size: 13px; opacity: .85; }
+  .b .t-dark { background: var(--night); color: #fff; }
+  .b .t-pillar { display: flex; flex-direction: column; justify-content: space-between; }
+  .b .t-pillar .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--blush); color: var(--primary); display: grid; place-items: center; font-size: 18px; }
+  .b .t-pillar h3 { font-family: var(--display); font-weight: 400; font-size: 21px; }
+  .b .t-pillar p { font-size: 13px; color: var(--ink-soft); margin-top: 4px; line-height: 1.5; }
+  .b .t-dark p { color: rgba(255,255,255,.7); }
+  .b .t-dark .ic { background: rgba(255,255,255,.1); color: #fff; }
+  .b .t-quote { grid-column: span 2; background: var(--paper-deep); display: flex; flex-direction: column; justify-content: center; }
+  .b .t-quote p { font-family: var(--display); font-size: 22px; line-height: 1.35; font-style: italic; }
+  .b .t-quote small { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .b .t-small-photo { padding: 0; }
+  .b .t-small-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- C · sticky story ---------- */
+  .c .scroller { height: 640px; overflow-y: auto; scrollbar-width: none; }
+  .c .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; padding: 0 80px; }
+  .c .left { position: sticky; top: 0; height: 640px; display: flex; flex-direction: column; justify-content: center; }
+  .c .left h2 { font-size: 54px; line-height: 1.05; margin-top: 22px; }
+  .c .left .soft { margin-top: 22px; max-width: 420px; }
+  .c .left .dots { display: flex; gap: 10px; margin-top: 34px; }
+  .c .left .dots i { display: block; height: 4px; width: 22px; border-radius: 4px; background: var(--line); transition: all .5s var(--ease); }
+  .c .left .dots i.on { width: 48px; background: var(--primary); }
+  .c .left .hint { margin-top: 18px; font-size: 12px; color: var(--muted); }
+  .c .right { padding: 120px 0 200px; display: flex; flex-direction: column; gap: 60px; }
+  .c .chap { opacity: .25; transition: opacity .6s var(--ease); }
+  .c .chap.on { opacity: 1; }
+  .c .chap img { width: 100%; height: 300px; object-fit: cover; border-radius: 24px; }
+  .c .chap .num { display: block; margin-top: 22px; }
+  .c .chap h3 { font-family: var(--display); font-weight: 400; font-size: 32px; margin-top: 4px; }
+  .c .chap p { margin-top: 10px; color: var(--ink-soft); line-height: 1.7; max-width: 480px; }
+
+  /* ---------- D · inline-image manifesto ---------- */
+  .d .wrap { padding: 96px 80px 80px; text-align: center; }
+  .d .eyebrow { justify-content: center; }
+  .d h2 { font-size: 58px; line-height: 1.22; margin: 30px auto 0; max-width: 1000px; }
+  .d h2 .chip { display: inline-block; width: 120px; height: 56px; border-radius: 999px; overflow: hidden; vertical-align: middle; margin: -8px 6px 0; transform: scale(0); animation: pop .9s var(--ease) forwards; }
+  .d h2 .chip:nth-of-type(2) { animation-delay: .25s; width: 92px; }
+  .d h2 .chip:nth-of-type(3) { animation-delay: .5s; }
+  .d h2 .chip img { width: 100%; height: 100%; object-fit: cover; }
+  .d .soft { max-width: 640px; margin: 30px auto 0; }
+  .d .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 64px; text-align: left; border-top: 1px solid var(--line); }
+  .d .cols div { padding: 28px 28px 8px 0; border-right: 1px solid var(--line); margin-right: 28px; }
+  .d .cols div:last-child { border-right: 0; margin-right: 0; }
+  .d .cols h3 { font-family: var(--display); font-weight: 400; font-size: 21px; margin: 8px 0 6px; }
+  .d .cols p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+  @keyframes pop { to { transform: scale(1); } }
+
+  /* ---------- E · expanding panels ---------- */
+  .e .wrap { padding: 80px; }
+  .e .top { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 40px; }
+  .e .top h2 { font-size: 50px; line-height: 1.08; margin-top: 18px; }
+  .e .panels { display: flex; gap: 14px; height: 430px; }
+  .e .panel { position: relative; flex: 1; border-radius: 26px; overflow: hidden; cursor: pointer; transition: flex .8s var(--ease); }
+  .e .panel.on { flex: 3.2; }
+  .e .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .e .panel.on img { transform: scale(1.04); }
+  .e .panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(23,15,25,.88), rgba(23,15,25,.1) 60%); }
+  .e .panel .in { position: absolute; left: 26px; right: 26px; bottom: 24px; z-index: 1; color: #fff; }
+  .e .panel .num { color: rgba(255,255,255,.7); }
+  .e .panel h3 { font-family: var(--display); font-weight: 400; font-size: 24px; margin-top: 4px; white-space: nowrap; }
+  .e .panel p { max-width: 380px; margin-top: 8px; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.8); opacity: 0; transform: translateY(10px); transition: all .5s var(--ease); }
+  .e .panel.on p { opacity: 1; transform: none; transition-delay: .25s; }
+  .e .panel .plus { position: absolute; top: 20px; right: 20px; z-index: 1; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--night); display: grid; place-items: center; font-size: 20px; transition: transform .5s var(--ease); }
+  .e .panel.on .plus { transform: rotate(45deg); background: var(--primary); color: #fff; }
+  .e .panel:not(.on) h3 { writing-mode: vertical-rl; transform: rotate(180deg); position: absolute; bottom: 0; left: 0; }
+
+  /* ---------- F · full-bleed photo ---------- */
+  .f .hero { position: relative; height: 560px; }
+  .f .hero img { width: 100%; height: 100%; object-fit: cover; }
+  .f .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,15,25,.55), transparent 60%); }
+  .f .card { position: absolute; left: 80px; bottom: -70px; width: 560px; background: var(--paper); border-radius: 28px; padding: 44px; z-index: 1; box-shadow: 0 40px 80px -30px rgba(29,20,32,.45); }
+  .f .card h2 { font-size: 38px; line-height: 1.15; margin-top: 18px; }
+  .f .card .soft { margin-top: 18px; font-size: 15px; }
+  .f .badge { position: absolute; right: 80px; top: 64px; z-index: 1; color: #fff; text-align: right; }
+  .f .badge b { font-family: var(--display); font-weight: 300; font-size: 84px; line-height: .9; display: block; }
+  .f .badge span { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+  .f .below { display: grid; grid-template-columns: 560px 1fr; gap: 80px; padding: 110px 80px 72px; }
+  .f .list { grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+  .f .list div { border-top: 1px solid var(--line); padding-top: 16px; }
+  .f .list h3 { font-family: var(--display); font-weight: 400; font-size: 20px; }
+  .f .list p { font-size: 14px; color: var(--ink-soft); margin-top: 6px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>About us — 6 options</h1>
+  <p>Same words and photos as the live site, laid out six ways. Each option borrows a pattern seen on well-designed nonprofit, editorial and product sites. Hover the panels in E, and scroll inside C.</p>
+</header>
+
+<!-- A -->
+<section class="opt a" data-v="a">
+  <div class="opt-head"><b>A · Editorial split</b><span>big serif statement beside two overlapping photos and a "Since 2025" seal; the four pillars sit in a clean row below</span><em>editorial / magazine</em></div>
+  <div class="frame">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">✦ About us</p>
+        <h2 class="serif">A just and equal society, where every <span class="hl">woman</span> and <span class="hl">child</span> knows their rights.</h2>
+        <p class="soft">Seerat Parashakti Foundation is a non-governmental organisation founded in 2025. Our advocates and social workers give free legal aid, run awareness drives in schools and communities, and lead campaigns for safety, education and empowerment.</p>
+        <div class="sig"><img src="../public/logo.jpg" alt="" /><div><b>Seerat Parashakti Foundation</b><small>Haryana, India</small></div></div>
+      </div>
+      <div class="photos">
+        <img class="p1" src="../public/images/gallery/classroom-session.webp" alt="" />
+        <img class="p2" src="../public/images/gallery/girls-smiles.webp" alt="" />
+        <div class="seal"><div><span>2025</span><small>Since</small></div></div>
+      </div>
+    </div>
+    <div class="pillars" data-pillars="a"></div>
+  </div>
+</section>
+
+<!-- B -->
+<section class="opt b" data-v="b">
+  <div class="opt-head"><b>B · Bento grid</b><span>mission, photos, a headline number, the four pillars and a founder's line, all as tiles of different sizes</span><em>product sites (Apple / Linear style)</em></div>
+  <div class="frame"><div class="wrap">
+    <div class="top">
+      <div><p class="eyebrow">✦ About us</p><h2 class="serif">Rights, protection and growth for <span class="hl">every woman and child.</span></h2></div>
+      <p class="soft">A non-governmental organisation founded in 2025 — advocates and social workers working at the grassroots across Haryana.</p>
+    </div>
+    <div class="grid">
+      <div class="tile t-photo"><img src="../public/images/gallery/classroom-session.webp" alt="" /><span class="cap">Classroom sessions</span></div>
+      <div class="tile t-stat"><span>Women &amp; children reached</span><b>500+</b></div>
+      <div class="tile t-pillar"><div class="ic">⚖</div><div><h3>Free Legal Aid</h3><p>Counsel and representation at no cost.</p></div></div>
+      <div class="tile t-pillar t-dark"><div class="ic">✦</div><div><h3>Safety Campaigns</h3><p>Normalising safety over harassment.</p></div></div>
+      <div class="tile t-small-photo"><img src="../public/images/gallery/safety-campaign.webp" alt="" /></div>
+      <div class="tile t-quote"><p>"For Rights, For Justice, For Change."</p><small>— The foundation's promise</small></div>
+      <div class="tile t-pillar"><div class="ic">◎</div><div><h3>Community Outreach</h3><p>Schools, villages and underserved areas.</p></div></div>
+      <div class="tile t-pillar"><div class="ic">✎</div><div><h3>Education &amp; Awareness</h3><p>Rights, safety and self-empowerment.</p></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- C -->
+<section class="opt c" data-v="c">
+  <div class="opt-head"><b>C · Sticky story</b><span>the heading stays put on the left while the four pillars scroll past on the right, each lighting up in turn</span><em>storytelling sites (Stripe / Notion style)</em></div>
+  <div class="frame"><div class="scroller"><div class="wrap">
+    <div class="left">
+      <p class="eyebrow">✦ About us</p>
+      <h2 class="serif">Who we are, and <span class="hl">how we help.</span></h2>
+      <p class="soft">Founded in 2025, we are advocates and social workers creating a just and equitable society for every woman and child.</p>
+      <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      <p class="hint">Scroll inside this frame ↓</p>
+    </div>
+    <div class="right" data-chapters></div>
+  </div></div></div>
+</section>
+
+<!-- D -->
+<section class="opt d" data-v="d">
+  <div class="opt-head"><b>D · Manifesto with photos in the text</b><span>one big centred sentence with small photo "pills" popping into the line; the pillars follow as four quiet columns</span><em>award-winning agency sites</em></div>
+  <div class="frame"><div class="wrap">
+    <p class="eyebrow">✦ About us</p>
+    <h2 class="serif">We stand with every <span class="hl">woman</span> <span class="chip"><img src="../public/images/gallery/campus-group.webp" alt="" /></span> and <span class="hl">child</span> <span class="chip"><img src="../public/images/gallery/girls-smiles.webp" alt="" /></span> for their rights, their safety <span class="chip"><img src="../public/images/gallery/safety-campaign.webp" alt="" /></span> and their future.</h2>
+    <p class="soft">Seerat Parashakti Foundation is a non-governmental organisation founded in 2025. Our advocates and social workers give free legal aid, run awareness drives and lead campaigns that challenge social norms.</p>
+    <div class="cols" data-pillars="d"></div>
+  </div></div>
+</section>
+
+<!-- E -->
+<section class="opt e" data-v="e">
+  <div class="opt-head"><b>E · Expanding photo panels</b><span>four photo panels, one per pillar; hover (or tap) one and it opens wide to show its story</span><em>travel / nonprofit sites</em></div>
+  <div class="frame"><div class="wrap">
+    <div class="top">
+      <div><p class="eyebrow">✦ About us</p><h2 class="serif">Four ways we stand <span class="hl">with them.</span></h2></div>
+      <p class="soft">Founded in 2025, Seerat Parashakti Foundation works for a just and equitable society — where every woman and child has access to their rights, legal protection and room to grow.</p>
+    </div>
+    <div class="panels" data-panels></div>
+  </div></div>
+</section>
+
+<!-- F -->
+<section class="opt f" data-v="f">
+  <div class="opt-head"><b>F · Full-bleed photo</b><span>one big photo across the full width, the statement on a paper card that overlaps its edge, a headline number on the photo</span><em>photo-led nonprofits (charity: water style)</em></div>
+  <div class="frame">
+    <div class="hero"><img src="../public/images/gallery/community-evening.webp" alt="" />
+      <div class="badge"><b>500+</b><span>Women &amp; children reached</span></div>
+      <div class="card"><p class="eyebrow">✦ About us</p><h2 class="serif">Every woman and child deserves <span class="hl">rights, protection and a chance to grow.</span></h2><p class="soft">We are a non-governmental organisation founded in 2025 — advocates and social workers giving free legal aid and running awareness drives across Haryana.</p></div>
+    </div>
+    <div class="below"><div></div><div class="list" data-pillars="f"></div></div>
+  </div>
+</section>
+
+<script>
+const pillars = [
+  ["Free Legal Aid", "Professional legal counsel and representation at no cost for those in need.", "classroom-session.webp"],
+  ["Community Outreach", "Grassroots campaigns reaching schools, villages, and underserved areas.", "basti-outreach.webp"],
+  ["Education & Awareness", "Knowledge drives on rights, safety, and self-empowerment for all ages.", "school-outreach.webp"],
+  ["Safety Campaigns", "Advocating for normalising safety over harassment in everyday life.", "safety-campaign.webp"],
+];
+const img = (f) => `../public/images/gallery/${f}`;
+const n = (i) => `0${i + 1}`;
+
+const only = new URLSearchParams(location.search).get("only");
+if (only) { document.body.classList.add("solo"); document.querySelectorAll(".opt").forEach((o) => o.dataset.v !== only && o.remove()); }
+
+document.querySelectorAll("[data-pillars]").forEach((el) => {
+  el.innerHTML = pillars.map(([t, d], i) => `<div><span class="num">${n(i)}</span><h3>${t}</h3><p>${d}</p></div>`).join("");
+});
+
+// C: chapters light up as they pass the middle of the frame
+const ch = document.querySelector("[data-chapters]");
+if (ch) {
+  ch.innerHTML = pillars.map(([t, d, f], i) => `<div class="chap${i ? "" : " on"}"><img src="${img(f)}" alt=""><span class="num">${n(i)}</span><h3>${t}</h3><p>${d}</p></div>`).join("");
+  const sc = ch.closest(".scroller"), chaps = [...ch.children], dots = [...document.querySelectorAll(".c .dots i")];
+  sc.addEventListener("scroll", () => {
+    const mid = sc.getBoundingClientRect().top + sc.clientHeight / 2;
+    let best = 0, bd = 1e9;
+    chaps.forEach((c, i) => { const r = c.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    chaps.forEach((c, i) => c.classList.toggle("on", i === best));
+    dots.forEach((d, i) => d.classList.toggle("on", i === best));
+  });
+}
+
+// E: panels open on hover / tap
+const pn = document.querySelector("[data-panels]");
+if (pn) {
+  pn.innerHTML = pillars.map(([t, d, f], i) => `<div class="panel${i ? "" : " on"}"><img src="${img(f)}" alt=""><span class="plus">+</span><div class="in"><span class="num">${n(i)}</span><h3>${t}</h3><p>${d}</p></div></div>`).join("");
+  const ps = [...pn.children];
+  const open = (p) => ps.forEach((x) => x.classList.toggle("on", x === p));
+  ps.forEach((p) => { p.addEventListener("mouseenter", () => open(p)); p.addEventListener("click", () => open(p)); });
+}
+</script>
+</body>
+</html>
