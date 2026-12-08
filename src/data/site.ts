@@ -74,6 +74,10 @@ export const photos = {
     src: "/images/gallery/night-outreach.webp",
     alt: "Volunteers holding the foundation banner with children on a winter evening",
   },
+  instagramCollage: {
+    src: "/images/gallery/school-outreach.webp",
+    alt: "A collage of the foundation's awareness posts and outreach photos",
+  },
   communityEvening: {
     src: "/images/gallery/community-evening.webp",
     alt: "Volunteers with women, elders and children of a community at dusk",
@@ -83,18 +87,22 @@ export const photos = {
 export const pillars = [
   {
     title: "Free Legal Aid",
+    photo: photos.classroom,
     desc: "Professional legal counsel and representation at no cost for those in need.",
   },
   {
     title: "Community Outreach",
+    photo: photos.bastiOutreach,
     desc: "Grassroots campaigns reaching schools, villages, and underserved areas.",
   },
   {
     title: "Education & Awareness",
+    photo: photos.instagramCollage,
     desc: "Knowledge drives on rights, safety, and self-empowerment for all ages.",
   },
   {
     title: "Safety Campaigns",
+    photo: photos.safetySign,
     desc: "Advocating for normalising safety over harassment in everyday life.",
   },
 ];
@@ -200,7 +208,7 @@ export const founders = [
     bio: "An advocate and student leader, Nisha combines legal practice with grassroots activism. Her energy and leadership drive the foundation's campaigns for safety and equality.",
     credentials: ["Advocate", "Student Leader"],
     instagram: "https://www.instagram.com/i.nisharana/",
-    photo: "/images/founders/nisha-field.webp",
+    photo: "/images/founders/nisha-portrait.webp",
   },
 ];
 
