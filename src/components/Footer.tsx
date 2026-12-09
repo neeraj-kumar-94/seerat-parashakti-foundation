@@ -2,13 +2,14 @@ import Image from "next/image";
 import { Reveal } from "@/components/ui/motion";
 import { ArrowUpRight, Instagram, Mail, Pin, Spark } from "@/components/ui/icons";
 import { contact, navLinks } from "@/data/site";
+import Wordmark from "@/components/Wordmark";
 
 export default function Footer() {
   return (
-    <footer className="overflow-hidden pt-16 sm:pt-20">
+    <footer className="overflow-hidden pt-16 sm:pt-20 lg:pt-12">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* "Have a question?" with the email as one big link */}
-        <div className="grid items-end gap-10 border-b border-line pb-12 sm:pb-14 lg:grid-cols-[1fr_auto]">
+        <div className="grid items-end gap-10 border-b border-line pb-12 sm:pb-14 lg:grid-cols-[1fr_auto] lg:pb-8">
           <div>
             <Reveal>
               <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-primary uppercase">
@@ -16,14 +17,14 @@ export default function Footer() {
               </p>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4.25rem)] leading-[1] font-light tracking-[-0.03em] text-ink">
+              <h2 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,3.5rem)] leading-[1] font-light tracking-[-0.03em] text-ink">
                 Have a question? <em className="text-primary">Write to us.</em>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
               <a
                 href={`mailto:${contact.email}`}
-                className="group mt-7 inline-flex max-w-full items-center gap-3 border-b border-line pb-2 font-display text-[clamp(1rem,4.4vw,1.9rem)] text-ink transition-all duration-500 ease-out-expo hover:gap-5 hover:border-primary hover:text-primary"
+                className="group mt-7 inline-flex lg:mt-5 max-w-full items-center gap-3 border-b border-line pb-2 font-display text-[clamp(1rem,4.4vw,1.6rem)] text-ink transition-all duration-500 ease-out-expo hover:gap-5 hover:border-primary hover:text-primary"
               >
                 <span className="min-w-0">{contact.email}</span>
                 <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform duration-500 ease-out-expo group-hover:rotate-45 sm:h-6 sm:w-6" />
@@ -36,7 +37,7 @@ export default function Footer() {
               href={contact.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-32 w-32 flex-col items-center justify-center rounded-full bg-primary text-center text-sm leading-tight font-semibold text-white shadow-[0_24px_50px_-20px_var(--primary)] transition-transform duration-500 ease-out-expo hover:scale-105 hover:-rotate-6 sm:h-36 sm:w-36"
+              className="flex h-32 w-32 flex-col items-center justify-center rounded-full bg-primary text-center text-sm leading-tight font-semibold text-white shadow-[0_24px_50px_-20px_var(--primary)] transition-transform duration-500 ease-out-expo hover:scale-105 hover:-rotate-6 sm:h-36 sm:w-36 lg:h-28 lg:w-28"
             >
               <Instagram className="mb-1.5 h-6 w-6" />
               Follow us
@@ -46,7 +47,7 @@ export default function Footer() {
           </Reveal>
         </div>
 
-        <div className="grid gap-12 py-12 sm:py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-12 py-12 sm:py-14 md:grid-cols-[1.4fr_1fr_1fr] lg:py-8">
           <div>
             <div className="flex items-center gap-3">
               <Image src="/logo.jpg" alt="" width={48} height={48} className="rounded-full" />
@@ -97,6 +98,9 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      {/* giant wordmark that writes itself as the page ends */}
+      <Wordmark />
 
       {/* copyright · who made the site · back to top */}
       <div className="bg-paper-deep pb-[max(1.25rem,env(safe-area-inset-bottom))]">
