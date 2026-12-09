@@ -241,14 +241,23 @@ export const waysToHelp = [
   {
     title: "Volunteer",
     desc: "Join our team and make a direct impact in communities that need it most.",
+    tag: "Give time",
+    action: "Email to volunteer",
+    photo: photos.nightOutreach,
   },
   {
     title: "Donate",
     desc: "Your contribution directly funds legal aid, education materials, and community camps.",
+    tag: "Give support",
+    action: "Email to donate",
+    photo: photos.schoolTalk,
   },
   {
     title: "Spread the Word",
     desc: "Follow us, share our posts, and help us reach more people who need support.",
+    tag: "Give a voice",
+    action: "Follow on Instagram",
+    photo: photos.safetySign,
   },
 ];
 

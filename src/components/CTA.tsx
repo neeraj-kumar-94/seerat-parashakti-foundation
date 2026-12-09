@@ -1,19 +1,14 @@
-import { Magnetic, MaskText, Reveal } from "@/components/ui/motion";
-import { ArrowUpRight, Instagram, Mail, Spark } from "@/components/ui/icons";
+import Image from "next/image";
+import { MaskText, Reveal } from "@/components/ui/motion";
+import { Instagram, Mail, Spark } from "@/components/ui/icons";
 import { contact, waysToHelp } from "@/data/site";
 
 export default function CTA() {
   return (
     <section id="contact" className="py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="relative isolate grid gap-12 overflow-hidden rounded-[2rem] bg-white/60 p-8 ring-1 ring-line sm:p-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:p-14">
-          {/* same blush/peach wash as the Impact card, mirrored */}
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 bg-[radial-gradient(55%_70%_at_100%_0%,var(--blush)_0%,transparent_70%),radial-gradient(45%_60%_at_0%_100%,#fff1e6_0%,transparent_70%)]"
-          />
-
-          <div className="flex flex-col">
+        <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-20">
+          <div>
             <Reveal>
               <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-primary uppercase">
                 <Spark className="h-4 w-4" /> Get involved
@@ -27,68 +22,74 @@ export default function CTA() {
                 ]}
               />
             </h2>
-            <Reveal>
-              <p className="mt-6 max-w-md leading-relaxed text-ink-soft">
-                Whether you want to volunteer, donate, or simply spread the word
-                — every action counts. Together, we can build a world where every
-                woman and child has access to justice, safety, and opportunity.
-              </p>
-            </Reveal>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3 lg:mt-auto lg:pt-10">
-              <Magnetic>
-                <a
-                  href={contact.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
-                >
-                  <Instagram className="h-4 w-4" /> Connect on Instagram
-                </a>
-              </Magnetic>
-              <a
-                href={`mailto:${contact.email}`}
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-ink ring-1 ring-ink/15 transition-colors hover:ring-primary hover:text-primary"
-              >
-                <Mail className="h-4 w-4" /> Email us
-              </a>
-            </div>
           </div>
-
-          <ol className="border-t border-line self-center">
-            {waysToHelp.map((w, i) => {
-              const external = i === 2;
-              return (
-                <Reveal as="li" key={w.title} delay={i * 0.08} y={18}>
-                  <a
-                    href={
-                      external
-                        ? contact.instagram
-                        : `mailto:${contact.email}?subject=${encodeURIComponent(w.title)}`
-                    }
-                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 border-b border-line py-6"
-                  >
-                    <span className="font-display text-sm text-muted italic">
-                      0{i + 1}
-                    </span>
-                    <span>
-                      <span className="block font-display text-2xl text-ink transition-colors duration-300 group-hover:text-primary">
-                        {w.title}
-                      </span>
-                      <span className="mt-1 block text-sm leading-relaxed text-ink-soft">
-                        {w.desc}
-                      </span>
-                    </span>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-primary ring-1 ring-line transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:bg-primary group-hover:text-white group-hover:ring-primary">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </a>
-                </Reveal>
-              );
-            })}
-          </ol>
+          <Reveal delay={0.1}>
+            <p className="max-w-lg leading-relaxed text-ink-soft lg:ml-auto">
+              Whether you want to volunteer, donate, or simply spread the word
+              — every action counts. Together, we can build a world where every
+              woman and child has access to justice, safety, and opportunity.
+            </p>
+          </Reveal>
         </div>
+
+        {/* one photo card per way to help; Donate is magenta so it leads */}
+        <ul className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-3 lg:gap-5">
+          {waysToHelp.map((w, i) => {
+            const instagram = i === 2;
+            const lead = i === 1;
+            return (
+              <Reveal as="li" key={w.title} delay={i * 0.1} y={30}>
+                <a
+                  href={
+                    instagram
+                      ? contact.instagram
+                      : `mailto:${contact.email}?subject=${encodeURIComponent(w.title)}`
+                  }
+                  {...(instagram ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group relative isolate flex h-[24rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-night p-6 text-white sm:p-7 lg:h-[28rem]"
+                >
+                  <Image
+                    src={w.photo.src}
+                    alt={w.photo.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className={`-z-20 object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105 ${
+                      "focus" in w.photo ? w.photo.focus : ""
+                    }`}
+                  />
+                  <div
+                    aria-hidden
+                    className={`absolute inset-0 -z-10 ${
+                      lead
+                        ? "bg-gradient-to-t from-primary-dark/95 via-primary/55 to-primary/10"
+                        : "bg-gradient-to-t from-night/95 via-night/55 to-night/5"
+                    }`}
+                  />
+
+                  <span className="absolute top-5 left-5 rounded-full bg-white/90 px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.12em] text-ink uppercase backdrop-blur sm:top-6 sm:left-6">
+                    {w.tag}
+                  </span>
+
+                  <h3 className="font-display text-3xl font-normal">{w.title}</h3>
+                  <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/80">
+                    {w.desc}
+                  </p>
+                  <span
+                    className={`mt-5 inline-flex items-center gap-2 self-start rounded-full px-5 py-3 text-sm font-semibold transition-all duration-500 ease-out-expo group-hover:gap-3 ${
+                      lead
+                        ? "bg-white text-primary"
+                        : "bg-primary text-white shadow-[0_14px_30px_-14px_var(--primary)] group-hover:bg-primary-dark"
+                    }`}
+                  >
+                    {instagram ? <Instagram className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
+                    {w.action}
+                  </span>
+                </a>
+              </Reveal>
+            );
+          })}
+        </ul>
+
       </div>
     </section>
   );
