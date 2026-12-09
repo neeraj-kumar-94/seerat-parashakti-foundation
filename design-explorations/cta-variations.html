@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get involved — variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1d1420; --ink-soft: #4a3f4d; --muted: #7a6f7d;
+    --paper: #fbf7f2; --paper-deep: #f3ebe1; --line: #e8ddd2;
+    --primary: #e8177f; --primary-dark: #c4106a; --primary-light: #f0569f; --blush: #fde7f1;
+    --accent: #e8590c; --gold: #f59f00; --night: #170f19;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Plus Jakarta Sans", system-ui, sans-serif;
+    --ease: cubic-bezier(.16,1,.3,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ece4da; font-family: var(--body); color: var(--ink); padding: 56px 40px 120px; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; cursor: pointer; }
+  .page-head { max-width: 1200px; margin: 0 auto 40px; }
+  .page-head h1 { font-family: var(--display); font-weight: 300; font-size: 44px; letter-spacing: -.02em; }
+  .page-head p { margin-top: 10px; color: var(--ink-soft); max-width: 800px; line-height: 1.6; }
+  .opt { max-width: 1200px; margin: 0 auto 72px; }
+  .opt-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .opt-head b { font-family: var(--display); font-size: 28px; font-weight: 400; white-space: nowrap; }
+  .opt-head span { color: var(--ink-soft); font-size: 14px; }
+  .opt-head em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .frame { position: relative; background: var(--paper); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(29,20,32,.35); padding: 72px 64px; }
+  body.solo { padding: 0; background: var(--paper); }
+  body.solo .page-head, body.solo .opt-head { display: none; }
+  body.solo .opt { max-width: none; margin: 0; }
+  body.solo .frame { border-radius: 0; box-shadow: none; }
+
+  .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: var(--primary); }
+  .serif { font-family: var(--display); font-weight: 300; letter-spacing: -.03em; }
+  .hl { color: var(--primary); font-style: italic; }
+  .soft { color: var(--ink-soft); line-height: 1.7; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 14px 24px; font-size: 14px; font-weight: 600; transition: all .4s var(--ease); white-space: nowrap; }
+  .btn-p { background: var(--primary); color: #fff; box-shadow: 0 18px 40px -16px var(--primary); }
+  .btn-p:hover { background: var(--primary-dark); }
+  .btn-o { box-shadow: inset 0 0 0 1px rgba(29,20,32,.15); }
+  .btn-o:hover { box-shadow: inset 0 0 0 1px var(--primary); color: var(--primary); }
+  .btn-w { background: #fff; color: var(--primary); }
+  .btn-g { background: rgba(255,255,255,.12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+  .ic { width: 16px; height: 16px; flex: none; }
+  .arrow { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; transition: all .5s var(--ease); }
+
+  /* ---------- A · magenta block ---------- */
+  .a .card { position: relative; isolation: isolate; overflow: hidden; border-radius: 32px; padding: 64px; color: #fff; background: linear-gradient(135deg, var(--primary) 0%, #d6126f 45%, var(--accent) 130%); }
+  .a .card::before { content: ""; position: absolute; right: -140px; top: -140px; width: 460px; height: 460px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 0 0 60px rgba(255,255,255,.05), 0 0 0 120px rgba(255,255,255,.035); z-index: -1; }
+  .a .eyebrow { color: rgba(255,255,255,.85); }
+  .a h2 { font-size: 84px; line-height: .95; margin-top: 22px; }
+  .a h2 em { font-style: italic; }
+  .a .top { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: end; }
+  .a .top p { color: rgba(255,255,255,.85); line-height: 1.7; }
+  .a .top .btns { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .a .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
+  .a .way { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(8px); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px; transition: all .5s var(--ease); }
+  .a .way:hover { background: #fff; color: var(--ink); transform: translateY(-4px); }
+  .a .way .row { display: flex; justify-content: space-between; align-items: center; }
+  .a .way .n { font-family: var(--display); font-style: italic; font-size: 14px; opacity: .7; }
+  .a .way h3 { font-family: var(--display); font-weight: 400; font-size: 26px; }
+  .a .way p { font-size: 13.5px; line-height: 1.6; opacity: .8; }
+  .a .way .arrow { background: rgba(255,255,255,.15); }
+  .a .way:hover .arrow { background: var(--primary); color: #fff; transform: rotate(45deg); }
+
+  /* ---------- B · three photo cards ---------- */
+  .b .top { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 40px; }
+  .b h2 { font-size: 60px; line-height: 1; margin-top: 18px; }
+  .b .top p { max-width: 400px; }
+  .b .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .b .c { position: relative; height: 440px; border-radius: 28px; overflow: hidden; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; isolation: isolate; }
+  .b .c img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease); }
+  .b .c::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(23,15,25,.92) 20%, rgba(23,15,25,.1) 70%); transition: background .6s; }
+  .b .c:hover img { transform: scale(1.06); }
+  .b .c .tag { position: absolute; top: 22px; left: 22px; background: rgba(255,255,255,.92); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .b .c h3 { font-family: var(--display); font-weight: 400; font-size: 32px; }
+  .b .c p { font-size: 14px; color: rgba(255,255,255,.78); margin-top: 8px; line-height: 1.6; }
+  .b .c .btn { margin-top: 18px; align-self: flex-start; }
+  .b .c.hot::after { background: linear-gradient(to top, rgba(196,16,106,.95) 25%, rgba(232,23,127,.15) 75%); }
+
+  /* ---------- C · dark footer-style CTA ---------- */
+  .c .frame { background: var(--night); color: #fff; padding: 0; }
+  .c .in { padding: 80px 64px 0; text-align: center; position: relative; isolation: isolate; }
+  .c .in::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(45% 60% at 50% 0%, rgba(232,23,127,.35), transparent 70%); }
+  .c .eyebrow { justify-content: center; color: #ff7ab8; }
+  .c h2 { font-size: 120px; line-height: .9; margin-top: 24px; }
+  .c h2 em { color: #ff7ab8; font-style: italic; }
+  .c .in p { max-width: 560px; margin: 26px auto 0; color: rgba(255,255,255,.7); line-height: 1.7; }
+  .c .btns { display: flex; justify-content: center; gap: 12px; margin-top: 32px; }
+  .c .ways { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 64px; border-top: 1px solid rgba(255,255,255,.12); }
+  .c .ways a { padding: 28px 32px; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 20px; transition: background .4s; }
+  .c .ways a + a { border-left: 1px solid rgba(255,255,255,.12); }
+  .c .ways a:hover { background: rgba(255,255,255,.05); }
+  .c .ways h3 { font-family: var(--display); font-weight: 400; font-size: 22px; }
+  .c .ways p { font-size: 13px; color: rgba(255,255,255,.55); margin-top: 4px; line-height: 1.5; }
+  .c .ways .arrow { border: 1px solid rgba(255,255,255,.2); }
+  .c .ways a:hover .arrow { background: var(--primary); border-color: var(--primary); transform: rotate(45deg); }
+  .c .mq { overflow: hidden; border-top: 1px solid rgba(255,255,255,.12); padding: 22px 0; }
+  .c .mq div { display: flex; gap: 48px; width: max-content; animation: mq 30s linear infinite; font-family: var(--display); font-size: 30px; font-style: italic; color: rgba(255,255,255,.35); }
+  .c .mq span b { color: #ff7ab8; font-style: normal; font-size: 18px; margin-left: 48px; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  /* ---------- D · Instagram phone ---------- */
+  .d .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .d h2 { font-size: 64px; line-height: 1; margin-top: 18px; }
+  .d .soft { margin-top: 20px; max-width: 460px; }
+  .d .list { margin-top: 30px; border-top: 1px solid var(--line); }
+  .d .list a { display: grid; grid-template-columns: 30px 1fr auto; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .d .list .n { font-family: var(--display); font-style: italic; color: var(--muted); font-size: 13px; }
+  .d .list h3 { font-family: var(--display); font-weight: 400; font-size: 20px; }
+  .d .list p { font-size: 13px; color: var(--ink-soft); }
+  .d .list .arrow { width: 34px; height: 34px; background: #fff; color: var(--primary); box-shadow: inset 0 0 0 1px var(--line); }
+  .d .list a:hover .arrow { background: var(--primary); color: #fff; transform: rotate(45deg); }
+  .d .stage { position: relative; height: 560px; display: grid; place-items: center; }
+  .d .stage::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--blush), transparent 70%); }
+  .d .phone { position: relative; width: 280px; height: 560px; border-radius: 44px; background: var(--night); padding: 12px; box-shadow: 0 40px 80px -30px rgba(29,20,32,.6); transform: rotate(-4deg); }
+  .d .screen { width: 100%; height: 100%; background: #fff; border-radius: 34px; overflow: hidden; display: flex; flex-direction: column; }
+  .d .ig-top { padding: 34px 16px 12px; display: flex; align-items: center; gap: 12px; }
+  .d .ig-top img { width: 58px; height: 58px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary); }
+  .d .ig-top b { font-size: 12px; display: block; }
+  .d .ig-top small { font-size: 10px; color: var(--muted); }
+  .d .ig-btn { margin: 0 16px 12px; background: var(--primary); color: #fff; border-radius: 10px; text-align: center; font-size: 12px; font-weight: 600; padding: 8px; }
+  .d .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .d .ig-grid img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+  .d .float { position: absolute; background: #fff; border-radius: 16px; padding: 10px 14px; font-size: 12px; box-shadow: 0 20px 40px -20px rgba(29,20,32,.5); display: flex; align-items: center; gap: 10px; animation: bob 5s ease-in-out infinite; }
+  .d .float i { width: 28px; height: 28px; border-radius: 50%; background: var(--blush); color: var(--primary); display: grid; place-items: center; font-style: normal; }
+  .d .f1 { left: -2%; top: 34%; } .d .f2 { right: 4%; bottom: 20%; animation-delay: -2.5s; }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+
+  /* ---------- E · choose your path ---------- */
+  .e .head { text-align: center; }
+  .e .eyebrow { justify-content: center; }
+  .e h2 { font-size: 60px; line-height: 1; margin-top: 18px; }
+  .e .pick { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 34px; font-family: var(--display); font-size: 28px; flex-wrap: wrap; }
+  .e .pick button { font: inherit; font-size: 22px; font-style: italic; border: 0; cursor: pointer; border-radius: 999px; padding: 10px 24px; background: #fff; color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--line); transition: all .4s var(--ease); }
+  .e .pick button.on { background: var(--primary); color: #fff; box-shadow: 0 14px 30px -14px var(--primary); }
+  .e .panel { display: grid; grid-template-columns: .9fr 1.1fr; gap: 0; margin-top: 40px; background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(29,20,32,.45); min-height: 320px; }
+  .e .panel .ph { position: relative; }
+  .e .panel .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
+  .e .panel .txt { padding: 44px; display: flex; flex-direction: column; justify-content: center; }
+  .e .panel h3 { font-family: var(--display); font-weight: 400; font-size: 34px; }
+  .e .panel ul { list-style: none; margin-top: 18px; display: grid; gap: 10px; }
+  .e .panel li { display: flex; gap: 10px; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+  .e .panel li::before { content: "✦"; color: var(--primary); font-size: 11px; margin-top: 3px; }
+  .e .panel .btn { margin-top: 26px; align-self: flex-start; }
+  .e .fade { animation: fade .5s var(--ease); }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+
+  /* ---------- F · photo + stacked actions ---------- */
+  .f .frame { padding: 0; }
+  .f .wrap { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+  .f .ph { position: relative; }
+  .f .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .f .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(23,15,25,.75), transparent 50%); }
+  .f .ph .q { position: absolute; left: 40px; right: 40px; bottom: 36px; z-index: 1; color: #fff; font-family: var(--display); font-size: 26px; line-height: 1.25; }
+  .f .ph .q small { display: block; font-family: var(--body); font-size: 12px; color: rgba(255,255,255,.7); margin-top: 10px; }
+  .f .txt { padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; }
+  .f h2 { font-size: 60px; line-height: 1; margin-top: 18px; }
+  .f .soft { margin-top: 18px; }
+  .f .stack { margin-top: 30px; display: grid; gap: 10px; }
+  .f .stack a { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 18px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); transition: all .4s var(--ease); }
+  .f .stack a:hover { box-shadow: inset 0 0 0 1px var(--primary); transform: translateX(4px); }
+  .f .stack .em { width: 40px; height: 40px; border-radius: 12px; background: var(--blush); color: var(--primary); display: grid; place-items: center; flex: none; }
+  .f .stack b { font-family: var(--display); font-weight: 400; font-size: 20px; display: block; }
+  .f .stack small { font-size: 12.5px; color: var(--muted); }
+  .f .stack .arrow { margin-left: auto; width: 34px; height: 34px; background: var(--primary); color: #fff; }
+  .f .stack a:hover .arrow { transform: rotate(45deg); }
+  .f .mail { margin-top: 22px; font-size: 13px; color: var(--muted); }
+  .f .mail a { color: var(--primary); font-weight: 600; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="hand" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.3c2.3.7 4 2.8 4 5.7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header class="page-head">
+  <h1>Get involved — 6 options</h1>
+  <p>Same words and links as the live site: Volunteer, Donate and Spread the Word, the Instagram page and the email address. Hover the cards, and click the choices in E.</p>
+</header>
+
+<!-- A -->
+<section class="opt a" data-v="a">
+  <div class="opt-head"><b>A · Magenta block</b><span>the whole section becomes one bold magenta card with a huge heading — the last thing on the page should be the loudest</span><em>nonprofit closing CTAs</em></div>
+  <div class="frame"><div class="card">
+    <div class="top">
+      <div><p class="eyebrow">✦ Get involved</p><h2 class="serif">Join the <em>movement.</em></h2></div>
+      <div><p>Whether you want to volunteer, donate, or simply spread the word — every action counts.</p>
+        <div class="btns"><a class="btn btn-w"><svg class="ic"><use href="#ig"/></svg>Connect on Instagram</a><a class="btn btn-g"><svg class="ic"><use href="#mail"/></svg>Email us</a></div></div>
+    </div>
+    <div class="ways" data-ways="a"></div>
+  </div></div>
+</section>
+
+<!-- B -->
+<section class="opt b" data-v="b">
+  <div class="opt-head"><b>B · Three photo cards</b><span>each way to help gets a photo and its own button; Donate is magenta so it stands out</span><em>charity: water / Akshaya Patra</em></div>
+  <div class="frame">
+    <div class="top">
+      <div><p class="eyebrow">✦ Get involved</p><h2 class="serif">Join the <span class="hl">movement.</span></h2></div>
+      <p class="soft">Whether you want to volunteer, donate, or simply spread the word — every action counts. Together we can build a world where every woman and child has access to justice, safety, and opportunity.</p>
+    </div>
+    <div class="cards" data-cards></div>
+  </div>
+</section>
+
+<!-- C -->
+<section class="opt c" data-v="c">
+  <div class="opt-head"><b>C · Dark finale</b><span>a night-coloured closing band: giant centred heading, two buttons, the three ways as columns and a slow line of the slogan at the bottom</span><em>agency / studio sites</em></div>
+  <div class="frame">
+    <div class="in">
+      <p class="eyebrow">✦ Get involved</p>
+      <h2 class="serif">Join the <em>movement.</em></h2>
+      <p>Whether you want to volunteer, donate, or simply spread the word — every action counts.</p>
+      <div class="btns"><a class="btn btn-p"><svg class="ic"><use href="#ig"/></svg>Connect on Instagram</a><a class="btn btn-g"><svg class="ic"><use href="#mail"/></svg>Email us</a></div>
+      <div class="ways" data-ways="c"></div>
+    </div>
+    <div class="mq"><div data-mq></div></div>
+  </div>
+</section>
+
+<!-- D -->
+<section class="opt d" data-v="d">
+  <div class="opt-head"><b>D · Instagram phone</b><span>since Instagram is the main way to reach them, a phone shows the foundation's profile and photo grid beside the three ways</span><em>custom</em></div>
+  <div class="frame"><div class="wrap">
+    <div>
+      <p class="eyebrow">✦ Get involved</p>
+      <h2 class="serif">Join the <span class="hl">movement.</span></h2>
+      <p class="soft">Whether you want to volunteer, donate, or simply spread the word — every action counts.</p>
+      <div class="list" data-list></div>
+    </div>
+    <div class="stage">
+      <div class="phone"><div class="screen">
+        <div class="ig-top"><img src="../public/logo.jpg" alt=""><div><b>seeratparashaktifoundation</b><small>Seerat Parashakti Foundation</small></div></div>
+        <div class="ig-btn">Follow</div>
+        <div class="ig-grid" data-grid></div>
+      </div></div>
+      <div class="float f1"><i><svg class="ic"><use href="#hand"/></svg></i><div><b>Volunteer with us</b><br><small style="color:var(--muted)">Message us on Instagram</small></div></div>
+      <div class="float f2"><i><svg class="ic"><use href="#mail"/></svg></i><div><b>Email us</b><br><small style="color:var(--muted)">Write to us anytime</small></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- E -->
+<section class="opt e" data-v="e">
+  <div class="opt-head"><b>E · Choose your path</b><span>"I want to …" with three choices; picking one shows a photo, what it means and the right button</span><em>interactive (Duolingo / Airbnb style)</em></div>
+  <div class="frame">
+    <div class="head">
+      <p class="eyebrow">✦ Get involved</p>
+      <h2 class="serif">Join the <span class="hl">movement.</span></h2>
+      <div class="pick"><span>I want to</span><span data-pick></span></div>
+    </div>
+    <div class="panel" data-panel></div>
+  </div>
+</section>
+
+<!-- F -->
+<section class="opt f" data-v="f">
+  <div class="opt-head"><b>F · Photo + action list</b><span>half photo with a founder's line on it, half text with the three ways as big tappable rows</span><em>NGO / foundation sites</em></div>
+  <div class="frame"><div class="wrap">
+    <div class="ph"><img src="../public/images/gallery/campus-group.webp" alt=""><p class="q">"When a woman knows her rights, she becomes a force that no injustice can easily silence."<small>— Adv. Pavitra Yadav, Director &amp; Co-Founder</small></p></div>
+    <div class="txt">
+      <p class="eyebrow">✦ Get involved</p>
+      <h2 class="serif">Join the <span class="hl">movement.</span></h2>
+      <p class="soft">Whether you want to volunteer, donate, or simply spread the word — every action counts.</p>
+      <div class="stack" data-stack></div>
+      <p class="mail">Or write to us at <a>seeratparashaktifoundation@gmail.com</a></p>
+    </div>
+  </div></div>
+</section>
+
+<script>
+const W = [
+  { t: "Volunteer", d: "Join our team and make a direct impact in communities that need it most.", img: "night-outreach.webp", icon: "people", btn: "Email to volunteer", tag: "Give time",
+    points: ["Join school sessions and awareness drives", "Help at legal aid camps and outreach visits", "Write to us and we'll find the right role for you"] },
+  { t: "Donate", d: "Your contribution directly funds legal aid, education materials, and community camps.", img: "book-distribution.webp", icon: "hand", btn: "Email to donate", tag: "Give support",
+    points: ["Funds free legal aid for women and families", "Buys books and education materials", "Helps run community camps"] },
+  { t: "Spread the Word", d: "Follow us, share our posts, and help us reach more people who need support.", img: "safety-campaign.webp", icon: "share", btn: "Follow on Instagram", tag: "Give a voice",
+    points: ["Follow @seeratparashaktifoundation", "Share our posts and campaigns", "Tell someone who needs help about us"] },
+];
+const img = (f) => `../public/images/gallery/${f}`;
+const svg = (id, c = "ic") => `<svg class="${c}"><use href="#${id}"/></svg>`;
+const n = (i) => `0${i + 1}`;
+
+const only = new URLSearchParams(location.search).get("only");
+if (only) { document.body.classList.add("solo"); document.querySelectorAll(".opt").forEach((o) => o.dataset.v !== only && o.remove()); }
+const put = (sel, html) => { const el = document.querySelector(sel); if (el) el.innerHTML = html; };
+
+put('[data-ways="a"]', W.map((w, i) => `<a class="way"><div class="row"><span class="n">${n(i)}</span><span class="arrow">${svg("arr")}</span></div><h3>${w.t}</h3><p>${w.d}</p></a>`).join(""));
+put("[data-cards]", W.map((w, i) => `<a class="c${i === 1 ? " hot" : ""}"><img src="${img(w.img)}" alt=""><span class="tag">${w.tag}</span><h3>${w.t}</h3><p>${w.d}</p><span class="btn ${i === 1 ? "btn-w" : "btn-p"}">${svg(i === 2 ? "ig" : "mail")}${w.btn}</span></a>`).join(""));
+put('[data-ways="c"]', W.map((w) => `<a><div><h3>${w.t}</h3><p>${w.d}</p></div><span class="arrow">${svg("arr")}</span></a>`).join(""));
+put("[data-mq]", Array(4).fill('<span>For Rights<b>✦</b></span><span>For Justice<b>✦</b></span><span>For Change<b>✦</b></span>').join(""));
+put("[data-list]", W.map((w, i) => `<a><span class="n">${n(i)}</span><div><h3>${w.t}</h3><p>${w.d}</p></div><span class="arrow">${svg("arr")}</span></a>`).join(""));
+put("[data-grid]", ["girls-smiles", "safety-campaign", "classroom-session", "night-outreach", "campus-group", "basti-outreach", "book-distribution", "community-evening", "children-smiles"].map((f) => `<img src="${img(f + ".webp")}" alt="">`).join(""));
+put("[data-stack]", W.map((w) => `<a><span class="em">${svg(w.icon)}</span><div><b>${w.t}</b><small>${w.d}</small></div><span class="arrow">${svg("arr")}</span></a>`).join(""));
+
+// E: choose your path
+const pick = document.querySelector("[data-pick]"), panel = document.querySelector("[data-panel]");
+if (pick) {
+  const show = (i) => {
+    pick.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", i === j));
+    const w = W[i];
+    panel.innerHTML = `<div class="ph"><img class="fade" src="${img(w.img)}" alt=""></div><div class="txt fade"><h3>${w.t}</h3><p class="soft" style="margin-top:8px">${w.d}</p><ul>${w.points.map((p) => `<li>${p}</li>`).join("")}</ul><a class="btn btn-p">${svg(i === 2 ? "ig" : "mail")}${w.btn}</a></div>`;
+  };
+  pick.innerHTML = ["volunteer", "donate", "spread the word"].map((t) => `<button>${t}</button>`).join("");
+  pick.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => show(i)));
+  show(0);
+}
+</script>
+</body>
+</html>
