@@ -112,7 +112,7 @@ export default function HeroCollage({
 
   return (
     <div
-      className="relative mx-auto h-[460px] w-full max-w-[520px] sm:h-[560px]"
+      className="relative mx-auto h-[460px] w-full max-w-[520px] sm:h-[560px] lg:h-[min(560px,70svh)] lg:max-w-[min(520px,65svh)]"
       onMouseLeave={() => !touch && setHovered(null)}
     >
       {cards.map((card, i) => (
