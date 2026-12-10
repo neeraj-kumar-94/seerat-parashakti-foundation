@@ -10,7 +10,8 @@ import {
   useScroll,
   useSpring,
 } from "motion/react";
-import { navLinks } from "@/data/site";
+import { navLinks, sectionHref } from "@/data/site";
+import { usePathname } from "next/navigation";
 import { EASE } from "@/components/ui/motion";
 
 /** Scroll-spy: the last section whose top has passed 40% of the viewport. */
@@ -18,6 +19,7 @@ function getActiveSection() {
   const line = window.innerHeight * 0.4;
   let current: string | null = null;
   for (const { href } of navLinks) {
+    if (!href.startsWith("#")) continue;
     const el = document.querySelector(href);
     if (el && el.getBoundingClientRect().top <= line) current = href;
   }
@@ -47,12 +49,17 @@ export default function Header() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   const lenis = useLenis();
 
-  const activeIndex = navLinks.findIndex((l) => l.href === active);
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const to = (href: string) => sectionHref(href, onHome);
+  // on the home page the section in view is active; elsewhere the page itself
+  const current = onHome ? active : pathname;
+  const activeIndex = navLinks.findIndex((l) => l.href === current);
   const activeLabel = activeIndex >= 0 ? navLinks[activeIndex].label : "Home";
   const pad = (n: number) => String(n).padStart(2, "0");
   const count = activeIndex >= 0 ? `${pad(activeIndex + 1)}/${pad(navLinks.length)}` : "";
   const menuOpen = isLg ? expanded : open;
-  const pill = hovered ?? active;
+  const pill = hovered ?? current;
 
   // Freeze page scroll while the full-screen menu is open.
   useEffect(() => {
@@ -106,7 +113,7 @@ export default function Header() {
         <div className="relative mx-auto flex max-w-7xl items-start justify-between gap-3">
           {/* Logo */}
           <a
-            href="#top"
+            href={onHome ? "#top" : "/"}
             aria-label="Seerat Parashakti Foundation — home"
             className={`flex h-12 shrink-0 items-center gap-2.5 rounded-full p-1 sm:pr-4 ${glass}`}
           >
@@ -203,11 +210,11 @@ export default function Header() {
                 }`}
               >
                 {navLinks.map((link) => {
-                  const isActive = active === link.href;
+                  const isActive = current === link.href;
                   return (
                     <a
                       key={link.href}
-                      href={link.href}
+                      href={to(link.href)}
                       aria-current={isActive ? "location" : undefined}
                       onClick={collapse}
                       onPointerEnter={() => setHovered(link.href)}
@@ -234,7 +241,7 @@ export default function Header() {
 
           {/* Support */}
           <a
-            href="#contact"
+            href={to("#get-involved")}
             className={`group hidden h-12 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-primary hover:text-white sm:inline-flex ${glass}`}
           >
             <span className="text-primary transition-colors duration-300 group-hover:text-white" aria-hidden>
@@ -267,11 +274,11 @@ export default function Header() {
               {navLinks.map((link, i) => (
                 <motion.a
                   key={link.href}
-                  href={link.href}
+                  href={to(link.href)}
                   onClick={() => setOpen(false)}
-                  aria-current={active === link.href ? "location" : undefined}
+                  aria-current={current === link.href ? "location" : undefined}
                   className={`font-display text-5xl font-light tracking-tight ${
-                    active === link.href ? "text-primary-light italic" : ""
+                    current === link.href ? "text-primary-light italic" : ""
                   }`}
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -285,7 +292,7 @@ export default function Header() {
               ))}
             </nav>
             <a
-              href="#contact"
+              href={to("#get-involved")}
               onClick={() => setOpen(false)}
               className="mt-10 rounded-full bg-primary py-4 text-center font-semibold"
             >

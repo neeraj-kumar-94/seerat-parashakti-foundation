@@ -22,11 +22,15 @@ export default function StructuredData() {
           "An NGO empowering women and children through free legal aid, awareness campaigns, and community outreach.",
         foundingDate: "2025",
         email: contact.email,
-        address: {
+        telephone: contact.phones.map((ph) => ph.tel),
+        address: contact.offices.map((o) => ({
           "@type": "PostalAddress",
+          streetAddress: o.street,
+          addressLocality: o.city,
+          postalCode: o.postalCode,
           addressRegion: "Haryana",
           addressCountry: "IN",
-        },
+        })),
         areaServed: { "@type": "State", name: "Haryana" },
         knowsAbout: [
           "Free legal aid",
@@ -41,7 +45,7 @@ export default function StructuredData() {
           jobTitle: f.role,
           sameAs: [f.instagram],
         })),
-        sameAs: [contact.instagram],
+        sameAs: [contact.instagram, contact.googleProfile],
       },
       {
         "@type": "WebSite",

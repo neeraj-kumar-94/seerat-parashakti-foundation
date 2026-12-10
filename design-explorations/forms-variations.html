@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Forms — variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1d1420; --ink-soft: #4a3f4d; --muted: #7a6f7d;
+    --paper: #fbf7f2; --paper-deep: #f3ebe1; --line: #e8ddd2;
+    --primary: #e8177f; --primary-dark: #c4106a; --blush: #fde7f1;
+    --accent: #e8590c; --night: #170f19;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Plus Jakarta Sans", system-ui, sans-serif;
+    --ease: cubic-bezier(.16,1,.3,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ece4da; font-family: var(--body); color: var(--ink); padding: 56px 40px 120px; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; cursor: pointer; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .page-head { max-width: 1200px; margin: 0 auto 40px; }
+  .page-head h1 { font-family: var(--display); font-weight: 300; font-size: 44px; letter-spacing: -.02em; }
+  .page-head p { margin-top: 10px; color: var(--ink-soft); max-width: 860px; line-height: 1.6; }
+  .opt { max-width: 1200px; margin: 0 auto 72px; }
+  .opt-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .opt-head b { font-family: var(--display); font-size: 28px; font-weight: 400; white-space: nowrap; }
+  .opt-head span { color: var(--ink-soft); font-size: 14px; }
+  .opt-head em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .frame { position: relative; background: var(--paper); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(29,20,32,.35); }
+  body.solo { padding: 0; background: var(--paper); }
+  body.solo .page-head, body.solo .opt-head { display: none; }
+  body.solo .opt { max-width: none; margin: 0; }
+  body.solo .frame { border-radius: 0; box-shadow: none; }
+
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: var(--primary); }
+  .h2 { font-family: var(--display); font-weight: 300; letter-spacing: -.03em; font-size: 52px; line-height: 1; margin-top: 14px; }
+  .h2 em { color: var(--primary); }
+  .lede { color: var(--ink-soft); line-height: 1.65; margin-top: 14px; max-width: 460px; }
+  .ic { width: 16px; height: 16px; flex: none; }
+
+  /* ---------- shared form pieces ---------- */
+  .form { display: grid; gap: 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fld { display: grid; gap: 6px; }
+  .fld > span { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
+  .fld > span i { font-style: normal; font-weight: 500; color: var(--muted); }
+  .in { width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; outline: none; transition: border-color .3s, box-shadow .3s; }
+  .in::placeholder { color: #b3a9b4; }
+  .in:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(232,23,127,.12); }
+  textarea.in { resize: none; min-height: 92px; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 9px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 500; background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-soft); transition: all .35s var(--ease); }
+  .chip:hover { box-shadow: inset 0 0 0 1px var(--primary); color: var(--primary); }
+  .chip.on { background: var(--ink); color: #fff; box-shadow: none; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+  .consent input { accent-color: var(--primary); width: 16px; height: 16px; margin-top: 1px; flex: none; }
+  .submit { justify-self: start; display: inline-flex; align-items: center; gap: 10px; background: var(--primary); color: #fff; font-weight: 600; font-size: 15px; border-radius: 999px; padding: 15px 24px; box-shadow: 0 16px 34px -16px var(--primary); transition: all .5s var(--ease); }
+  .submit:hover { background: var(--primary-dark); gap: 14px; }
+  .submit svg { width: 16px; height: 16px; }
+  .note { font-size: 12px; color: var(--muted); }
+  [data-for] { display: none; }
+  form[data-kind="volunteer"] [data-for~="volunteer"], form[data-kind="donate"] [data-for~="donate"],
+  form[data-kind="school"] [data-for~="school"], form[data-kind="other"] [data-for~="other"] { display: grid; }
+
+  .exit { display: inline-flex; align-items: center; gap: 8px; background: var(--night); color: #fff; font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 9px 14px; }
+  .exit kbd { font: inherit; font-size: 11px; opacity: .6; border: 1px solid rgba(255,255,255,.3); border-radius: 5px; padding: 0 5px; }
+
+  .tabs { display: inline-flex; padding: 5px; border-radius: 999px; background: var(--paper-deep); gap: 4px; }
+  .tabs button { padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink-soft); transition: all .4s var(--ease); }
+  .tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 6px 16px -8px rgba(29,20,32,.35); }
+  .pane[hidden] { display: none; }
+
+  /* ---------- A · split with photo ---------- */
+  .a .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; min-height: 760px; }
+  .a .side { position: relative; padding: 64px 56px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; }
+  .a .side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .a .side::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(23,15,25,.95), rgba(23,15,25,.35) 60%, rgba(23,15,25,.15)); }
+  .a .side .eyebrow { color: #ff8cc2; }
+  .a .side .h2 { color: #fff; font-size: 46px; }
+  .a .side .h2 em { color: #ff8cc2; }
+  .a .pts { margin-top: 26px; display: grid; gap: 12px; list-style: none; }
+  .a .pts li { display: flex; gap: 12px; align-items: center; font-size: 14.5px; color: rgba(255,255,255,.85); }
+  .a .pts li b { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; font-size: 12px; flex: none; }
+  .a .call { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.18); font-size: 13px; color: rgba(255,255,255,.7); }
+  .a .call a { display: block; margin-top: 6px; font-family: var(--display); font-size: 22px; color: #fff; }
+  .a .main { padding: 56px 64px; }
+  .a .main .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+
+  /* ---------- B · one question at a time ---------- */
+  .b .wrap { min-height: 700px; display: grid; grid-template-rows: auto 1fr auto; padding: 40px 72px 48px; background: radial-gradient(60% 60% at 90% 0%, var(--blush), transparent 70%), var(--paper); }
+  .b .bar { display: flex; align-items: center; gap: 18px; }
+  .b .bar .tabs { background: #fff; }
+  .b .prog { flex: 1; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .b .prog i { display: block; height: 100%; width: 40%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 4px; transition: width .6s var(--ease); }
+  .b .count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .b .q { align-self: center; max-width: 760px; }
+  .b .q small { font-size: 13px; color: var(--primary); font-weight: 600; display: flex; gap: 8px; align-items: center; }
+  .b .q h3 { font-family: var(--display); font-weight: 300; font-size: 48px; letter-spacing: -.03em; line-height: 1.08; margin-top: 14px; }
+  .b .q h3 em { color: var(--primary); }
+  .b .q p { color: var(--ink-soft); margin-top: 10px; }
+  .b .q .chips { margin-top: 28px; gap: 10px; }
+  .b .q .chip { padding: 14px 20px; font-size: 15px; border-radius: 16px; display: inline-flex; gap: 10px; align-items: center; }
+  .b .q .chip kbd { font: inherit; font-size: 11px; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); }
+  .b .q .chip.on kbd { box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); color: #fff; }
+  .b .q .big { margin-top: 28px; width: 100%; font: inherit; font-family: var(--display); font-size: 30px; background: none; border: 0; border-bottom: 2px solid var(--line); padding: 8px 0; outline: none; color: var(--ink); }
+  .b .q .big:focus { border-color: var(--primary); }
+  .b .nav { display: flex; justify-content: space-between; align-items: center; }
+  .b .back { font-size: 14px; color: var(--muted); display: inline-flex; gap: 8px; align-items: center; }
+  .b .step { display: none; } .b .step.on { display: block; animation: rise .6s var(--ease); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  .b .done { text-align: center; }
+  .b .done .tick { width: 72px; height: 72px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; margin: 0 auto 22px; box-shadow: 0 20px 40px -18px var(--primary); }
+
+  /* ---------- C · two doors ---------- */
+  .c .wrap { padding: 72px; }
+  .c .head { text-align: center; }
+  .c .head .lede { margin-inline: auto; }
+  .c .doors { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .c .door { border-radius: 28px; padding: 36px; transition: all .6s var(--ease); }
+  .c .door.legal { background: linear-gradient(150deg, var(--primary), var(--primary-dark) 60%, #9e0d56); color: #fff; }
+  .c .door.help { background: #fff; box-shadow: 0 24px 50px -30px rgba(29,20,32,.35); }
+  .c .door .tag { display: inline-flex; gap: 8px; align-items: center; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.18); }
+  .c .door.help .tag { background: var(--blush); color: var(--primary); }
+  .c .door h3 { font-family: var(--display); font-weight: 300; font-size: 40px; letter-spacing: -.02em; margin-top: 18px; line-height: 1.05; }
+  .c .door > p { margin-top: 10px; line-height: 1.6; font-size: 15px; opacity: .85; }
+  .c .door .form { margin-top: 26px; }
+  .c .door.legal .fld > span { color: rgba(255,255,255,.85); }
+  .c .door.legal .fld > span i { color: rgba(255,255,255,.6); }
+  .c .door.legal .in { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.22); color: #fff; }
+  .c .door.legal .in::placeholder { color: rgba(255,255,255,.55); }
+  .c .door.legal .in:focus { border-color: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.15); }
+  .c .door.legal .chip { background: rgba(255,255,255,.12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+  .c .door.legal .chip.on { background: #fff; color: var(--primary); }
+  .c .door.legal .consent { color: rgba(255,255,255,.8); }
+  .c .door.legal .consent input { accent-color: #fff; }
+  .c .door.legal .submit { background: #fff; color: var(--primary); box-shadow: none; }
+  .c .door.legal .note { color: rgba(255,255,255,.7); }
+  .c .door .exit { background: rgba(0,0,0,.25); }
+
+  /* ---------- D · slide-in drawer ---------- */
+  .d .wrap { position: relative; height: 820px; overflow: hidden; }
+  .d .page { position: absolute; inset: 0; padding: 72px; filter: blur(2px); }
+  .d .page .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+  .d .page .cards div { height: 380px; border-radius: 26px; background: center / cover; }
+  .d .dim { position: absolute; inset: 0; background: rgba(23,15,25,.45); backdrop-filter: blur(2px); }
+  .d .drawer { position: absolute; top: 14px; right: 14px; bottom: 14px; width: 520px; background: var(--paper); border-radius: 26px; box-shadow: -30px 0 60px -30px rgba(0,0,0,.5); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; animation: slide .9s var(--ease) both; }
+  @keyframes slide { from { transform: translateX(110%); } }
+  .d .dh { padding: 26px 30px 18px; border-bottom: 1px solid var(--line); }
+  .d .dh .top { display: flex; justify-content: space-between; align-items: center; }
+  .d .x { width: 38px; height: 38px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; }
+  .d .dh h3 { font-family: var(--display); font-weight: 300; font-size: 32px; letter-spacing: -.02em; margin-top: 16px; }
+  .d .dh h3 em { color: var(--primary); }
+  .d .db { padding: 22px 30px; overflow: auto; }
+  .d .df { padding: 16px 30px 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; background: #fff; }
+  .d .df .submit { justify-self: auto; }
+  .d .trigger { position: absolute; left: 72px; bottom: 56px; display: flex; gap: 10px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- the two forms, reused by every option -->
+<template id="legal">
+  <form class="form" onsubmit="return false">
+    <div class="row">
+      <label class="fld"><span>Your name <i>(first name is fine)</i></span><input class="in" placeholder="e.g. Priya"></label>
+      <label class="fld"><span>Phone / WhatsApp</span><input class="in" placeholder="+91 98xxx xxxxx" inputmode="tel"></label>
+    </div>
+    <label class="fld"><span>District</span><input class="in" placeholder="e.g. Rohtak"></label>
+    <div class="fld"><span>What do you need help with?</span>
+      <div class="chips" data-chips><button type="button" class="chip on">Domestic violence</button><button type="button" class="chip">Dowry</button><button type="button" class="chip">Child rights</button><button type="button" class="chip">Maintenance / property</button><button type="button" class="chip">Harassment</button><button type="button" class="chip">Something else</button></div>
+    </div>
+    <label class="fld"><span>Tell us a little <i>(optional)</i></span><textarea class="in" placeholder="Only what you are comfortable sharing."></textarea></label>
+    <div class="fld"><span>Best time to call</span>
+      <div class="chips" data-chips><button type="button" class="chip">Morning</button><button type="button" class="chip on">Afternoon</button><button type="button" class="chip">Evening</button></div>
+    </div>
+    <label class="consent"><input type="checkbox" checked> I agree that Seerat Parashakti Foundation may contact me about this request.</label>
+    <button class="submit">Request a call back <svg><use href="#arr"/></svg></button>
+  </form>
+</template>
+
+<template id="involved">
+  <form class="form" data-kind="volunteer" onsubmit="return false">
+    <div class="fld"><span>I want to</span>
+      <div class="chips" data-kind-chips><button type="button" class="chip on" data-k="volunteer">Volunteer</button><button type="button" class="chip" data-k="donate">Donate</button><button type="button" class="chip" data-k="school">Invite you to my school</button><button type="button" class="chip" data-k="other">Something else</button></div>
+    </div>
+    <div class="row">
+      <label class="fld"><span>Full name</span><input class="in" placeholder="Your name"></label>
+      <label class="fld"><span>Phone</span><input class="in" placeholder="+91 98xxx xxxxx" inputmode="tel"></label>
+    </div>
+    <div class="row">
+      <label class="fld"><span>Email</span><input class="in" placeholder="you@example.com" inputmode="email"></label>
+      <label class="fld"><span>City</span><input class="in" placeholder="e.g. Gurugram"></label>
+    </div>
+    <div class="fld" data-for="volunteer"><span>How would you like to help?</span>
+      <div class="chips" data-chips data-multi><button type="button" class="chip on">Field work</button><button type="button" class="chip">Legal support</button><button type="button" class="chip">Teaching</button><button type="button" class="chip">Social media</button><button type="button" class="chip">Anything</button></div>
+    </div>
+    <div class="fld" data-for="donate"><span>What would you like to give?</span>
+      <div class="chips" data-chips><button type="button" class="chip on">Money</button><button type="button" class="chip">Books &amp; material</button><button type="button" class="chip">Something else</button></div>
+    </div>
+    <div class="row" data-for="school">
+      <label class="fld"><span>School / college name</span><input class="in" placeholder="Institution"></label>
+      <label class="fld"><span>About how many students?</span><input class="in" placeholder="e.g. 200"></label>
+    </div>
+    <label class="fld" data-for="volunteer donate school other"><span>Message <i>(optional)</i></span><textarea class="in" placeholder="Anything we should know"></textarea></label>
+    <button class="submit">Send <svg><use href="#arr"/></svg></button>
+  </form>
+</template>
+
+<template id="exit"><a class="exit" href="https://www.google.com" title="Leaves this site straight away"><svg class="ic" style="width:14px;height:14px"><use href="#out"/></svg>Quick exit <kbd>Esc</kbd></a></template>
+
+<header class="page-head">
+  <h1>Forms — 4 options</h1>
+  <p>Two forms only: <b>Need legal help</b> and <b>Get involved</b> (volunteer · donate · school session · other — the fields change with the choice). Click the chips to try them. The legal form has a consent box and a <b>Quick exit</b> button. The help categories and volunteer roles are drafts to confirm with the foundation.</p>
+</header>
+
+<!-- A -->
+<section class="opt a" data-v="a">
+  <div class="opt-head"><b>A · Split with photo</b><span>a photo and three short reassurances on the left, both forms on the right behind two tabs</span><em>NGO / foundation sites</em></div>
+  <div class="frame"><div class="wrap">
+    <aside class="side">
+      <img src="../public/images/gallery/campus-group.webp" alt="">
+      <p class="eyebrow">✦ Contact</p>
+      <h2 class="h2">We are here <em>to listen.</em></h2>
+      <ul class="pts"><li><b>1</b>Fill a short form — two minutes</li><li><b>2</b>Our team calls you back</li><li><b>3</b>Free legal aid from our advocates</li></ul>
+      <div class="call">Prefer to talk now?<a href="tel:+919582181227">+91 95821 81227</a></div>
+    </aside>
+    <div class="main">
+      <div class="top"><div class="tabs" data-tabs><button class="on" data-p="legal">I need legal help</button><button data-p="involved">I want to help</button></div><span data-t="exit"></span></div>
+      <div class="pane" data-pane="legal"><div data-t="legal"></div></div>
+      <div class="pane" data-pane="involved" hidden><div data-t="involved"></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- B -->
+<section class="opt b" data-v="b">
+  <div class="opt-head"><b>B · One question at a time</b><span>a calm, step-by-step flow with big type and a progress bar; press the chips or Next to move on</span><em>Typeform-style</em></div>
+  <div class="frame"><div class="wrap" data-stepper>
+    <div class="bar"><div class="tabs"><button class="on">I need legal help</button><button>I want to help</button></div><div class="prog"><i></i></div><span class="count" data-count>2 / 5</span><span data-t="exit"></span></div>
+    <div class="q">
+      <div class="step"><small>01 →</small><h3>First, what should we <em>call you?</em></h3><p>Your first name is enough.</p><input class="big" placeholder="Type your name"></div>
+      <div class="step on"><small>02 →</small><h3>What do you need <em>help with?</em></h3><p>Choose the closest one — you can explain more on the call.</p>
+        <div class="chips" data-chips><button class="chip"><kbd>A</kbd>Domestic violence</button><button class="chip on"><kbd>B</kbd>Dowry</button><button class="chip"><kbd>C</kbd>Child rights</button><button class="chip"><kbd>D</kbd>Maintenance / property</button><button class="chip"><kbd>E</kbd>Harassment</button><button class="chip"><kbd>F</kbd>Something else</button></div></div>
+      <div class="step"><small>03 →</small><h3>Which <em>district</em> are you in?</h3><input class="big" placeholder="e.g. Rohtak"></div>
+      <div class="step"><small>04 →</small><h3>Where can we <em>reach you?</em></h3><p>Phone or WhatsApp number.</p><input class="big" placeholder="+91 98xxx xxxxx"></div>
+      <div class="step"><small>05 →</small><h3>When is a <em>safe time</em> to call?</h3><div class="chips" data-chips><button class="chip"><kbd>A</kbd>Morning</button><button class="chip"><kbd>B</kbd>Afternoon</button><button class="chip"><kbd>C</kbd>Evening</button></div>
+        <label class="consent" style="margin-top:26px"><input type="checkbox" checked> I agree that Seerat Parashakti Foundation may contact me about this request.</label></div>
+      <div class="step done"><div class="tick"><svg width="30" height="30"><use href="#tick"/></svg></div><h3>Thank you. <em>We will call you.</em></h3><p>Our team will reach you at the time you chose.</p></div>
+    </div>
+    <div class="nav"><button class="back" data-prev><svg class="ic"><use href="#back"/></svg>Back</button><span class="note">Press <b>Enter ↵</b> to continue</span><button class="submit" data-next>Next <svg><use href="#arr"/></svg></button></div>
+  </div></div>
+</section>
+
+<!-- C -->
+<section class="opt c" data-v="c">
+  <div class="opt-head"><b>C · Two doors</b><span>both forms open side by side — the magenta one for help, the white one for helpers; nobody has to find a tab</span><em>custom</em></div>
+  <div class="frame"><div class="wrap">
+    <div class="head"><p class="eyebrow">✦ Contact</p><h2 class="h2">How can we <em>help each other?</em></h2><p class="lede">Ask for legal help, or join the work. Both forms reach our team directly.</p></div>
+    <div class="doors">
+      <div class="door legal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">For you</span><span data-t="exit"></span></div>
+        <h3>Need legal help?</h3>
+        <p>Free legal aid for women and children. Leave a number and we will call you back.</p>
+        <div data-t="legal"></div>
+      </div>
+      <div class="door help">
+        <span class="tag">For helpers</span>
+        <h3>Want to help?</h3>
+        <p>Volunteer, donate, or invite us to your school or college.</p>
+        <div data-t="involved"></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- D -->
+<section class="opt d" data-v="d">
+  <div class="opt-head"><b>D · Slide-in drawer</b><span>no new section on the page — the CTA cards, the "Support Us" button and a "Need legal help?" button open the form in a side panel</span><em>app-like</em></div>
+  <div class="frame"><div class="wrap">
+    <div class="page">
+      <p class="eyebrow">✦ Get involved</p><h2 class="h2">Join the <em>movement.</em></h2>
+      <div class="cards"><div style="background-image:url(../public/images/gallery/night-outreach.webp)"></div><div style="background-image:url(../public/images/gallery/school-outreach.webp)"></div><div style="background-image:url(../public/images/gallery/safety-campaign.webp)"></div></div>
+    </div>
+    <div class="dim"></div>
+    <aside class="drawer">
+      <div class="dh">
+        <div class="top"><div class="tabs" data-tabs><button data-p="legal">I need legal help</button><button class="on" data-p="involved">I want to help</button></div><button class="x" title="Close"><svg class="ic"><use href="#x"/></svg></button></div>
+        <h3>Let's do this <em>together.</em></h3>
+      </div>
+      <div class="db">
+        <div class="pane" data-pane="legal" hidden><div style="margin-bottom:16px"><span data-t="exit"></span></div><div data-t="legal"></div></div>
+        <div class="pane" data-pane="involved"><div data-t="involved"></div></div>
+      </div>
+      <div class="df"><span class="note">Or call +91 95821 81227</span><span class="note">or write to seeratparashaktifoundation@gmail.com</span></div>
+    </aside>
+  </div></div>
+</section>
+
+<script>
+const only = new URLSearchParams(location.search).get("only");
+if (only) { document.body.classList.add("solo"); document.querySelectorAll(".opt").forEach((o) => o.dataset.v !== only && o.remove()); }
+document.querySelectorAll("[data-t]").forEach((el) => el.replaceWith(document.getElementById(el.dataset.t).content.cloneNode(true)));
+
+// chips: single choice unless data-multi
+document.addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip"); if (!chip) return;
+  const group = chip.parentElement;
+  if (group.hasAttribute("data-kind-chips")) { group.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === chip)); group.closest("form").dataset.kind = chip.dataset.k; return; }
+  if (group.hasAttribute("data-multi")) chip.classList.toggle("on");
+  else group.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === chip));
+});
+// tabs
+document.querySelectorAll("[data-tabs]").forEach((tabs) => tabs.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  tabs.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+  const scope = tabs.closest(".frame");
+  scope.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.p));
+}));
+// stepper
+document.querySelectorAll("[data-stepper]").forEach((s) => {
+  const steps = [...s.querySelectorAll(".step")], bar = s.querySelector(".prog i"), count = s.querySelector("[data-count]"), next = s.querySelector("[data-next]");
+  let i = steps.findIndex((x) => x.classList.contains("on"));
+  const show = () => { steps.forEach((x, j) => x.classList.toggle("on", j === i)); const total = steps.length - 1; bar.style.width = `${Math.min(100, ((i + 1) / total) * 100)}%`; count.textContent = i < total ? `${i + 1} / ${total}` : "Done"; next.innerHTML = i === total - 1 ? 'Send <svg><use href="#arr"/></svg>' : i === total ? 'Start again <svg><use href="#arr"/></svg>' : 'Next <svg><use href="#arr"/></svg>'; };
+  next.onclick = () => { i = i === steps.length - 1 ? 0 : i + 1; show(); };
+  s.querySelector("[data-prev]").onclick = () => { i = Math.max(0, i - 1); show(); };
+  show();
+});
+</script>
+</body>
+</html>

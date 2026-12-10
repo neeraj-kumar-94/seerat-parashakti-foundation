@@ -147,3 +147,49 @@ html.lenis body {
     transform: translateY(-6px);
   }
 }
+
+/* Form tabs: on hover a magenta-orange light runs around the pill's edge */
+@property --tab-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.tab-glow {
+  position: relative;
+  cursor: pointer;
+}
+.tab-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--tab-angle),
+    transparent 0 50%,
+    var(--primary) 75%,
+    var(--accent) 92%,
+    transparent
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.tab-glow:not([aria-selected="true"]):hover::before {
+  opacity: 1;
+  animation: tab-spin 1.8s linear infinite;
+}
+@keyframes tab-spin {
+  to {
+    --tab-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-glow:not([aria-selected="true"]):hover::before {
+    animation: none;
+    background: var(--primary);
+  }
+}

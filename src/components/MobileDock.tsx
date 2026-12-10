@@ -5,7 +5,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { EASE } from "@/components/ui/motion";
 import { Instagram } from "@/components/ui/icons";
-import { contact } from "@/data/site";
+import { contact, sectionHref } from "@/data/site";
+import { usePathname } from "next/navigation";
 import { haptic } from "@/lib/touch";
 
 /**
@@ -15,6 +16,7 @@ import { haptic } from "@/lib/touch";
  */
 export default function MobileDock() {
   const lenis = useLenis();
+  const onHome = usePathname() === "/";
   const [show, setShow] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -69,7 +71,7 @@ export default function MobileDock() {
             </a>
 
             <motion.a
-              href="#contact"
+              href={sectionHref("#get-involved", onHome)}
               onClick={() => haptic(10)}
               whileTap={{ scale: 0.94 }}
               className="relative flex h-12 items-center gap-2 overflow-hidden rounded-full bg-primary px-6 text-sm font-semibold text-white"

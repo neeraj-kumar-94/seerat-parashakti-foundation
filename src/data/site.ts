@@ -5,8 +5,67 @@ export const contact = {
   email: "seeratparashaktifoundation@gmail.com",
   instagram: "https://www.instagram.com/seeratparashaktifoundation/",
   instagramHandle: "@seeratparashaktifoundation",
-  location: "Haryana, India",
+  // the foundation's Google Business Profile (Google ID /g/11_24g3s6g)
+  googleProfile: "https://www.google.com/search?kgmid=/g/11_24g3s6g&q=Seerat+Parashakti+Foundation",
+  phones: [
+    { label: "+91 95821 81227", tel: "+919582181227" },
+    { label: "+91 93062 64496", tel: "+919306264496" },
+  ],
+  offices: [
+    {
+      label: "Head office",
+      street: "Nirmal Nagar, opposite Agro Mall, Dev Colony",
+      city: "Rohtak",
+      postalCode: "124001",
+      // opens Google Maps with the route to this address
+      directions:
+        "https://www.google.com/maps/dir/?api=1&destination=Seerat+Parashakti+Foundation%2C+Nirmal+Nagar%2C+Dev+Colony%2C+Rohtak+124001",
+    },
+    {
+      label: "Also at",
+      street: "Sector 81A",
+      city: "Gurugram",
+      postalCode: "122004",
+      directions: "https://www.google.com/maps/dir/?api=1&destination=Sector+81A%2C+Gurugram+122004",
+    },
+  ],
 };
+
+// Choices offered in the contact forms. Drafted for the site: the
+// foundation should confirm the help categories and volunteer roles.
+export const forms = {
+  legalIssues: [
+    "Domestic violence",
+    "Dowry",
+    "Child rights",
+    "Maintenance / property",
+    "Harassment",
+    "Something else",
+  ],
+  callTimes: ["Morning", "Afternoon", "Evening"],
+  involvedKinds: [
+    { value: "volunteer", label: "Volunteer" },
+    { value: "donate", label: "Donate" },
+    { value: "school", label: "Invite you to my school" },
+    { value: "other", label: "Something else" },
+  ],
+  volunteerRoles: ["Field work", "Legal support", "Teaching", "Social media", "Anything"],
+  donateTypes: ["Money", "Books & material", "Something else"],
+  // from the CSR page copy the foundation sent
+  csrAreas: [
+    "Education & child empowerment",
+    "Women empowerment & gender equality",
+    "Community development & social welfare",
+    "Environmental sustainability",
+    "Healthcare & social awareness",
+  ],
+} as const;
+
+export type InvolvedKind = (typeof forms.involvedKinds)[number]["value"];
+
+/** Section links like "#about" need the home path when used on another page. */
+export const sectionHref = (href: string, onHome: boolean) =>
+  href.startsWith("#") && !onHome ? `/${href}` : href;
 
 export const navLinks = [
   { label: "About", href: "#about" },
@@ -14,7 +73,7 @@ export const navLinks = [
   { label: "Impact", href: "#impact" },
   { label: "Founders", href: "#founders" },
   { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 // Photos are named by what they actually show (some file names in
@@ -242,14 +301,14 @@ export const waysToHelp = [
     title: "Volunteer",
     desc: "Join our team and make a direct impact in communities that need it most.",
     tag: "Give time",
-    action: "Email to volunteer",
+    action: "Sign up to volunteer",
     photo: photos.nightOutreach,
   },
   {
     title: "Donate",
     desc: "Your contribution directly funds legal aid, education materials, and community camps.",
     tag: "Give support",
-    action: "Email to donate",
+    action: "Offer support",
     photo: photos.schoolTalk,
   },
   {
