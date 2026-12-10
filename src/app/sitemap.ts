@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${siteUrl}/opengraph-image.jpg`],
     },
     {
+      url: `${siteUrl}/csr`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${siteUrl}/contact`,
       lastModified: new Date(),
       changeFrequency: "yearly",

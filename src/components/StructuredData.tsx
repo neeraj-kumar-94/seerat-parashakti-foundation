@@ -45,7 +45,7 @@ export default function StructuredData() {
           jobTitle: f.role,
           sameAs: [f.instagram],
         })),
-        sameAs: [contact.instagram, contact.googleProfile],
+        sameAs: [contact.instagram, contact.linkedin, contact.googleProfile],
       },
       {
         "@type": "WebSite",

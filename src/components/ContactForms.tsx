@@ -3,7 +3,7 @@
 import { Suspense, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { sendCsr, sendInvolved, sendLegalRequest, type FormState } from "@/app/actions/contact";
-import { forms, type InvolvedKind } from "@/data/site";
+import { forms, type InvolvedKind, type PartnerWay } from "@/data/site";
 
 type Tab = "legal" | "involved" | "csr";
 const idle: FormState = { status: "idle" };
@@ -33,16 +33,19 @@ export default function ContactFormsFromUrl() {
 function FromUrl() {
   const wanted = useSearchParams().get("for");
   const kind = forms.involvedKinds.find((k) => k.value === wanted)?.value;
-  const tab: Tab = wanted === "csr" ? "csr" : kind ? "involved" : "legal";
-  return <ContactForms key={wanted ?? "legal"} initialTab={tab} initialKind={kind} />;
+  const way = forms.partnerWays.find((w) => w.value === wanted)?.value;
+  const tab: Tab = way ? "csr" : kind ? "involved" : "legal";
+  return <ContactForms key={wanted ?? "legal"} initialTab={tab} initialKind={kind} initialWay={way} />;
 }
 
 function ContactForms({
   initialTab = "legal",
   initialKind = "volunteer",
+  initialWay,
 }: {
   initialTab?: Tab;
   initialKind?: InvolvedKind;
+  initialWay?: PartnerWay;
 }) {
   const [tab, setTab] = useState<Tab>(initialTab);
   const [kind, setKind] = useState<InvolvedKind>(initialKind);
@@ -63,7 +66,7 @@ function ContactForms({
             [
               ["legal", "I need legal help", "Legal help"],
               ["involved", "I want to help", "Get involved"],
-              ["csr", "CSR partnership", "CSR"],
+              ["csr", "Partner / CSR", "Partner"],
             ] as const
           ).map(([id, label, short]) => (
             <button
@@ -105,7 +108,7 @@ function ContactForms({
           <InvolvedForm kind={kind} setKind={setKind} />
         </div>
         <div role="tabpanel" id="panel-csr" aria-labelledby="tab-csr" hidden={tab !== "csr"}>
-          <CsrForm />
+          <CsrForm initialWay={initialWay} />
         </div>
       </div>
     </div>
@@ -217,28 +220,57 @@ function InvolvedForm({ kind, setKind }: { kind: InvolvedKind; setKind: (k: Invo
   );
 }
 
-function CsrForm() {
+function CsrForm({ initialWay }: { initialWay?: PartnerWay }) {
   const [state, action, pending] = useActionState(sendCsr, idle);
+  const [who, setWho] = useState<string>(initialWay === "csr" ? "Company" : initialWay ? "Individual" : "Company");
   const e = state.errors ?? {};
+  const individual = who === "Individual";
 
   if (state.status === "sent")
-    return <Sent title="Thank you for your interest." line="Your enquiry has reached our team. We will get in touch to discuss a partnership." />;
+    return <Sent title="Thank you for your interest." line="Your message has reached our team. We will get in touch to talk about working together." />;
 
   return (
     <form action={action} noValidate className="grid gap-5">
       <BotGuard />
+      <fieldset>
+        <legend className="mb-2 text-[0.8rem] font-semibold text-ink-soft">I am</legend>
+        <div className="flex flex-wrap gap-2">
+          {forms.partnerTypes.map((t) => (
+            <Chip key={t} type="radio" name="who" value={t} checked={who === t} onChange={() => setWho(t)}>
+              {t}
+            </Chip>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend className="mb-2 text-[0.8rem] font-semibold text-ink-soft">
+          How would you like to join? <span className="font-medium text-muted">(choose any)</span>
+        </legend>
+        <div className="flex flex-wrap gap-2">
+          {forms.partnerWays.map((w) => (
+            <Chip key={w.value} type="checkbox" name="ways" value={w.value} defaultChecked={w.value === initialWay}>
+              {w.label}
+            </Chip>
+          ))}
+        </div>
+        {e.ways && <p className="mt-1.5 text-xs font-medium text-primary">{e.ways}</p>}
+      </fieldset>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Company / organisation" error={e.company}>
-          <input name="company" autoComplete="organization" placeholder="Company name" className={input} aria-invalid={!!e.company} />
-        </Field>
-        <Field label="Contact person" error={e.name}>
+        {!individual && (
+          <Field label={who === "Company" ? "Company" : "Organisation / institution"} error={e.company}>
+            <input name="company" autoComplete="organization" placeholder="Name" className={input} aria-invalid={!!e.company} />
+          </Field>
+        )}
+        <Field label={individual ? "Your name" : "Contact person"} error={e.name}>
           <input name="name" autoComplete="name" placeholder="Full name" className={input} aria-invalid={!!e.name} />
         </Field>
-        <Field label="Designation" hint="(optional)">
-          <input name="designation" autoComplete="organization-title" placeholder="e.g. CSR Manager" className={input} />
-        </Field>
-        <Field label="Work email" error={e.email}>
-          <input name="email" type="email" inputMode="email" autoComplete="email" placeholder="name@company.com" className={input} aria-invalid={!!e.email} />
+        {!individual && (
+          <Field label="Designation" hint="(optional)">
+            <input name="designation" autoComplete="organization-title" placeholder="e.g. CSR Manager" className={input} />
+          </Field>
+        )}
+        <Field label="Email" error={e.email}>
+          <input name="email" type="email" inputMode="email" autoComplete="email" placeholder="name@example.com" className={input} aria-invalid={!!e.email} />
         </Field>
         <Field label="Phone" hint="(optional)" error={e.phone}>
           <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98xxx xxxxx" className={input} aria-invalid={!!e.phone} />
@@ -255,9 +287,9 @@ function CsrForm() {
         </div>
       </fieldset>
       <Field label="Message" hint="(optional)">
-        <textarea name="message" rows={3} placeholder="Tell us about the partnership you have in mind" className={`${input} resize-none`} />
+        <textarea name="message" rows={3} placeholder="Tell us how you would like to work with us" className={`${input} resize-none`} />
       </Field>
-      <Submit pending={pending} message={state.message}>Send enquiry</Submit>
+      <Submit pending={pending} message={state.message}>Send message</Submit>
     </form>
   );
 }
