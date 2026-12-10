@@ -1,6 +1,7 @@
 "use server";
 
-import { forms } from "@/data/site";
+import { forms, type InvolvedKind } from "@/data/site";
+import { renderEmail, type EmailRow } from "@/lib/email";
 
 export type FormState = {
   status: "idle" | "sent" | "error";
@@ -25,9 +26,32 @@ function looksLikeBot(f: FormData) {
 /** A plain address only, so a reply can't be sent to anyone else. */
 const replyTo = (email: string) => (/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email) ? email : undefined);
 
+/** Shown as the sender in the team's inbox. Override with CONTACT_FROM_EMAIL once a domain is verified. */
+const DEFAULT_FROM = "Seerat Parashakti Foundation Website <onboarding@resend.dev>";
+
 /** Sends the form to the team; Reply in their inbox goes to the sender's email, if they gave one. */
-async function deliver(subject: string, rows: [string, string][], senderEmail = "") {
-  const body = rows.map(([k, v]) => `${k}: ${v || "—"}`).join("\n");
+async function deliver({
+  subject,
+  form,
+  heading,
+  rows,
+  long,
+  name,
+  phone,
+  note,
+  senderEmail = "",
+}: {
+  subject: string;
+  form: string;
+  heading: string;
+  rows: EmailRow[];
+  long?: string[];
+  name: string;
+  phone?: string;
+  note?: string;
+  senderEmail?: string;
+}) {
+  const { html, text: body } = renderEmail({ form, heading, rows, long, name, phone, note, email: senderEmail });
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
 
@@ -45,9 +69,10 @@ async function deliver(subject: string, rows: [string, string][], senderEmail = 
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.CONTACT_FROM_EMAIL ?? "Website <onboarding@resend.dev>",
+      from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
       to: to.split(",").map((s) => s.trim()),
       subject,
+      html,
       text: body,
       reply_to: replyTo(senderEmail),
     }),
@@ -71,16 +96,33 @@ export async function sendLegalRequest(_: FormState, f: FormData): Promise<FormS
   if (f.get("consent") !== "on") errors.consent = "Please tick this so we can call you.";
   if (Object.keys(errors).length) return { status: "error", errors };
 
-  const ok = await deliver(`Legal help request — ${issue} (${district})`, [
-    ["Name", name],
-    ["Phone / WhatsApp", phone],
-    ["District", district],
-    ["Needs help with", issue],
-    ["Best time to call", text(f, "time", 20)],
-    ["Details", text(f, "details", 2000)],
-  ]);
+  const time = text(f, "time", 20);
+  const ok = await deliver({
+    subject: `Legal help request — ${issue} (${district})`,
+    form: "Legal help",
+    heading: `${name} from ${district} needs help: ${issue}`,
+    name,
+    phone,
+    note: `${time ? `Best time to call: ${time}. ` : ""}They asked for a call, not an email.`,
+    rows: [
+      ["Name", name],
+      ["Phone / WhatsApp", phone],
+      ["District", district],
+      ["Needs help with", issue],
+      ["Best time to call", time],
+      ["Details", text(f, "details", 2000)],
+    ],
+    long: ["Details"],
+  });
   return ok ? { status: "sent" } : { status: "error", message: FALLBACK };
 }
+
+const involvedHeading: Record<InvolvedKind, string> = {
+  volunteer: "wants to volunteer",
+  donate: "wants to donate",
+  school: "wants to invite you to their school or college",
+  other: "wants to get involved",
+};
 
 export async function sendInvolved(_: FormState, f: FormData): Promise<FormState> {
   if (looksLikeBot(f)) return { status: "sent" };
@@ -110,7 +152,17 @@ export async function sendInvolved(_: FormState, f: FormData): Promise<FormState
     rows.push(["School / college", text(f, "institution", 120)], ["Students (about)", text(f, "students", 20)]);
   rows.push(["Message", text(f, "message", 2000)]);
 
-  const ok = await deliver(`Get involved — ${kind.label}: ${name}`, rows, email);
+  const ok = await deliver({
+    subject: `Get involved — ${kind.label}: ${name}`,
+    form: "Get involved",
+    heading: `${name} ${involvedHeading[kind.value]}`,
+    name,
+    phone,
+    note: email ? undefined : "They did not give an email.",
+    rows,
+    long: ["Message"],
+    senderEmail: email,
+  });
   return ok ? { status: "sent" } : { status: "error", message: FALLBACK };
 }
 
@@ -136,7 +188,15 @@ export async function sendCsr(_: FormState, f: FormData): Promise<FormState> {
     .getAll("areas")
     .map(String)
     .filter((a) => (forms.csrAreas as readonly string[]).includes(a));
-  const ok = await deliver(`Partner enquiry (${ways.join(", ")}) — ${company || name}`, [
+  const ok = await deliver({
+    subject: `Partner enquiry (${ways.join(", ")}) — ${company || name}`,
+    form: "Partner / CSR",
+    heading: company ? `${company} wants to partner with you` : `${name} wants to partner with you`,
+    name,
+    phone,
+    long: ["Message"],
+    senderEmail: email,
+    rows: [
     ["I am", (forms.partnerTypes as readonly string[]).includes(who) ? who : ""],
     ["How they want to join", ways.join(", ")],
     ["Company / organisation", company],
@@ -146,6 +206,7 @@ export async function sendCsr(_: FormState, f: FormData): Promise<FormState> {
     ["Phone", phone],
     ["Areas of interest", areas.join(", ")],
     ["Message", text(f, "message", 2000)],
-  ], email);
+    ],
+  });
   return ok ? { status: "sent" } : { status: "error", message: FALLBACK };
 }

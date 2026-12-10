@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Form email — variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Page chrome only. Each email below uses tables and fonts an email app can show. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ece4da; font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #1d1420; padding: 56px 40px 120px; }
+  .page-head { max-width: 1240px; margin: 0 auto 40px; }
+  .page-head h1 { font-family: "Fraunces", Georgia, serif; font-weight: 300; font-size: 44px; letter-spacing: -.02em; }
+  .page-head p { margin-top: 10px; color: #4a3f4d; max-width: 880px; line-height: 1.6; }
+  .grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+  .opt-head { margin-bottom: 12px; }
+  .opt-head b { font-family: "Fraunces", Georgia, serif; font-size: 26px; font-weight: 400; }
+  .opt-head span { display: block; color: #4a3f4d; font-size: 14px; margin-top: 4px; line-height: 1.5; }
+  /* a plain inbox window around each email */
+  .inbox { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(29,20,32,.35); }
+  .inbox .bar { padding: 14px 20px; border-bottom: 1px solid #eee; font: 13px/1.5 Arial, sans-serif; color: #5f6368; }
+  .inbox .bar b { display: block; color: #1f1f1f; font-size: 18px; font-weight: 400; margin-bottom: 8px; }
+  .inbox .bar i { font-style: normal; color: #1f1f1f; font-weight: 700; }
+  .inbox .body { background: #fff; }
+  body.solo { padding: 0; background: #fff; }
+  body.solo .page-head, body.solo .opt-head { display: none; }
+  body.solo .grid { display: block; max-width: 760px; }
+  body.solo .inbox { border-radius: 0; box-shadow: none; }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>Form email — 4 options</h1>
+  <p>The same Get involved message in four styles, as it would look in Gmail. A is a plain, normal-looking email. B, C and D carry the foundation's logo and colours. Every option keeps Reply working and shows what to do next.</p>
+</header>
+
+<div class="grid">
+
+<!-- ================= A · Plain ================= -->
+<section class="opt" data-v="a">
+  <div class="opt-head"><b>A · Plain</b><span>looks like an email a person wrote: no colours, no boxes, labels in bold, the message quoted. Nothing to break in any email app.</span></div>
+  <div class="inbox">
+    <div class="bar"><b>Get involved — Volunteer: Asha Sharma</b><i>Seerat Parashakti Foundation Website</i> &lt;onboarding@resend.dev&gt;<br>to me</div>
+    <div class="body">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#222">
+        <tr><td style="padding:24px 28px">
+          <p style="margin:0 0 16px">A new <b>Get involved</b> form was sent from the website.</p>
+          <p style="margin:0 0 16px">Reply to this email to write to Asha Sharma, or call 90000 00000.</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.6;color:#222">
+            <tr><td style="padding:2px 24px 2px 0;font-weight:bold;vertical-align:top">Wants to</td><td style="padding:2px 0">Volunteer</td></tr>
+            <tr><td style="padding:2px 24px 2px 0;font-weight:bold;vertical-align:top">Name</td><td style="padding:2px 0">Asha Sharma</td></tr>
+            <tr><td style="padding:2px 24px 2px 0;font-weight:bold;vertical-align:top">Phone</td><td style="padding:2px 0"><a href="#" style="color:#1a73e8">90000 00000</a></td></tr>
+            <tr><td style="padding:2px 24px 2px 0;font-weight:bold;vertical-align:top">Email</td><td style="padding:2px 0"><a href="#" style="color:#1a73e8">asha@example.com</a></td></tr>
+            <tr><td style="padding:2px 24px 2px 0;font-weight:bold;vertical-align:top">City</td><td style="padding:2px 0">Rohtak</td></tr>
+            <tr><td style="padding:2px 24px 2px 0;font-weight:bold;vertical-align:top">Can help with</td><td style="padding:2px 0">Field work, Teaching</td></tr>
+          </table>
+          <p style="margin:16px 0 4px;font-weight:bold">Message</p>
+          <blockquote style="margin:0;padding:0 0 0 12px;border-left:3px solid #ddd;color:#444">I can give two weekends a month.<br>I have a scooter for field visits.</blockquote>
+          <p style="margin:24px 0 0;font-size:12px;color:#888">Sent 10 Dec 2026, 2:03 pm IST from the contact page on the website</p>
+        </td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B · Letterhead ================= -->
+<section class="opt" data-v="b">
+  <div class="opt-head"><b>B · Letterhead</b><span>logo and name at the top like the foundation's letter paper, a thin pink rule, a calm details table, Reply and Call buttons, address in the footer.</span></div>
+  <div class="inbox">
+    <div class="bar"><b>Get involved — Volunteer: Asha Sharma</b><i>Seerat Parashakti Foundation Website</i> &lt;onboarding@resend.dev&gt;<br>to me</div>
+    <div class="body">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;color:#1d1420">
+        <tr><td style="padding:28px 32px 0">
+          <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+            <td style="padding-right:12px;vertical-align:middle"><img src="../public/icon-512.png" width="44" height="44" alt="Seerat Parashakti Foundation" style="display:block;border-radius:50%"></td>
+            <td style="vertical-align:middle"><div style="font-family:Georgia,'Times New Roman',serif;font-size:18px;color:#1d1420">Seerat Parashakti Foundation</div><div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#7a6f7d;margin-top:2px">Website form</div></td>
+          </tr></table>
+          <div style="height:2px;background:#e8177f;margin-top:20px;width:48px"></div>
+        </td></tr>
+        <tr><td style="padding:22px 32px 0">
+          <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#e8177f;font-weight:bold">Get involved</div>
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.25;margin-top:6px">Asha Sharma wants to volunteer</div>
+          <div style="font-size:13px;color:#7a6f7d;margin-top:6px">10 Dec 2026, 2:03 pm IST</div>
+        </td></tr>
+        <tr><td style="padding:20px 32px 0">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.5">
+            <tr><td style="padding:10px 0;border-top:1px solid #eee5dc;color:#7a6f7d;width:36%">Name</td><td style="padding:10px 0;border-top:1px solid #eee5dc">Asha Sharma</td></tr>
+            <tr><td style="padding:10px 0;border-top:1px solid #eee5dc;color:#7a6f7d">Phone</td><td style="padding:10px 0;border-top:1px solid #eee5dc"><a href="#" style="color:#c4106a;text-decoration:none">90000 00000</a></td></tr>
+            <tr><td style="padding:10px 0;border-top:1px solid #eee5dc;color:#7a6f7d">Email</td><td style="padding:10px 0;border-top:1px solid #eee5dc"><a href="#" style="color:#c4106a;text-decoration:none">asha@example.com</a></td></tr>
+            <tr><td style="padding:10px 0;border-top:1px solid #eee5dc;color:#7a6f7d">City</td><td style="padding:10px 0;border-top:1px solid #eee5dc">Rohtak</td></tr>
+            <tr><td style="padding:10px 0;border-top:1px solid #eee5dc;border-bottom:1px solid #eee5dc;color:#7a6f7d">Can help with</td><td style="padding:10px 0;border-top:1px solid #eee5dc;border-bottom:1px solid #eee5dc">Field work, Teaching</td></tr>
+          </table>
+          <div style="font-size:13px;color:#7a6f7d;margin-top:18px">Message</div>
+          <div style="font-size:14px;line-height:1.6;margin-top:6px;padding:14px 16px;background:#fbf7f2;border-radius:8px">I can give two weekends a month.<br>I have a scooter for field visits.</div>
+        </td></tr>
+        <tr><td style="padding:24px 32px 28px">
+          <a href="#" style="display:inline-block;background:#e8177f;color:#fff;text-decoration:none;font-weight:bold;font-size:14px;padding:11px 20px;border-radius:999px">Reply to Asha</a>
+          <a href="#" style="display:inline-block;margin-left:8px;color:#1d1420;text-decoration:none;font-weight:bold;font-size:14px;padding:10px 19px;border-radius:999px;border:1px solid #e8ddd2">Call 90000 00000</a>
+        </td></tr>
+        <tr><td style="padding:16px 32px;border-top:1px solid #eee5dc;font-size:12px;line-height:1.6;color:#7a6f7d">Seerat Parashakti Foundation · Nirmal Nagar, Dev Colony, Rohtak 124001, Haryana<br>Sent from the contact form on the website.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C · Brand header ================= -->
+<section class="opt" data-v="c">
+  <div class="opt-head"><b>C · Brand header</b><span>a pink band with the white logo and name on top, then a white sheet with the details. The most "branded", like a newsletter.</span></div>
+  <div class="inbox">
+    <div class="bar"><b>Get involved — Volunteer: Asha Sharma</b><i>Seerat Parashakti Foundation Website</i> &lt;onboarding@resend.dev&gt;<br>to me</div>
+    <div class="body" style="background:#f3ebe1">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;color:#1d1420;background:#f3ebe1">
+        <tr><td style="padding:24px">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:14px;overflow:hidden">
+            <tr><td align="center" style="background:#e8177f;padding:26px 24px">
+              <img src="../public/icon-512.png" width="56" height="56" alt="Seerat Parashakti Foundation" style="display:block;border-radius:50%;background:#fff;border:3px solid #fff">
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:19px;color:#fff;margin-top:10px">Seerat Parashakti Foundation</div>
+              <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#ffd2e8;margin-top:4px">New website form · Get involved</div>
+            </td></tr>
+            <tr><td style="padding:26px 28px 0">
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px">Asha Sharma wants to volunteer</div>
+              <div style="font-size:13px;color:#7a6f7d;margin-top:4px">10 Dec 2026, 2:03 pm IST · Reply to write to Asha, or call 90000 00000.</div>
+            </td></tr>
+            <tr><td style="padding:18px 28px 0">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.5">
+                <tr><td style="padding:9px 0;color:#7a6f7d;width:36%">Phone</td><td style="padding:9px 0;font-weight:bold"><a href="#" style="color:#c4106a;text-decoration:none">90000 00000</a></td></tr>
+                <tr><td style="padding:9px 0;border-top:1px solid #f0e8df;color:#7a6f7d">Email</td><td style="padding:9px 0;border-top:1px solid #f0e8df;font-weight:bold"><a href="#" style="color:#c4106a;text-decoration:none">asha@example.com</a></td></tr>
+                <tr><td style="padding:9px 0;border-top:1px solid #f0e8df;color:#7a6f7d">City</td><td style="padding:9px 0;border-top:1px solid #f0e8df;font-weight:bold">Rohtak</td></tr>
+                <tr><td style="padding:9px 0;border-top:1px solid #f0e8df;color:#7a6f7d">Can help with</td><td style="padding:9px 0;border-top:1px solid #f0e8df;font-weight:bold">Field work, Teaching</td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:16px 28px 26px">
+              <div style="font-size:14px;line-height:1.6;padding:14px 16px;border-left:3px solid #e8177f;background:#fde7f1;border-radius:0 8px 8px 0">I can give two weekends a month.<br>I have a scooter for field visits.</div>
+            </td></tr>
+          </table>
+          <div style="text-align:center;font-size:12px;color:#7a6f7d;margin-top:14px">Sent from the contact form on the Seerat Parashakti Foundation website.</div>
+        </td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= D · Summary first ================= -->
+<section class="opt" data-v="d">
+  <div class="opt-head"><b>D · Summary first</b><span>a small logo, one sentence saying who wrote and why, two big buttons, then the details in small type. Quickest to act on from a phone.</span></div>
+  <div class="inbox">
+    <div class="bar"><b>Get involved — Volunteer: Asha Sharma</b><i>Seerat Parashakti Foundation Website</i> &lt;onboarding@resend.dev&gt;<br>to me</div>
+    <div class="body">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;color:#1d1420">
+        <tr><td align="center" style="padding:32px 28px 0">
+          <img src="../public/icon-512.png" width="40" height="40" alt="Seerat Parashakti Foundation" style="display:block;border-radius:50%">
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7a6f7d;margin-top:10px">Website form · Get involved</div>
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.25;margin-top:14px;max-width:420px"><b style="font-weight:normal;color:#e8177f">Asha Sharma</b> from Rohtak wants to volunteer.</div>
+          <div style="font-size:14px;color:#4a3f4d;margin-top:10px">Can help with field work and teaching.</div>
+          <div style="margin-top:22px">
+            <a href="#" style="display:inline-block;background:#e8177f;color:#fff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 22px;border-radius:999px">Reply by email</a>
+            <a href="#" style="display:inline-block;margin-left:8px;background:#1d1420;color:#fff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 22px;border-radius:999px">Call 90000 00000</a>
+          </div>
+        </td></tr>
+        <tr><td style="padding:28px 28px 0">
+          <div style="font-size:14px;line-height:1.6;padding:16px 18px;background:#fbf7f2;border-radius:10px;color:#4a3f4d">“I can give two weekends a month. I have a scooter for field visits.”</div>
+        </td></tr>
+        <tr><td style="padding:20px 28px 28px">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:12.5px;line-height:1.5;color:#7a6f7d">
+            <tr><td style="padding:4px 0;width:34%">Name</td><td style="padding:4px 0;color:#1d1420">Asha Sharma</td></tr>
+            <tr><td style="padding:4px 0">Phone</td><td style="padding:4px 0;color:#1d1420">90000 00000</td></tr>
+            <tr><td style="padding:4px 0">Email</td><td style="padding:4px 0;color:#1d1420">asha@example.com</td></tr>
+            <tr><td style="padding:4px 0">City</td><td style="padding:4px 0;color:#1d1420">Rohtak</td></tr>
+            <tr><td style="padding:4px 0">Sent</td><td style="padding:4px 0;color:#1d1420">10 Dec 2026, 2:03 pm IST</td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const only = new URLSearchParams(location.search).get("only");
+if (only) { document.body.classList.add("solo"); document.querySelectorAll(".opt").forEach((o) => o.dataset.v !== only && o.remove()); }
+</script>
+</body>
+</html>
