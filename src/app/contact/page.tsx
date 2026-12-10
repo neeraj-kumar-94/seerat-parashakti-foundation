@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import MobileDock from "@/components/MobileDock";
 import ContactCard from "@/components/ContactCard";
 import { Reveal } from "@/components/ui/motion";
-import { ArrowUpRight, Instagram, Mail, Phone, Pin, Spark } from "@/components/ui/icons";
+import { ArrowUpRight, Instagram, LinkedIn, Mail, Phone, Pin, Spark } from "@/components/ui/icons";
 import { contact } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -68,6 +68,14 @@ export default function ContactPage() {
                 className="mt-1 flex items-center gap-2 transition-colors hover:text-primary"
               >
                 <Instagram className="h-4 w-4" /> {contact.instagramHandle}
+              </a>
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 flex items-center gap-2 transition-colors hover:text-primary"
+              >
+                <LinkedIn className="h-4 w-4" /> LinkedIn
               </a>
             </Card>
             {contact.offices.map((o) => (

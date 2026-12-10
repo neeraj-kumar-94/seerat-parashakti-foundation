@@ -112,14 +112,18 @@ export async function sendInvolved(_: FormState, f: FormData): Promise<FormState
 export async function sendCsr(_: FormState, f: FormData): Promise<FormState> {
   if (looksLikeBot(f)) return { status: "sent" };
 
-  const company = text(f, "company", 120);
+  const who = String(f.get("who") ?? "");
+  const individual = who === "Individual";
+  const ways = forms.partnerWays.filter((w) => f.getAll("ways").includes(w.value)).map((w) => w.label);
+  const company = individual ? "" : text(f, "company", 120);
   const name = text(f, "name", 80);
   const email = text(f, "email", 120);
   const phone = text(f, "phone", 20);
   const errors: Record<string, string> = {};
-  if (!company) errors.company = "Please enter the company or organisation.";
-  if (!name) errors.name = "Please enter a contact person.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Please enter a work email.";
+  if (!ways.length) errors.ways = "Please choose at least one way.";
+  if (!individual && !company) errors.company = "Please enter the name.";
+  if (!name) errors.name = individual ? "Please enter your name." : "Please enter a contact person.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Please enter a valid email.";
   if (phone && digits(phone).length < 10) errors.phone = "Please enter a 10-digit phone number.";
   if (Object.keys(errors).length) return { status: "error", errors };
 
@@ -127,7 +131,9 @@ export async function sendCsr(_: FormState, f: FormData): Promise<FormState> {
     .getAll("areas")
     .map(String)
     .filter((a) => (forms.csrAreas as readonly string[]).includes(a));
-  const ok = await deliver(`CSR enquiry — ${company}`, [
+  const ok = await deliver(`Partner enquiry (${ways.join(", ")}) — ${company || name}`, [
+    ["I am", (forms.partnerTypes as readonly string[]).includes(who) ? who : ""],
+    ["How they want to join", ways.join(", ")],
     ["Company / organisation", company],
     ["Contact person", name],
     ["Designation", text(f, "designation", 80)],

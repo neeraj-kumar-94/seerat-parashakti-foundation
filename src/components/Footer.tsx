@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/motion";
-import { ArrowUpRight, Instagram, Mail, Phone, Pin, Spark } from "@/components/ui/icons";
+import { ArrowUpRight, Instagram, LinkedIn, Mail, Phone, Pin, Spark } from "@/components/ui/icons";
 import { contact, navLinks, sectionHref } from "@/data/site";
 import Wordmark from "@/components/Wordmark";
 
@@ -84,6 +84,11 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
               <li>
                 <a href={contact.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 transition-colors hover:text-primary">
                   <Instagram className="h-4 w-4 shrink-0" /> {contact.instagramHandle}
+                </a>
+              </li>
+              <li>
+                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 transition-colors hover:text-primary">
+                  <LinkedIn className="h-4 w-4 shrink-0" /> LinkedIn
                 </a>
               </li>
               <li>

@@ -5,6 +5,7 @@ export const contact = {
   email: "seeratparashaktifoundation@gmail.com",
   instagram: "https://www.instagram.com/seeratparashaktifoundation/",
   instagramHandle: "@seeratparashaktifoundation",
+  linkedin: "https://www.linkedin.com/in/seerat-parashakti-foundation-4a1717397/",
   // the foundation's Google Business Profile (Google ID /g/11_24g3s6g)
   googleProfile: "https://www.google.com/search?kgmid=/g/11_24g3s6g&q=Seerat+Parashakti+Foundation",
   phones: [
@@ -59,7 +60,16 @@ export const forms = {
     "Environmental sustainability",
     "Healthcare & social awareness",
   ],
+  // The partner form is open to anyone, not only companies.
+  partnerTypes: ["Company", "Organisation / institution", "Individual"],
+  partnerWays: [
+    { value: "partner", label: "Partner in an initiative" },
+    { value: "fund", label: "Fund an initiative" },
+    { value: "csr", label: "CSR partnership" },
+  ],
 } as const;
+
+export type PartnerWay = (typeof forms.partnerWays)[number]["value"];
 
 export type InvolvedKind = (typeof forms.involvedKinds)[number]["value"];
 
@@ -73,6 +83,7 @@ export const navLinks = [
   { label: "Impact", href: "#impact" },
   { label: "Founders", href: "#founders" },
   { label: "Gallery", href: "#gallery" },
+  { label: "Partner", href: "/csr" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -329,3 +340,89 @@ export const marqueeWords = [
   "Girl Child Day",
   "Normalise Safety, Not Harassment",
 ];
+
+// CSR page: the foundation's own copy, word for word. There are no photos
+// yet for the environment and healthcare work, so those use icons.
+export const csr = {
+  // Drafted from the team's WhatsApp notes (05/12/26): the page should say the
+  // foundation is looking for CSR funding, and be open to anyone who wants to
+  // work with it or fund its work. Not the foundation's own copy: confirm.
+  lookingFor: "We are looking for CSR partners and funding support for our work.",
+  waysLead:
+    "This is open to everyone who wants to be part of the change: companies, institutions, groups and individuals.",
+  ways: [
+    {
+      way: "partner",
+      title: "Work with us",
+      desc: "Join one of our initiatives as a partner and work alongside our team on the ground.",
+      cta: "Partner in an initiative",
+    },
+    {
+      way: "fund",
+      title: "Fund an initiative",
+      desc: "Can’t take part yourself? Support an initiative with funds and help it reach more people.",
+      cta: "Fund an initiative",
+    },
+    {
+      way: "csr",
+      title: "CSR partnership",
+      desc: "For companies: support our existing initiatives or develop a collaborative CSR project with us.",
+      cta: "Discuss CSR",
+    },
+  ],
+  intro: [
+    "At Seerat Parashakti Foundation, we believe that sustainable social transformation begins with a shared commitment to humanity, inclusion, and responsible development.",
+    "We strive to bridge the gap between social needs and meaningful action by working towards the empowerment of underserved communities. Through strategic collaborations with corporates, institutions, and socially responsible organisations, we aim to create initiatives that foster dignity, opportunity, equality, and lasting change.",
+  ],
+  pullQuote:
+    "We welcome CSR partnerships that go beyond financial contributions — partnerships that create measurable impact, strengthen communities, and contribute to a more equitable and sustainable future.",
+  areas: [
+    {
+      title: "Education & Child Empowerment",
+      desc: "Creating opportunities for children from underserved backgrounds through educational support, learning resources, and initiatives that nurture knowledge, confidence, and potential.",
+      photo: photos.classroom,
+      icon: "education",
+    },
+    {
+      title: "Women Empowerment & Gender Equality",
+      desc: "Advancing women’s dignity, empowerment, awareness, and access to opportunities through community-based initiatives and capacity-building programmes.",
+      photo: photos.safetySign,
+      icon: "women",
+    },
+    {
+      title: "Community Development & Social Welfare",
+      desc: "Supporting vulnerable and underserved communities through welfare initiatives, essential resource distribution, and programmes that promote social inclusion and human dignity.",
+      photo: photos.bastiOutreach,
+      icon: "community",
+    },
+    {
+      title: "Environmental Sustainability",
+      desc: "Promoting environmental responsibility through plantation drives, cleanliness campaigns, waste-awareness initiatives, and community participation in sustainable practices.",
+      photo: null,
+      icon: "environment",
+    },
+    {
+      title: "Healthcare & Social Awareness",
+      desc: "Facilitating community awareness initiatives focused on health, hygiene, preventive care, and responsible social behaviour.",
+      photo: null,
+      icon: "health",
+    },
+  ],
+  approachLead: "We believe that effective CSR is built on collaboration, accountability, and a shared vision.",
+  approach: [
+    "Need-based and community-oriented interventions",
+    "Collaborative project planning and implementation",
+    "Responsible utilisation of resources",
+    "Transparent communication and reporting",
+    "Sustainable and measurable social outcomes",
+  ],
+  approachClose:
+    "We aspire to build partnerships that create meaningful value for communities while aligning with the broader vision of inclusive and sustainable development.",
+  partner: [
+    "We invite corporates, businesses, and institutions to join us in our journey towards a more compassionate, empowered, and inclusive society.",
+    "Whether through supporting existing initiatives or developing collaborative CSR projects, your partnership can help translate social responsibility into tangible action.",
+    "Together, let us create opportunities, empower communities, and build a future where every individual has the opportunity to thrive.",
+  ],
+} as const;
+
+export type CsrIcon = (typeof csr.areas)[number]["icon"];
