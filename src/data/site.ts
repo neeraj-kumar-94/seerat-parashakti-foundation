@@ -348,9 +348,18 @@ export const csr = {
   lookingFor: "We are looking for CSR partners and funding support for our work.",
   waysLead:
     "This is open to everyone who wants to be part of the change: companies, institutions, groups and individuals.",
-  // Confirmed by the team on 10/12/26. Registration numbers not shared yet;
-  // CSR-1 status not confirmed, so it is not mentioned.
-  registration: ["Section 8 company under the Companies Act", "12A registered", "80G registered"],
+  // Short badges under the hero buttons.
+  registration: ["Section 8 company", "12A & 80G (provisional)", "NGO Darpan registered"],
+  // From the documents the team shared on 10/12/26: Form 10AC orders for 12A
+  // and 80G (provisional, 04-12-2025, AY 2026-27 to 2028-29) and the NGO Darpan
+  // profile. CSR-1 is not done yet, so it is not listed. Don't publish the
+  // documents themselves: the Darpan profile has the directors' personal details.
+  registrationDetails: [
+    { label: "Section 8 company", value: "Reg. No. 138074", note: "Companies Act, 2013" },
+    { label: "12A", value: "ABRCS7753FE20251", note: "Provisional registration, AY 2026-27 to 2028-29" },
+    { label: "80G", value: "ABRCS7753FF20251", note: "Provisional approval, AY 2026-27 to 2028-29" },
+    { label: "NGO Darpan ID", value: "HR/2025/0895733", note: "NITI Aayog" },
+  ],
   // The people to contact for CSR, as named by the team on 10/12/26.
   contacts: [
     { name: "Adv. Nisha Rana", role: "Director & Co-Founder", label: "+91 93062 64496", tel: "+919306264496" },

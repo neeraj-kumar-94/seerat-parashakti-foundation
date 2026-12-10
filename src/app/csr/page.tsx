@@ -135,6 +135,18 @@ export default function CsrPage() {
               <blockquote className="mt-6 border-l-[3px] border-primary pl-5 font-display text-xl leading-snug text-ink sm:text-[1.35rem]">
                 {csr.pullQuote}
               </blockquote>
+              <div className="mt-8 rounded-3xl bg-white p-6 ring-1 ring-line sm:p-7">
+                <p className="text-[0.7rem] font-semibold tracking-[0.2em] text-muted uppercase">Registration</p>
+                <dl className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                  {csr.registrationDetails.map((r) => (
+                    <div key={r.label}>
+                      <dt className="text-sm text-muted">{r.label}</dt>
+                      <dd className="mt-1 font-semibold tracking-wide break-all text-ink tabular-nums">{r.value}</dd>
+                      <dd className="mt-0.5 text-xs text-muted">{r.note}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </Reveal>
           </div>
         </section>
@@ -186,18 +198,23 @@ export default function CsrPage() {
                 Collaboration, accountability, <em className="text-primary">and a shared vision.</em>
               </h2>
               <p className="mt-5 leading-relaxed text-ink-soft">{csr.approachLead}</p>
-              <p className="mt-4 leading-relaxed text-ink-soft">{csr.approachClose}</p>
+              <p className="mt-4 leading-relaxed text-ink-soft">Our approach focuses on:</p>
             </Reveal>
-            <ul className="grid gap-3 self-center">
-              {csr.approach.map((t, i) => (
-                <Reveal as="li" key={t} delay={i * 0.06}>
-                  <div className="flex items-center gap-4 rounded-2xl bg-white px-5 py-4 ring-1 ring-line">
-                    <Tick size="lg" />
-                    <span className="text-ink">{t}</span>
-                  </div>
-                </Reveal>
-              ))}
-            </ul>
+            <div className="self-center">
+              <ul className="grid gap-3">
+                {csr.approach.map((t, i) => (
+                  <Reveal as="li" key={t} delay={i * 0.06}>
+                    <div className="flex items-center gap-4 rounded-2xl bg-white px-5 py-4 ring-1 ring-line">
+                      <Tick size="lg" />
+                      <span className="text-ink">{t}</span>
+                    </div>
+                  </Reveal>
+                ))}
+              </ul>
+              <Reveal delay={0.3}>
+                <p className="mt-6 leading-relaxed text-ink-soft">{csr.approachClose}</p>
+              </Reveal>
+            </div>
           </div>
         </section>
 
