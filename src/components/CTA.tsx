@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { MaskText, Reveal } from "@/components/ui/motion";
-import { Instagram, Mail, Spark } from "@/components/ui/icons";
+import { ArrowUpRight, Instagram, Spark } from "@/components/ui/icons";
 import { contact, waysToHelp } from "@/data/site";
 
 export default function CTA() {
   return (
-    <section id="contact" className="py-20 sm:py-28 lg:py-32">
+    <section id="get-involved" className="py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-20">
           <div>
@@ -40,12 +40,10 @@ export default function CTA() {
             return (
               <Reveal as="li" key={w.title} delay={i * 0.1} y={30}>
                 <a
-                  href={
-                    instagram
-                      ? contact.instagram
-                      : `mailto:${contact.email}?subject=${encodeURIComponent(w.title)}`
-                  }
-                  {...(instagram ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  href={instagram ? contact.instagram : `/contact?for=${lead ? "donate" : "volunteer"}`}
+                  {...(instagram
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                   className="group relative isolate flex h-[24rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-night p-6 text-white sm:p-7 lg:h-[28rem]"
                 >
                   <Image
@@ -81,14 +79,27 @@ export default function CTA() {
                         : "bg-primary text-white shadow-[0_14px_30px_-14px_var(--primary)] group-hover:bg-primary-dark"
                     }`}
                   >
-                    {instagram ? <Instagram className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
+                    {instagram && <Instagram className="h-4 w-4" />}
                     {w.action}
+                    {!instagram && <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />}
                   </span>
                 </a>
               </Reveal>
             );
           })}
         </ul>
+
+        <Reveal delay={0.2}>
+          <p className="mt-8 text-center text-ink-soft">
+            Need legal help for yourself or someone you know?{" "}
+            <a
+              href="/contact"
+              className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+            >
+              Talk to us →
+            </a>
+          </p>
+        </Reveal>
 
       </div>
     </section>

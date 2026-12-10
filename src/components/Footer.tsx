@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/motion";
-import { ArrowUpRight, Instagram, Mail, Pin, Spark } from "@/components/ui/icons";
-import { contact, navLinks } from "@/data/site";
+import { ArrowUpRight, Instagram, Mail, Phone, Pin, Spark } from "@/components/ui/icons";
+import { contact, navLinks, sectionHref } from "@/data/site";
 import Wordmark from "@/components/Wordmark";
 
-export default function Footer() {
+export default function Footer({ onHome = true }: { onHome?: boolean }) {
   return (
     <footer className="overflow-hidden pt-16 sm:pt-20 lg:pt-12">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -47,7 +47,7 @@ export default function Footer() {
           </Reveal>
         </div>
 
-        <div className="grid gap-12 py-12 sm:py-14 md:grid-cols-[1.4fr_1fr_1fr] lg:py-8">
+        <div className="grid gap-12 py-12 sm:py-14 md:grid-cols-2 lg:grid-cols-[1.1fr_0.7fr_1.3fr_1fr] lg:gap-10 lg:py-8">
           <div>
             <div className="flex items-center gap-3">
               <Image src="/logo.jpg" alt="" width={48} height={48} className="rounded-full" />
@@ -68,7 +68,7 @@ export default function Footer() {
             <ul className="mt-5 grid grid-cols-2 gap-y-3">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="text-ink-soft transition-colors hover:text-primary">
+                  <a href={sectionHref(l.href, onHome)} className="text-ink-soft transition-colors hover:text-primary">
                     {l.label}
                   </a>
                 </li>
@@ -91,9 +91,32 @@ export default function Footer() {
                   <Mail className="h-4 w-4 shrink-0" /> {contact.email}
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Pin className="h-4 w-4 shrink-0" /> {contact.location}
-              </li>
+              {contact.phones.map((ph) => (
+                <li key={ph.tel}>
+                  <a href={`tel:${ph.tel}`} className="flex items-center gap-3 tabular-nums transition-colors hover:text-primary">
+                    <Phone className="h-4 w-4 shrink-0" /> {ph.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-semibold tracking-[0.25em] text-muted uppercase">
+              Visit us
+            </h3>
+            <ul className="mt-5 space-y-4 text-ink-soft">
+              {contact.offices.map((o) => (
+                <li key={o.city} className="flex gap-3">
+                  <Pin className="mt-1 h-4 w-4 shrink-0" />
+                  <address className="text-sm leading-relaxed not-italic">
+                    <span className="block text-xs font-semibold tracking-[0.12em] text-muted uppercase">
+                      {o.label}
+                    </span>
+                    {o.street}, {o.city} {o.postalCode}, Haryana
+                  </address>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

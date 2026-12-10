@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site-url";
 
-// One page for now; add new routes here as the site grows.
+// Add new routes here as the site grows.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
@@ -10,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
       images: [`${siteUrl}/opengraph-image.jpg`],
+    },
+    {
+      url: `${siteUrl}/contact`,
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.8,
     },
   ];
 }
