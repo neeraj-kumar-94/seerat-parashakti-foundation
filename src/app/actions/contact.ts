@@ -22,7 +22,11 @@ function looksLikeBot(f: FormData) {
   return !started || Date.now() - started < 2500;
 }
 
-async function deliver(subject: string, rows: [string, string][]) {
+/** A plain address only, so a reply can't be sent to anyone else. */
+const replyTo = (email: string) => (/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email) ? email : undefined);
+
+/** Sends the form to the team; Reply in their inbox goes to the sender's email, if they gave one. */
+async function deliver(subject: string, rows: [string, string][], senderEmail = "") {
   const body = rows.map(([k, v]) => `${k}: ${v || "—"}`).join("\n");
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
@@ -45,6 +49,7 @@ async function deliver(subject: string, rows: [string, string][]) {
       to: to.split(",").map((s) => s.trim()),
       subject,
       text: body,
+      reply_to: replyTo(senderEmail),
     }),
   });
   if (!res.ok) console.error("[contact form] email failed", res.status, await res.text());
@@ -105,7 +110,7 @@ export async function sendInvolved(_: FormState, f: FormData): Promise<FormState
     rows.push(["School / college", text(f, "institution", 120)], ["Students (about)", text(f, "students", 20)]);
   rows.push(["Message", text(f, "message", 2000)]);
 
-  const ok = await deliver(`Get involved — ${kind.label}: ${name}`, rows);
+  const ok = await deliver(`Get involved — ${kind.label}: ${name}`, rows, email);
   return ok ? { status: "sent" } : { status: "error", message: FALLBACK };
 }
 
@@ -141,6 +146,6 @@ export async function sendCsr(_: FormState, f: FormData): Promise<FormState> {
     ["Phone", phone],
     ["Areas of interest", areas.join(", ")],
     ["Message", text(f, "message", 2000)],
-  ]);
+  ], email);
   return ok ? { status: "sent" } : { status: "error", message: FALLBACK };
 }

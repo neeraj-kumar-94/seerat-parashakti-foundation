@@ -199,41 +199,39 @@ export default function CsrPage() {
         </section>
 
         {/* ---------- partner band ---------- */}
-        <section className="px-3 pb-6 sm:px-6 sm:pb-8">
+        <section className="px-3 pb-16 sm:px-6 sm:pb-24">
           <Reveal y={30}>
-            <div className="mx-auto grid max-w-[90rem] gap-10 rounded-[2rem] bg-[radial-gradient(60%_90%_at_100%_0%,rgba(232,89,12,0.55),transparent_60%),linear-gradient(135deg,var(--primary),var(--primary-dark))] px-6 py-12 text-white sm:px-12 sm:py-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:px-16">
+            <div className="mx-auto grid max-w-7xl gap-10 rounded-[2rem] bg-white bg-[radial-gradient(55%_80%_at_100%_0%,var(--blush)_0%,transparent_70%),radial-gradient(40%_60%_at_0%_100%,#fff1e6_0%,transparent_70%)] px-6 py-12 shadow-[0_40px_80px_-50px_rgba(232,23,127,0.45)] ring-1 ring-line sm:px-12 sm:py-16 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-14 lg:px-16">
               <div>
-                <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-white/75 uppercase">
-                  <Spark className="h-4 w-4" /> Partner with Seerat Parashakti Foundation
-                </p>
-                <h2 className="mt-5 font-display text-[clamp(2.3rem,5vw,3.4rem)] leading-[1.02] font-light tracking-[-0.03em]">
-                  Let’s create <em className="text-[#ffd2e8]">impact together.</em>
+                <Eyebrow>Partner with Seerat Parashakti Foundation</Eyebrow>
+                <h2 className="mt-5 font-display text-[clamp(2.3rem,5vw,3.4rem)] leading-[1.02] font-light tracking-[-0.03em] text-ink">
+                  Let’s create <em className="text-primary">impact together.</em>
                 </h2>
                 {csr.partner.map((p) => (
-                  <p key={p} className="mt-4 max-w-2xl leading-relaxed text-white/85">
+                  <p key={p} className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
                     {p}
                   </p>
                 ))}
-                <Buttons className="mt-8" onMagenta />
+                <Buttons className="mt-8" />
               </div>
-              <div className="rounded-3xl bg-black/15 p-6 text-sm leading-relaxed">
-                <p className="text-[0.7rem] font-semibold tracking-[0.2em] text-white/70 uppercase">
+              <div className="rounded-3xl bg-paper p-6 text-sm leading-relaxed text-ink ring-1 ring-line">
+                <p className="text-[0.7rem] font-semibold tracking-[0.2em] text-muted uppercase">
                   For CSR collaborations, project proposals and institutional partnerships
                 </p>
-                <a href={`mailto:${contact.email}`} className="mt-4 flex items-center gap-3 transition-opacity hover:opacity-80">
-                  <Mail className="h-4 w-4 shrink-0" />
+                <a href={`mailto:${contact.email}`} className="mt-4 flex items-center gap-3 transition-colors hover:text-primary">
+                  <Mail className="h-4 w-4 shrink-0 text-primary" />
                   <span>
                     {contact.email.split("@")[0]}
                     <wbr />@{contact.email.split("@")[1]}
                   </span>
                 </a>
                 {contact.phones.map((p) => (
-                  <a key={p.tel} href={`tel:${p.tel}`} className="mt-2 flex items-center gap-3 tabular-nums transition-opacity hover:opacity-80">
-                    <Phone className="h-4 w-4 shrink-0" /> {p.label}
+                  <a key={p.tel} href={`tel:${p.tel}`} className="mt-2.5 flex items-center gap-3 tabular-nums transition-colors hover:text-primary">
+                    <Phone className="h-4 w-4 shrink-0 text-primary" /> {p.label}
                   </a>
                 ))}
-                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-3 transition-opacity hover:opacity-80">
-                  <LinkedIn className="h-4 w-4 shrink-0" /> Follow us on LinkedIn
+                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="mt-2.5 flex items-center gap-3 transition-colors hover:text-primary">
+                  <LinkedIn className="h-4 w-4 shrink-0 text-primary" /> Follow us on LinkedIn
                 </a>
               </div>
             </div>
@@ -254,26 +252,18 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Buttons({ className = "", onMagenta = false }: { className?: string; onMagenta?: boolean }) {
+function Buttons({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
       <a
         href={PARTNER}
-        className={`group inline-flex items-center gap-2.5 rounded-full px-6 py-4 font-semibold transition-all duration-500 ease-out-expo hover:gap-3.5 ${
-          onMagenta
-            ? "bg-white text-primary"
-            : "bg-primary text-white shadow-[0_16px_34px_-16px_var(--primary)] hover:bg-primary-dark"
-        }`}
+        className="group inline-flex items-center gap-2.5 rounded-full bg-primary px-6 py-4 font-semibold text-white shadow-[0_16px_34px_-16px_var(--primary)] transition-all duration-500 ease-out-expo hover:gap-3.5 hover:bg-primary-dark"
       >
         Partner With Us <span aria-hidden>→</span>
       </a>
       <a
         href={PARTNER}
-        className={`inline-flex items-center rounded-full px-6 py-4 font-semibold transition-colors duration-300 ${
-          onMagenta
-            ? "bg-white/12 text-white ring-1 ring-white/35 hover:bg-white/20"
-            : "bg-white text-ink ring-1 ring-line hover:text-primary hover:ring-primary"
-        }`}
+        className="inline-flex items-center rounded-full bg-white px-6 py-4 font-semibold text-ink ring-1 ring-line transition-colors duration-300 hover:text-primary hover:ring-primary"
       >
         Request a CSR Proposal
       </a>
