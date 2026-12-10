@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CSR partner band — variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1d1420; --ink-soft: #4a3f4d; --muted: #7a6f7d;
+    --paper: #fbf7f2; --paper-deep: #f3ebe1; --line: #e8ddd2;
+    --primary: #e8177f; --primary-dark: #c4106a; --primary-light: #f04d9a; --blush: #fde7f1;
+    --accent: #e8590c; --night: #170f19;
+    --display: "Fraunces", Georgia, serif; --body: "Plus Jakarta Sans", system-ui, sans-serif;
+    --ease: cubic-bezier(.16,1,.3,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ece4da; font-family: var(--body); color: var(--ink); padding: 56px 40px 120px; }
+  a { color: inherit; text-decoration: none; cursor: pointer; }
+  img { display: block; max-width: 100%; }
+  .page-head { max-width: 1280px; margin: 0 auto 40px; }
+  .page-head h1 { font-family: var(--display); font-weight: 300; font-size: 44px; letter-spacing: -.02em; }
+  .page-head p { margin-top: 10px; color: var(--ink-soft); max-width: 860px; line-height: 1.6; }
+  .opt { max-width: 1280px; margin: 0 auto 70px; }
+  .opt-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .opt-head b { font-family: var(--display); font-size: 28px; font-weight: 400; white-space: nowrap; }
+  .opt-head span { color: var(--ink-soft); font-size: 14px; }
+  .frame { background: var(--paper); border-radius: 22px; overflow: hidden; padding: 56px 24px 32px; box-shadow: 0 30px 60px -30px rgba(29,20,32,.35); }
+  .frame .above { max-width: 1180px; margin: 0 auto 40px; padding: 0 16px; display: grid; gap: 10px; opacity: .45; }
+  .frame .above i { display: block; height: 52px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  body.solo { padding: 0; background: var(--paper); }
+  body.solo .page-head, body.solo .opt-head { display: none; }
+  body.solo .opt { max-width: none; margin: 0; }
+  body.solo .frame { border-radius: 0; box-shadow: none; }
+
+  .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: var(--primary); }
+  .eyebrow svg { width: 14px; height: 14px; }
+  h2 { font-family: var(--display); font-weight: 300; letter-spacing: -.03em; line-height: 1.02; font-size: 54px; margin-top: 18px; }
+  h2 em { color: var(--primary); }
+  .p { color: var(--ink-soft); line-height: 1.7; margin-top: 14px; max-width: 640px; font-size: 15.5px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 15px 24px; font-weight: 600; font-size: 15px; transition: all .5s var(--ease); }
+  .btn.pri { background: var(--primary); color: #fff; box-shadow: 0 16px 34px -16px var(--primary); }
+  .btn.pri:hover { background: var(--primary-dark); gap: 14px; }
+  .btn.ghost { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .btn.ghost:hover { color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+  .contact { font-size: 14.5px; line-height: 1.6; }
+  .contact .lbl { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+  .contact a { display: flex; align-items: center; gap: 12px; margin-top: 10px; transition: color .3s; }
+  .contact a:hover { color: var(--primary); }
+  .contact svg { width: 16px; height: 16px; flex: none; color: var(--primary); }
+
+  /* A · blush glow card (like the hero) */
+  .a .band { max-width: 1240px; margin: 0 auto; border-radius: 32px; padding: 64px; background:
+      radial-gradient(55% 80% at 100% 0%, var(--blush) 0%, transparent 70%),
+      radial-gradient(40% 60% at 0% 100%, #fff1e6 0%, transparent 70%), #fff;
+    box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -50px rgba(232,23,127,.45);
+    display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: end; }
+  .a .contact { background: var(--paper); border-radius: 22px; padding: 24px; box-shadow: inset 0 0 0 1px var(--line); }
+
+  /* B · photo split */
+  .b .band { max-width: 1240px; margin: 0 auto; border-radius: 32px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px var(--line);
+    display: grid; grid-template-columns: .9fr 1.1fr; }
+  .b .ph { position: relative; min-height: 520px; }
+  .b .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .b .ph .quote { position: absolute; left: 22px; right: 22px; bottom: 22px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-radius: 20px; padding: 18px 20px; font-family: var(--display); font-size: 18px; line-height: 1.4; }
+  .b .ph .quote em { color: var(--primary); }
+  .b .txt { padding: 56px; }
+  .b .contact { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .b .contact .lbl { grid-column: span 2; }
+
+  /* C · paper-deep, centred, no card */
+  .c .frame { padding-bottom: 0; }
+  .c .band { margin: 0 -24px; background: var(--paper-deep); padding: 90px 40px 80px; text-align: center; position: relative; overflow: hidden; }
+  .c .band::before { content: ""; position: absolute; left: 50%; top: -120px; width: 700px; height: 400px; transform: translateX(-50%); background: radial-gradient(closest-side, var(--blush), transparent); }
+  .c .band > * { position: relative; }
+  .c .eyebrow { justify-content: center; }
+  .c h2 { font-size: 64px; }
+  .c .p { margin-left: auto; margin-right: auto; max-width: 720px; }
+  .c .btns { justify-content: center; }
+  .c .pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  .c .pills a { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; transition: all .4s var(--ease); }
+  .c .pills a:hover { color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+  .c .pills svg { width: 15px; height: 15px; color: var(--primary); }
+  .c small { display: block; margin-top: 18px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+  /* D · dark (current branch, for comparison) */
+  .d .band { max-width: 1240px; margin: 0 auto; border-radius: 32px; padding: 64px; color: #fff; background:
+      radial-gradient(45% 70% at 100% 0%, rgba(232,23,127,.28), transparent 70%),
+      radial-gradient(35% 60% at 0% 100%, rgba(232,89,12,.12), transparent 70%), var(--night);
+    display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: end; }
+  .d .eyebrow { color: rgba(255,255,255,.75); }
+  .d .eyebrow svg { color: var(--primary-light); }
+  .d h2 em { color: var(--primary-light); }
+  .d .p { color: rgba(255,255,255,.7); }
+  .d .btn.ghost { background: rgba(255,255,255,.06); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+  .d .contact { background: rgba(255,255,255,.06); border-radius: 22px; padding: 24px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); color: rgba(255,255,255,.85); }
+  .d .contact .lbl { color: rgba(255,255,255,.55); }
+  .d .contact svg { color: var(--primary-light); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="spark" viewBox="0 0 40 40"><path d="M20 3c1.2 8.6 4.4 11.8 14 13-9.6 1.4-12.8 4.6-14 14-1.2-9.4-4.4-12.6-14-14 9.6-1.2 12.8-4.4 14-13z" fill="currentColor"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="li" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+</svg>
+
+<header class="page-head">
+  <h1>CSR page · "Let's create impact together" — 4 options</h1>
+  <p>A, B and C are light, to match the rest of the site. D is the dark version for comparison. All use the same text, buttons and contact details. The grey bars at the top of each frame stand in for the approach section above.</p>
+</header>
+
+<template id="copy">
+  <p class="eyebrow"><svg><use href="#spark"/></svg>Partner with Seerat Parashakti Foundation</p>
+  <h2>Let’s create <em>impact together.</em></h2>
+  <p class="p">We invite corporates, businesses, and institutions to join us in our journey towards a more compassionate, empowered, and inclusive society.</p>
+  <p class="p">Whether through supporting existing initiatives or developing collaborative CSR projects, your partnership can help translate social responsibility into tangible action.</p>
+  <p class="p">Together, let us create opportunities, empower communities, and build a future where every individual has the opportunity to thrive.</p>
+  <div class="btns"><a class="btn pri">Partner With Us →</a><a class="btn ghost">Request a CSR Proposal</a></div>
+</template>
+<template id="contact">
+  <p class="lbl">For CSR collaborations, project proposals and institutional partnerships</p>
+  <a><svg><use href="#mail"/></svg>seeratparashaktifoundation@gmail.com</a>
+  <a><svg><use href="#phone"/></svg>+91 95821 81227</a>
+  <a><svg><use href="#phone"/></svg>+91 93062 64496</a>
+  <a><svg><use href="#li"/></svg>Follow us on LinkedIn</a>
+</template>
+
+<section class="opt a" data-v="a">
+  <div class="opt-head"><b>A · Blush glow card</b><span>white card with the same soft pink and peach glow as the home hero; pink stays only on the button and the italic words</span></div>
+  <div class="frame"><div class="above"><i></i><i></i></div>
+    <div class="band"><div data-copy></div><div class="contact" data-contact></div></div>
+  </div>
+</section>
+
+<section class="opt b" data-v="b">
+  <div class="opt-head"><b>B · Photo split</b><span>a real photo on the left with the pull quote on it, the text on the right, contact details in two columns below</span></div>
+  <div class="frame"><div class="above"><i></i><i></i></div>
+    <div class="band">
+      <div class="ph"><img src="../public/images/gallery/community-outreach.webp" alt=""><p class="quote">Partnerships that create <em>measurable impact</em> and strengthen communities.</p></div>
+      <div class="txt"><div data-copy></div><div class="contact" data-contact></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="opt c" data-v="c">
+  <div class="opt-head"><b>C · Open and centred</b><span>no card: a full-width beige band with a pink glow, centred text, contact details as small pills</span></div>
+  <div class="frame"><div class="above"><i></i><i></i></div>
+    <div class="band">
+      <div data-copy></div>
+      <small>For CSR collaborations, project proposals and institutional partnerships</small>
+      <div class="pills">
+        <a><svg><use href="#mail"/></svg>seeratparashaktifoundation@gmail.com</a>
+        <a><svg><use href="#phone"/></svg>+91 95821 81227</a>
+        <a><svg><use href="#phone"/></svg>+91 93062 64496</a>
+        <a><svg><use href="#li"/></svg>LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="opt d" data-v="d">
+  <div class="opt-head"><b>D · Dark (for comparison)</b><span>the night-coloured card like the site's dark cards, with a soft pink glow</span></div>
+  <div class="frame"><div class="above"><i></i><i></i></div>
+    <div class="band"><div data-copy></div><div class="contact" data-contact></div></div>
+  </div>
+</section>
+
+<script>
+const only = new URLSearchParams(location.search).get("only");
+if (only) { document.body.classList.add("solo"); document.querySelectorAll(".opt").forEach((o) => o.dataset.v !== only && o.remove()); }
+const copy = document.getElementById("copy").innerHTML, contact = document.getElementById("contact").innerHTML;
+document.querySelectorAll("[data-copy]").forEach((el) => (el.innerHTML = copy));
+document.querySelectorAll("[data-contact]").forEach((el) => (el.innerHTML = contact));
+</script>
+</body>
+</html>
