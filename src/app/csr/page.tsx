@@ -49,6 +49,13 @@ export default function CsrPage() {
                   {csr.lookingFor}
                 </p>
                 <Buttons className="mt-6" />
+                <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft" aria-label="Registration">
+                  {csr.registration.map((r) => (
+                    <li key={r} className="flex items-center gap-2">
+                      <Tick /> {r}
+                    </li>
+                  ))}
+                </ul>
               </Reveal>
             </div>
 
@@ -185,11 +192,7 @@ export default function CsrPage() {
               {csr.approach.map((t, i) => (
                 <Reveal as="li" key={t} delay={i * 0.06}>
                   <div className="flex items-center gap-4 rounded-2xl bg-white px-5 py-4 ring-1 ring-line">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blush text-primary">
-                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <path d="M5 12.5l4.5 4.5L19 7" />
-                      </svg>
-                    </span>
+                    <Tick size="lg" />
                     <span className="text-ink">{t}</span>
                   </div>
                 </Reveal>
@@ -225,12 +228,16 @@ export default function CsrPage() {
                     <wbr />@{contact.email.split("@")[1]}
                   </span>
                 </a>
-                {contact.phones.map((p) => (
-                  <a key={p.tel} href={`tel:${p.tel}`} className="mt-2.5 flex items-center gap-3 tabular-nums transition-colors hover:text-primary">
-                    <Phone className="h-4 w-4 shrink-0 text-primary" /> {p.label}
-                  </a>
+                {csr.contacts.map((c) => (
+                  <div key={c.tel} className="mt-4 border-t border-line pt-4">
+                    <p className="font-semibold">{c.name}</p>
+                    <p className="text-xs text-muted">{c.role}</p>
+                    <a href={`tel:${c.tel}`} className="mt-1.5 flex items-center gap-3 tabular-nums transition-colors hover:text-primary">
+                      <Phone className="h-4 w-4 shrink-0 text-primary" /> {c.label}
+                    </a>
+                  </div>
                 ))}
-                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="mt-2.5 flex items-center gap-3 transition-colors hover:text-primary">
+                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center gap-3 border-t border-line pt-4 transition-colors hover:text-primary">
                   <LinkedIn className="h-4 w-4 shrink-0 text-primary" /> Follow us on LinkedIn
                 </a>
               </div>
@@ -241,6 +248,16 @@ export default function CsrPage() {
       <Footer onHome={false} />
       <MobileDock />
     </>
+  );
+}
+
+function Tick({ size = "sm" }: { size?: "sm" | "lg" }) {
+  return (
+    <span className={`flex shrink-0 items-center justify-center rounded-full bg-blush text-primary ${size === "lg" ? "h-7 w-7" : "h-5 w-5"}`}>
+      <svg viewBox="0 0 24 24" className={size === "lg" ? "h-3.5 w-3.5" : "h-3 w-3"} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M5 12.5l4.5 4.5L19 7" />
+      </svg>
+    </span>
   );
 }
 
