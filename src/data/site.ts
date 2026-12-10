@@ -344,12 +344,18 @@ export const marqueeWords = [
 // CSR page: the foundation's own copy, word for word. There are no photos
 // yet for the environment and healthcare work, so those use icons.
 export const csr = {
-  // Drafted from the team's WhatsApp notes (05/12/26): the page should say the
-  // foundation is looking for CSR funding, and be open to anyone who wants to
-  // work with it or fund its work. Not the foundation's own copy: confirm.
+  // From the team's WhatsApp notes (05/12/26), confirmed by the team on 10/12/26.
   lookingFor: "We are looking for CSR partners and funding support for our work.",
   waysLead:
     "This is open to everyone who wants to be part of the change: companies, institutions, groups and individuals.",
+  // Confirmed by the team on 10/12/26. Registration numbers not shared yet;
+  // CSR-1 status not confirmed, so it is not mentioned.
+  registration: ["Section 8 company under the Companies Act", "12A registered", "80G registered"],
+  // The people to contact for CSR, as named by the team on 10/12/26.
+  contacts: [
+    { name: "Adv. Nisha Rana", role: "Director & Co-Founder", label: "+91 93062 64496", tel: "+919306264496" },
+    { name: "Adv. Pavitra Yadav", role: "Director & Co-Founder", label: "+91 95821 81227", tel: "+919582181227" },
+  ],
   ways: [
     {
       way: "partner",
