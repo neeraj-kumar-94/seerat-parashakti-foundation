@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 import { useSearchParams } from "next/navigation";
 import { sendCsr, sendInvolved, sendLegalRequest, type FormState } from "@/app/actions/contact";
 import { forms, type InvolvedKind, type PartnerWay } from "@/data/site";
@@ -120,7 +121,7 @@ function LegalForm() {
   const e = state.errors ?? {};
 
   if (state.status === "sent")
-    return <Sent title="Thank you." line="Your request has reached our team. We will contact you on the number you gave." />;
+    return <Sent form="legal_help" title="Thank you." line="Your request has reached our team. We will contact you on the number you gave." />;
 
   return (
     <form action={action} noValidate className="grid gap-5">
@@ -158,7 +159,7 @@ function InvolvedForm({ kind, setKind }: { kind: InvolvedKind; setKind: (k: Invo
   const e = state.errors ?? {};
 
   if (state.status === "sent")
-    return <Sent title="Thank you for reaching out." line="Your message has reached our team. We will get in touch with you soon." />;
+    return <Sent form="get_involved" title="Thank you for reaching out." line="Your message has reached our team. We will get in touch with you soon." />;
 
   return (
     <form action={action} noValidate className="grid gap-5">
@@ -227,7 +228,7 @@ function CsrForm({ initialWay }: { initialWay?: PartnerWay }) {
   const individual = who === "Individual";
 
   if (state.status === "sent")
-    return <Sent title="Thank you for your interest." line="Your message has reached our team. We will get in touch to talk about working together." />;
+    return <Sent form="partner" title="Thank you for your interest." line="Your message has reached our team. We will get in touch to talk about working together." />;
 
   return (
     <form action={action} noValidate className="grid gap-5">
@@ -386,7 +387,13 @@ function Submit({ pending, message, children }: { pending: boolean; message?: st
   );
 }
 
-function Sent({ title, line }: { title: string; line: string }) {
+// Counts a sent form in Google Analytics as "generate_lead", with the form's name.
+// Only the form name goes to Google, never what the person typed.
+function Sent({ form, title, line }: { form: string; title: string; line: string }) {
+  useEffect(() => {
+    if (typeof window !== "undefined" && "gtag" in window) sendGAEvent("event", "generate_lead", { form_name: form });
+  }, [form]);
+
   return (
     <div role="status" className="rounded-3xl bg-blush/60 p-8 sm:p-10">
       <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-2xl text-white shadow-[0_18px_36px_-16px_var(--primary)]">

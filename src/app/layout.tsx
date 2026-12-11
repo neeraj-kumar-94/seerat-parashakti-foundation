@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/providers/SmoothScroll";
 import { IntroProvider } from "@/components/providers/Intro";
 import { INTRO_KEY } from "@/components/providers/intro-key";
 import Preloader from "@/components/Preloader";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
 const display = Fraunces({
@@ -14,6 +15,12 @@ const display = Fraunces({
   style: ["normal", "italic"],
   axes: ["SOFT", "opsz"],
 });
+
+// Google Analytics 4 property "SPF Website", made in the foundation's account.
+// The ID is public (it's in every page's HTML), so it lives here, not in an env var.
+// Only the live site sends data: local dev and Vercel preview builds don't.
+const GA_ID = "G-LLT1KMEGDC";
+const sendAnalytics = process.env.VERCEL_ENV === "production";
 
 const body = Plus_Jakarta_Sans({
   variable: "--font-body-src",
@@ -106,6 +113,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </SmoothScroll>
         </IntroProvider>
       </body>
+      {sendAnalytics && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }
