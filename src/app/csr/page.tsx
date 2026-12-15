@@ -10,7 +10,7 @@ import { contact, csr, photos, type CsrIcon, type PartnerWay } from "@/data/site
 export const metadata: Metadata = {
   title: "CSR & Partnerships — Seerat Parashakti Foundation",
   description:
-    "Partner with Seerat Parashakti Foundation: work with us on an initiative, fund one, or build a CSR project in education, women empowerment, community development, the environment and health awareness.",
+    "Partner with Seerat Parashakti Foundation: work with us on an initiative, fund one, or build a CSR project in legal aid and awareness, education, women empowerment, community development, the environment and health awareness.",
   alternates: { canonical: "/csr" },
 };
 
@@ -157,7 +157,7 @@ export default function CsrPage() {
             <Reveal>
               <Eyebrow>Our areas of impact</Eyebrow>
               <h2 className="mt-5 font-display text-[clamp(2.2rem,4.5vw,3rem)] leading-[1.05] font-light tracking-[-0.03em] text-ink">
-                Five areas, <em className="text-primary">one vision.</em>
+                Six areas, <em className="text-primary">one vision.</em>
               </h2>
             </Reveal>
             <ol className="mt-10 border-t border-line">
@@ -306,6 +306,7 @@ function Buttons({ className = "" }: { className?: string }) {
 }
 
 const iconPaths: Record<CsrIcon, string> = {
+  legal: "M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z",
   education: "M3 9l9-5 9 5-9 5zM7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5",
   women: "M12 14a5 5 0 100-10 5 5 0 000 10zM12 14v7M9 18h6",
   community:

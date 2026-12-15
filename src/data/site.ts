@@ -355,7 +355,10 @@ export const csr = {
   // profile. CSR-1 is not done yet, so it is not listed. Don't publish the
   // documents themselves: the Darpan profile has the directors' personal details.
   registrationDetails: [
-    { label: "Section 8 company", value: "Reg. No. 138074", note: "Companies Act, 2013" },
+    // Corrected by the team on 15/12/26: the licence number is 175353 (Section 8
+    // licence), and 138074 is only the tail of the CIN (Certificate of Incorporation).
+    { label: "Section 8 licence", value: "No. 175353", note: "Companies Act, 2013" },
+    { label: "CIN", value: "U88900HR2025NPL138074", note: "Ministry of Corporate Affairs, 07-11-2025" },
     { label: "12A", value: "ABRCS7753FE20251", note: "Provisional registration, AY 2026-27 to 2028-29" },
     { label: "80G", value: "ABRCS7753FF20251", note: "Provisional approval, AY 2026-27 to 2028-29" },
     { label: "NGO Darpan ID", value: "HR/2025/0895733", note: "NITI Aayog" },
@@ -391,7 +394,15 @@ export const csr = {
   ],
   pullQuote:
     "We welcome CSR partnerships that go beyond financial contributions — partnerships that create measurable impact, strengthen communities, and contribute to a more equitable and sustainable future.",
+  // Legal aid & awareness added on the team's request (15/12/26). Its text is
+  // drafted from the site's own legal-aid copy, not written by the client.
   areas: [
+    {
+      title: "Legal Aid & Legal Awareness",
+      desc: "Providing free legal counsel and support to women and families who cannot afford it, and running legal aid camps and awareness drives on rights, safety, and the law.",
+      photo: photos.schoolTalk,
+      icon: "legal",
+    },
     {
       title: "Education & Child Empowerment",
       desc: "Creating opportunities for children from underserved backgrounds through educational support, learning resources, and initiatives that nurture knowledge, confidence, and potential.",
