@@ -146,6 +146,7 @@ export default function CsrPage() {
                     </div>
                   ))}
                 </dl>
+                <p className="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-ink-soft">{csr.csr1Note}</p>
               </div>
             </Reveal>
           </div>

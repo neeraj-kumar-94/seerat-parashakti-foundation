@@ -354,6 +354,10 @@ export const csr = {
   // and 80G (provisional, 04-12-2025, AY 2026-27 to 2028-29) and the NGO Darpan
   // profile. CSR-1 is not done yet, so it is not listed. Don't publish the
   // documents themselves: the Darpan profile has the directors' personal details.
+  // CSR-1 needs the foundation to be 3 years old. This line was approved word for
+  // word by Adv. Pavitra Yadav on 15/12/26: don't reword it without asking.
+  csr1Note:
+    "CSR-1 registration will be possible once the foundation completes 3 years. Until then, companies can support our work through 80G-eligible donations and partnerships.",
   registrationDetails: [
     // Corrected by the team on 15/12/26: the licence number is 175353 (Section 8
     // licence), and 138074 is only the tail of the CIN (Certificate of Incorporation).
